@@ -1,35 +1,103 @@
 ---
-title: Update all your Windows apps and dev tools at once
-description: Update your apps and developer tools through winget, Scoop, Chocolatey and npm in one pass, choose what to skip, and see plain reasons when one fails.
+title: Install and update your Windows dev tools in one pass
+description: Install dev tools from a short list, then update everything through winget, Scoop, Chocolatey and npm in one pass, with plain reasons when one fails.
 sidebar:
-  label: Update everything
+  label: Install and update
   order: 9
 published: 2026-09-29
 related:
-  - features/install-developer-apps
-  - troubleshooting
+  - troubleshooting/update-errors
   - features/settings
-faq:
-  - question: "Which package managers does Update Everything use?"
-    answer: "Scoop, winget, Chocolatey and npm global packages, whichever ones are installed on your PC. Devpit asks each one at the same time what is out of date and lists the answers together."
-  - question: "Can I leave some apps out?"
-    answer: "Yes. Every app starts ticked. Untick what you want to keep as it is. Pinned and held apps are shown but cannot be ticked. Apps that winget says need explicit targeting start unticked."
-  - question: "Why does Chocolatey ask for administrator rights?"
-    answer: "Chocolatey always needs admin. Devpit runs all Chocolatey updates in one helper that asks once, so ten apps are one Windows prompt. If you decline, they are marked skipped, not failed."
-  - question: "What if one app fails to update?"
-    answer: "The others carry on. The summary shows the failed app with a reason in plain words, such as the app is in use and must be closed. Fix that, then run Update Everything again."
-  - question: "Does Devpit update itself?"
-    answer: "It is always updated last, because a program cannot cleanly replace its own running file. Devpit also shows an update label in the header when a newer release exists, and Settings shows the command to upgrade."
+  - features/accounts-git-and-github
 ---
 
 import Shot from '@/components/Shot.astro';
 
 Keeping a dev PC current means running `winget`, `scoop`, `choco` and `npm` one after the other.
-Devpit does it in one pass, and lets you leave things out.
+Setting up a new one means installing the same tools again.
+Devpit does both from one menu item: press <kbd>4</kbd> for **Install & Update** on the main menu.
 
-Open it from the main menu: press <kbd>4</kbd> for **Install & Update**, then <kbd>2</kbd> for **Update everything**.
+- <kbd>1</kbd> **Install developer apps**: tick tools from a short list and Devpit [installs them](#install) one after another.
+- <kbd>2</kbd> **Update everything**: one pass through every package manager you have, and you can leave things out.
 
-## How it works
+## Install
+
+<Shot name="apps-menu" />
+
+### What is in the list
+
+There are 26 apps in nine groups.
+
+| Group | Apps |
+| --- | --- |
+| Runtimes | Node.js LTS, Python, Go, Rust (via rustup), .NET SDK, Eclipse Temurin JDK |
+| Editors | Visual Studio Code, Notepad++ |
+| Terminals & Shell | Windows Terminal, PowerShell 7, oh-my-posh, starship |
+| VCS | Git, GitHub CLI |
+| Containers | Docker Desktop |
+| Package Managers | pnpm, Yarn, Bun |
+| CLI Tools | ripgrep, fd, fzf, jq, bat, 7-Zip, lazygit |
+| Fonts | Cascadia Code |
+
+Each app shows a one-line description.
+
+### Install apps
+
+1. On the main menu press <kbd>4</kbd>, then <kbd>1</kbd>.
+2. Wait a moment while Devpit checks which tools you already have.
+3. Move with <kbd>↑</kbd> <kbd>↓</kbd> and press <kbd>Space</kbd> to tick the apps you want. You can also click a row.
+
+   <Shot name="install-list" />
+
+4. Press <kbd>Enter</kbd>.
+5. Read the question, for example "Install 3 app(s)?". It shows the package manager and the exact command for each app. The default answer is **No**.
+6. Press <kbd>y</kbd> to start.
+7. Watch the progress. Each app is one live row with a spinner, a progress bar when the manager reports one, and the last thing the installer said. <kbd>l</kbd> shows the full log, <kbd>s</kbd> twice within 5 seconds skips the app in flight, and <kbd>Esc</kbd> stops the run.
+
+   <Shot name="install-running" />
+
+8. When it ends you see a summary. Press <kbd>Enter</kbd> to finish.
+
+### Which package manager is used
+
+Devpit uses one manager per run:
+
+| Setting | What Devpit does |
+| --- | --- |
+| auto (default) | Picks Scoop if it is installed, then winget, then Chocolatey |
+| scoop, winget or choco | Uses the one you choose in [Settings](/docs/features/settings) |
+
+The commands Devpit runs are these, with the package name filled in:
+
+```powershell
+scoop install <app>
+winget install --id <Publisher.Id> -e --accept-source-agreements --accept-package-agreements
+choco install <app> -y
+```
+
+Some apps are greyed out:
+
+- **installed** means Devpit already found the app on your PATH.
+- **not available via …** means the app has no verified package name for the manager in use.
+
+Admin rights work the same as for updates (see [Admin rights](#admin-rights)): Scoop needs none, winget may show a prompt for some packages (the confirmation screen tells you), and Chocolatey asks once for the whole run.
+
+### If an install fails
+
+The summary lists each app that failed or was skipped, with a reason.
+Press <kbd>l</kbd> to read the full output.
+Run the command from the confirmation screen yourself to see the manager's own message.
+
+### After installing
+
+Open a new terminal window so it sees the new PATH.
+To set your Git name and email next, or a different one per folder, see [Git and GitHub accounts](/docs/features/accounts-git-and-github).
+
+## Update everything
+
+On the main menu press <kbd>4</kbd>, then <kbd>2</kbd> for **Update everything**.
+
+### How it works
 
 1. Devpit finds which package managers you have: Scoop, winget, Chocolatey and npm.
 2. It asks each one, at the same time, what is out of date. Each manager shows a spinner, then a result such as "winget 15 updates".
@@ -38,7 +106,7 @@ Open it from the main menu: press <kbd>4</kbd> for **Install & Update**, then <k
 5. It updates the ticked apps one by one. Each app is one live row.
 6. You get a summary. The full log is one key away.
 
-## Update your tools
+### Update your tools
 
 1. On the main menu press <kbd>4</kbd>, then <kbd>2</kbd>.
 2. Wait for the checks. This can take a minute on a cold start.
@@ -55,7 +123,7 @@ Open it from the main menu: press <kbd>4</kbd> for **Install & Update**, then <k
 
 8. Read the summary and press <kbd>Enter</kbd>.
 
-### What the rows can say
+#### What the rows can say
 
 | Row ends with | Meaning |
 | --- | --- |
@@ -128,4 +196,4 @@ Common reasons:
 
 Devpit keeps the raw output for every step.
 Press <kbd>l</kbd> to read it.
-See [Troubleshooting](/docs/troubleshooting) for common errors and what they mean.
+See [Update errors](/docs/troubleshooting/update-errors) for the winget, MSI, Scoop and npm errors you are most likely to meet, and what they mean.

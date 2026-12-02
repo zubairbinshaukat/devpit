@@ -1,6 +1,7 @@
 ---
 title: Devpit settings, themes, icons and the never-touch list
 description: Every Devpit setting explained, from themes and icons to usage stats, the never-touch list, dev ports and the icon font, and where the settings file lives.
+noindex: true
 sidebar:
   label: Settings
   order: 11
@@ -10,17 +11,6 @@ related:
   - getting-started
   - features/free-up-disk-space
   - features/pc-specs
-faq:
-  - question: "Where are Devpit's settings stored?"
-    answer: "In one file, %APPDATA%\\devpit\\config.toml. Set the DEVPIT_CONFIG_DIR environment variable to use another folder. Changes in the app are saved as soon as you make them."
-  - question: "How do I turn usage stats off?"
-    answer: "Open Settings and switch Usage stats to off. Setting the environment variable DEVPIT_NO_TELEMETRY=1 or DO_NOT_TRACK=1 turns them off whatever the setting says. Stats are off by default."
-  - question: "How do I protect a folder from being cleaned?"
-    answer: "Add it to the never-touch list in Settings. Devpit skips it when scanning and refuses it when deleting. Devpit also refuses to delete the folder that holds its own program file."
-  - question: "Icons show as boxes. What should I change?"
-    answer: "Set Icons to unicode or ascii in Settings to use plain shapes. Or choose Icon font to install the icon font, restart Windows Terminal, then run Icon check."
-  - question: "What happens if my settings file is damaged?"
-    answer: "Devpit renames it to config.toml.broken with a number, starts with defaults and shows a warning. Your old file is kept so you can look at it. A settings file written by a newer Devpit is refused, not half applied."
 ---
 
 import Shot from '@/components/Shot.astro';

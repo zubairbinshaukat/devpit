@@ -1,17 +1,13 @@
 ---
 title: "A shared Claude Code skill link is broken"
 description: "A Claude Code skill, agents or commands folder shared by Devpit shows as broken. Why the link stopped working and how to repair it without losing files."
+noindex: true
 sidebar:
   label: "Shared skill link broken"
 related:
   - features/accounts-claude-code
-  - blog/share-claude-code-skills-between-accounts-windows
+  - blog/two-claude-code-accounts-windows
   - troubleshooting/claude-config-dir-set-by-something-else
-faq:
-  - question: "Did I lose the skill?"
-    answer: "Not because of the link. A shared skill lives in your main .claude folder and the other account only points at it. If the skill folder in your main account was deleted or renamed, the link has nothing to point at. Removing a broken link never deletes files."
-  - question: "Why does a new skill in my main account not show in the other account?"
-    answer: "Devpit adds links for new skills the next time claude starts in that account through Devpit's shim. Start claude once in a folder that uses the account, or share the skill from Accounts."
 ---
 
 Devpit shares skills, agents and commands between Claude Code accounts with **junctions**: entries in the other account that point at folders in your main `%USERPROFILE%\.claude`.

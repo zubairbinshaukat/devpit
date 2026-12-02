@@ -9,19 +9,6 @@ related:
   - features/accounts-git-and-github
   - features/accounts-other-tools
   - safety-and-privacy
-faq:
-  - question: "Does Devpit store my tokens or passwords?"
-    answer: "No. Each tool keeps its own login where it always does. Devpit's rules file holds only account names, emails and folder paths. The only token Devpit ever handles is the one gh already holds, and it passes it in memory to the gh or git process that needs it, never to a file, a log or the screen."
-  - question: "Does it work in VS Code?"
-    answer: "In the VS Code terminal, yes, like in any other terminal. Editor extensions and desktop apps keep their own login, so Devpit does not switch those."
-  - question: "Which account wins when two folder rules apply?"
-    answer: "The nearest one. A rule on C:\\Work\\client-api wins over a rule on C:\\Work inside client-api. This is worked out one tool at a time, so Git can follow one rule and Claude Code another."
-  - question: "Does Devpit change my repositories?"
-    answer: "No. Rules live in Devpit's own files in your user folder, never in a repository, so nothing shows up in git status. For Git, Devpit adds one marked block at the end of your global .gitconfig that points at its own rules file."
-  - question: "How do I take everything back?"
-    answer: "Press u on the done card or run devpit undo to take back the last change. To remove everything Devpit added for accounts, run devpit accounts cleanup. It lists what it will remove first, and it never deletes an account folder or a sign-in."
-  - question: "Why does a new terminal need to be opened?"
-    answer: "The first time a tool gets a second account or a rule, Devpit puts a small folder of shims at the front of your user PATH. Windows gives a new PATH only to programs started after that, so terminals that were already open do not see it."
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -214,7 +201,7 @@ Press <kbd>x</kbd> in Browse folders for **Fix old rules**, then <kbd>d</kbd> to
 If Devpit finds accounts already on this PC, it says so first: **Found accounts already on this PC**.
 It looks for:
 
-- accounts and folder links made by [claude-acc](/docs/troubleshooting/moving-from-claude-acc),
+- accounts and folder links made by [claude-acc](/docs/blog/move-from-claude-acc-to-devpit),
 - other Claude Code config folders,
 - `gh` accounts that Devpit does not list yet.
 

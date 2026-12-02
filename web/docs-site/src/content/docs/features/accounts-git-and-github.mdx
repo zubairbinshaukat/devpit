@@ -7,19 +7,7 @@ sidebar:
 related:
   - features/accounts
   - troubleshooting/git-push-asks-for-password-or-wrong-account
-  - troubleshooting/permission-denied-publickey
-  - blog/different-git-email-per-folder-windows-includeif
-faq:
-  - question: "Where did Git & SSH Setup go?"
-    answer: "Into Accounts. Your Git name and email are the Git row of Accounts, and the SSH key for GitHub is an option on the GitHub row. The old docs address now leads to this page."
-  - question: "Does Devpit change my repositories?"
-    answer: "No. It writes its own files in .devpit\\git in your user folder and adds one marked include block at the end of your global .gitconfig. Nothing is written inside a repository, so nothing shows up in git status."
-  - question: "Why does my folder rule not change the email outside a repository?"
-    answer: "Git's includeIf gitdir rule only applies inside a Git repository. In a folder that is not a repository yet, Git reads only your global identity. Once you run git init or git clone there, the rule applies."
-  - question: "Does Devpit see my GitHub token?"
-    answer: "Only in memory, for a moment. When a gh or git process needs a named account, Devpit asks gh for that account's token and hands it to that one process. It is never saved, shown or logged."
-  - question: "Will Devpit overwrite my SSH key?"
-    answer: "No. A new key gets its own file name, and Devpit refuses to create a key where a file already exists."
+  - blog/multiple-github-accounts-gh-gcm-ssh
 ---
 
 import Shot from '@/components/Shot.astro';

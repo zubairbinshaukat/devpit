@@ -64,15 +64,17 @@ const faq = Astro.locals.starlightRoute.entry.data.faq ?? [];
   }
   .related {
     margin-top: 3rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 0.75rem;
-    background: var(--sl-color-bg-nav);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
   }
-  h2 {
-    margin: 0 0 0.75rem;
-    font-size: var(--sl-text-h5);
-    color: var(--sl-color-white);
+  .related h2 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-label);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
   }
   ul {
     list-style: none;

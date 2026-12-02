@@ -6,22 +6,9 @@ sidebar:
   order: 5
 published: 2026-09-29
 related:
+  - features/extract-archives-in-place
+  - blog/why-windows-cannot-delete-some-folders
   - safety-and-privacy
-  - features/settings
-  - keyboard-and-mouse
-faq:
-  - question: "Is it safe to delete node_modules?"
-    answer: "Yes. node_modules is rebuilt when you run npm install, pnpm install or yarn install. Devpit labels it Safe, only lists it when a package.json sits beside it, and shows the size before you confirm."
-  - question: "Why is one of my projects not ticked?"
-    answer: "Devpit never pre-ticks a project you touched in the last 7 days, a folder it could not fully verify, or a cloud placeholder. You can still tick it yourself. The 7 day window can be changed in Settings."
-  - question: "Where do the deleted files go?"
-    answer: "Safe items are deleted for good, after being renamed so an interrupted delete can be finished. Review and Careful items go to the Recycle Bin, so you can restore them."
-  - question: "What does stale, rescanning mean?"
-    answer: "Devpit shows the results of your last scan of that folder straight away, marked stale, while a fresh scan runs. When the scan ends the list is updated."
-  - question: "Will Devpit delete my Docker volumes?"
-    answer: "No, never. Devpit only offers Docker build cache, dangling images and stopped containers, and it refuses to run any Docker command that includes volumes."
-  - question: "How do I stop Devpit from ever touching a folder?"
-    answer: "Add the folder to the never-touch list in Settings. Both the scanner and the deleter skip it, every time."
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -124,11 +111,36 @@ Devpit tells you why in plain words, for example:
 
 Other reasons you may see: the item is on your never-touch list, it sits under a junction or symlink, it is on a network drive, or it no longer matches the rule that found it.
 Devpit never deletes through a link and never touches a drive root or the Windows folder.
+[Why Windows can't delete some folders](/docs/blog/why-windows-cannot-delete-some-folders) explains locked files, long paths and links in more detail.
 
 If you press <kbd>Esc</kbd> during a delete, Devpit finishes the item it is working on and shows what was done.
 Nothing is left half removed.
 Choose **Resume interrupted deletes** later to finish the rest.
 
+## Measure it yourself
+
+You do not need Devpit to see what `node_modules` costs you. No number is given here, because the size depends on your projects. Measure your own machine instead.
+
+`node_modules` is where npm, pnpm or Yarn put your project's packages. It is not your code, and it can be rebuilt from `package.json` and a lockfile such as `package-lock.json`. The npm docs for `npm ci` even say it removes an existing `node_modules` before it installs.
+
+**One project.** In PowerShell, in the project folder, this adds up every file inside `node_modules` (it can take a while, because there are many small files):
+
+```powershell
+$bytes = (Get-ChildItem .\node_modules -Recurse -Force -File | Measure-Object -Property Length -Sum).Sum
+"{0:N1} MB" -f ($bytes / 1MB)
+```
+
+`Get-ChildItem -Recurse -Force -File` lists every file, hidden ones too, `Measure-Object` adds up their sizes, `1MB` is 1024 × 1024 bytes and `{0:N1}` prints one decimal place. Two limits: `Get-ChildItem` does not follow symbolic links by default, and with pnpm the files are hard links to a shared store, so the real extra space can be smaller than the total.
+
+**Every project.** This lists the `node_modules` folders under a projects folder; `-Depth 3` keeps it quick, so change it for your layout:
+
+```powershell
+Get-ChildItem C:\Projects -Directory -Recurse -Depth 3 -Force -Filter node_modules -ErrorAction SilentlyContinue | Select-Object FullName
+```
+
+**What is safe to delete.** `node_modules` in projects you are not working on right now, where a `package.json` sits next to it, a lockfile exists if you want the same versions back, you have internet to reinstall, and you did not patch files inside it. To get it back, run `npm install`, `pnpm install` or `yarn` in the project folder (`npm ci` is the strict clean install from `package-lock.json`). These are the same checks Devpit makes before it ticks anything.
+
+**Caches.** npm keeps a download cache, by default `%LocalAppData%\npm-cache` on Windows. The npm docs say it is self-healing, so the only reason to clear it is disk space: `npm cache verify` removes data no longer needed, and `npm cache clean --force` deletes it. `pnpm store prune` removes packages no project uses; the pnpm docs say it is harmless but not worth running often, since an unreferenced package may be needed again soon. Full Scan lists these caches too.
 ## How to get things back
 
 - **Review and Careful items:** open the Recycle Bin and restore them.
@@ -140,3 +152,12 @@ Choose **Resume interrupted deletes** later to finish the rest.
 - **Settings** lets you change the projects folder, the never-touch list and the "active project" window. See [Settings](/docs/features/settings).
 - Devpit keeps a running total of the space it has freed on your PC and shows it on this screen.
 - The full list of protections is on [Safety and privacy](/docs/safety-and-privacy).
+
+## Sources
+
+- [npm docs: npm ci](https://docs.npmjs.com/cli/commands/npm-ci)
+- [npm docs: npm cache](https://docs.npmjs.com/cli/commands/npm-cache)
+- [npm docs: cache setting (Windows default)](https://docs.npmjs.com/cli/using-npm/config#cache)
+- [pnpm docs: pnpm store prune](https://pnpm.io/cli/store)
+- [Microsoft: Get-ChildItem](https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem)
+- [Microsoft: Measure-Object](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/measure-object)

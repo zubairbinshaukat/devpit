@@ -1,23 +1,15 @@
 ---
 title: "Extract stopped: disk full, crash or power cut"
 description: "An in-place extract stopped with not enough disk space, or the PC crashed. Why a false disk full happens, how to resume or restore, and what to report."
+noindex: true
 sidebar:
   label: "Extract stopped or crashed"
 published: 2026-11-13
 related:
   - features/extract-archives-in-place
-  - blog/not-enough-disk-space-to-extract-windows
+  - blog/why-unzipping-needs-double-disk-space
   - blog/extract-124gb-zip-with-25gb-free
   - features/free-up-disk-space
-faq:
-  - question: "Why does hatchzip say not enough disk space when there is space?"
-    answer: "In hatchzip 0.1.10 on Windows, the space of the archive part already extracted is given back only when hatchzip closes the archive. During the run the free space looks lower than it is, so hatchzip can stop early. This is hatchzip issue 79. Running it again carries on, and Devpit does that by itself while each run makes progress."
-  - question: "Can I delete the .hatchzip files beside the archive?"
-    answer: "Not while the extraction is unfinished. They hold hatchzip's progress. Without them hatchzip cannot resume or restore the archive. Devpit never deletes, moves or edits them."
-  - question: "My PC crashed during an extract in place. Are my files lost?"
-    answer: "hatchzip is built so a crash leaves each file either written or still inside the archive, never neither. Reopen Devpit, open Free Up Disk Space, and choose Resume or Restore the archive. A hard kill was tested on one Windows 11 PC and resumed cleanly. A power cut was not tested."
-  - question: "Where are Devpit's extract logs?"
-    answer: "In %LOCALAPPDATA%\\devpit\\logs, one file per check, extraction or restore. Devpit keeps the newest 30. The password is never written, only whether one was given."
 ---
 
 **An in-place extract that stops is not lost.** hatchzip saves its progress as it goes. Reopen Devpit, open **Free Up Disk Space**, pick the unfinished extraction and choose **Resume**. Do not delete the files ending in `.hatchzip` beside the archive.

@@ -9,19 +9,7 @@ related:
   - features/extract-archives-in-place
   - blog/extract-124gb-zip-with-25gb-free
   - features/free-up-disk-space
-  - blog/reclaim-space-from-node-modules-on-windows
   - blog/move-100gb-between-computers
-faq:
-  - question: "Why does unzipping need so much free space?"
-    answer: "A normal extractor reads the archive while it writes the files, so both have to be on the disk at the same time. A 100 GB archive that unpacks to 100 GB needs 200 GB in total: the 100 GB already there plus 100 GB free. Compressed archives unpack bigger, so they need even more."
-  - question: "How much free space do I need to extract an archive?"
-    answer: "For a normal extract, at least the full unpacked size, on top of the archive. For an in-place extract with hatchzip, roughly the growth (unpacked size minus archive size), plus the biggest single file, plus a 2 GB reserve. hatchzip check prints the exact plan for your archive."
-  - question: "Can 7-Zip or WinRAR delete the archive while extracting?"
-    answer: "Not as it goes. They read from the archive while they write the files, so the archive has to stay until the end. Deleting it afterwards does not lower the peak. Removing the archive bit by bit during the extraction is what hatchzip does."
-  - question: "Is it safe to extract in place if the PC crashes?"
-    answer: "hatchzip records each finished file in a journal before it cuts the archive, so a crash leaves each file either written or still inside the archive. Running it again resumes, and hatchzip restore turns the rest back into a normal archive. A power cut was not tested by us."
-  - question: "Why can't a solid RAR or 7z be extracted in place?"
-    answer: "In a solid archive, many files are compressed as one block. The block can only be cut after all of it is unpacked, so you need room for the whole block. hatchzip refuses a solid RAR in place. You can still extract it and keep the archive."
 ---
 
 You have a 100 GB archive that unpacks to 110 GB, and 120 GB free. Plenty of room, you think. Then the extractor stops near the end: not enough disk space.
@@ -140,6 +128,24 @@ In my test, a hard kill of Devpit at 26% left two `.hatchzip-part` files and the
 
 One thing to remember: in place **removes the archive**. When it finishes, the archive is gone. Keep another copy of anything you cannot download or make again.
 
+<span id="other-fixes"></span>
+
+## Before you extract in place: four simpler fixes
+
+In place removes the archive, so try these first. They are in the order worth trying.
+
+1. **Extract to another drive.** The archive stays where it is, and only the destination needs room. In Explorer, **Extract All...** then **Browse**; in 7-Zip or WinRAR, **Extract files...** and change the destination; on the command line, `7z x "D:\Downloads\big.zip" -o"E:\Unpacked\big"`. An external USB drive works too. One trap: **dragging** files out of the 7-Zip window extracts them to the temp folder first (the 7-Zip FAQ says so), and the temp folder is usually on `C:`, so a drag can fill `C:` even when you drop the files elsewhere. Use the **Extract** command.
+2. **Free some space first.** If you are only a few gigabytes short, old `node_modules` folders, build output and package caches are often the quickest to find. [Free Up Disk Space](/docs/features/free-up-disk-space) lists them with sizes and deletes only what you tick. Windows' **Storage** settings and **Disk Cleanup** help with system files.
+3. **Extract only what you need.** Drag out only the folders you want (mind the temp note above), or name them on the command line: `7z x "D:\Downloads\big.zip" -o"E:\Unpacked" *.cpp -r` extracts only the `.cpp` files, the example from the 7-Zip docs.
+4. **Check whether the archive is solid.** 7z and RAR can be solid; zip cannot. Getting one file out of a solid archive means processing every file before it, so fix 3 can be slow. `7z l -slt "D:\Downloads\big.7z"` shows a `Solid` line. A solid RAR cannot be extracted in place at all.
+
+| Your situation | Try |
+| --- | --- |
+| Another drive has room | Extract there |
+| A few GB short | Free space, then extract |
+| You need only part of it | Extract only those files |
+| No room anywhere, zip or non-solid 7z/RAR | Extract in place |
+| Solid RAR and no room | Another drive, or free space. In place refuses it |
 ## Try it
 
 - On its own: [hatchzip on GitHub](https://github.com/xevrion/hatchzip). Run `hatchzip check` on your archive to see the plan.
@@ -149,5 +155,8 @@ One thing to remember: in place **removes the archive**. When it finishes, the a
 
 - [hatchzip on GitHub (MIT or Apache 2.0, by xevrion)](https://github.com/xevrion/hatchzip)
 - [hatchzip issue #79: false "not enough disk space" on NTFS](https://github.com/xevrion/hatchzip/issues/79)
+- [7-Zip FAQ: drag and drop uses a temp folder](https://www.7-zip.org/faq.html)
+- [7-Zip help, x command: `-o` and the `*.cpp` example](https://7-zip.opensource.jp/chm/cmdline/commands/extract_full.htm)
+- [Microsoft: Zip and unzip files](https://support.microsoft.com/en-us/windows/zip-and-unzip-files-8d28fa72-f2f9-712f-67df-f80cf89fd4e5)
 - [Devpit: Extract a big archive in place](/docs/features/extract-archives-in-place)
 - [Devpit: I unzipped a 124 GB archive with only 25 GB free](/docs/blog/extract-124gb-zip-with-25gb-free)

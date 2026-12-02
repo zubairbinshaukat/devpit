@@ -26,6 +26,12 @@ const devpitFields = z.object({
   seoTitle: z.string().max(70).optional(),
   /** Text shown on the generated social image instead of the page title (keep it under about 60 characters). */
   ogTitle: z.string().max(80).optional(),
+  /**
+   * Keep the page out of search: routeData.ts emits `noindex, follow` and the
+   * sitemap leaves it out. For pages that should exist (the app links to them,
+   * or people already in the docs use them) but are not meant for search.
+   */
+  noindex: z.boolean().optional(),
 });
 
 export const collections = {

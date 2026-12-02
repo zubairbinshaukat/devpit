@@ -7,18 +7,8 @@ tags: [file transfer, networking, windows]
 excerpt: "The arithmetic behind a big transfer, the rated speeds of Wi-Fi, Ethernet and USB, and why your real copy is slower than the box says."
 related:
   - features/share-files
-  - blog/direct-ethernet-cable-between-two-pcs
   - blog/transfer-files-between-two-pcs-over-wifi
-  - blog/resume-interrupted-file-copy-windows
-faq:
-  - question: "How long does it take to transfer 100 GB over Wi-Fi?"
-    answer: "Divide the size by your real speed. 100 GB is 100,000 MB, so at 50 MB per second it is 2,000 seconds, about 33 minutes, and at 20 MB per second it is 5,000 seconds, about 83 minutes. Measure your real speed with a small test copy first, because Wi-Fi speed changes with distance, walls and other devices."
-  - question: "Is a USB drive faster than copying over the network?"
-    answer: "It can be, but you copy twice: once onto the drive and once off it. Add both times. A fast external SSD on a fast USB port can beat Wi-Fi, while a slow USB stick can be slower than a cable between the PCs."
-  - question: "Why is my copy much slower than my Wi-Fi speed?"
-    answer: "The number on the router box is a theoretical maximum data rate. A real copy loses some of it to protocol overhead and to other devices, and it is also limited by the disks on both sides and by the number of files. Many small files copy slower than one big file."
-  - question: "Can I use cloud storage for 100 GB?"
-    answer: "Only with enough storage. A free Microsoft account has 5 GB of OneDrive storage and a Google Account has 15 GB shared across Gmail, Drive and Photos. The data also goes up to the internet and back down, so your internet upload speed usually sets the time."
+  - blog/copy-huge-folders-between-pcs-robocopy-resume
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -106,7 +96,7 @@ For planning, here is the same formula at a few example speeds. These are exampl
 
 ### 1. A cable between the two PCs, or both on the router by cable
 
-Gigabit Ethernet's rated 1 Gb/s is 125 MB/s at most, and it is steady. A cable does not drop or roam like Wi-Fi. If both PCs have 2.5 Gb/s ports, the ceiling is higher still. You can plug both into the router, or connect the two PCs directly: see [connect two PCs with an Ethernet cable](/docs/blog/direct-ethernet-cable-between-two-pcs).
+Gigabit Ethernet's rated 1 Gb/s is 125 MB/s at most, and it is steady. A cable does not drop or roam like Wi-Fi. If both PCs have 2.5 Gb/s ports, the ceiling is higher still. You can plug both into the router, or connect the two PCs directly: see [connect two PCs with an Ethernet cable](/docs/blog/transfer-files-between-two-pcs-over-wifi#cable).
 
 ### 2. An external SSD over a fast USB port
 
@@ -125,7 +115,7 @@ OneDrive and Google Drive work across the internet, not just your network. For 1
 1. **Free space.** The destination needs more free space than the total size.
 2. **File system.** No FAT32 destination if any file is over 4 GiB.
 3. **Power.** Plug both laptops in and stop both PCs from sleeping. `powercfg /change standby-timeout-ac 0` sets sleep to never while plugged in; set it back after.
-4. **A tool that can resume.** File Explorer cannot. Use robocopy with `/Z`, or a tool that resumes. See [resume an interrupted file copy](/docs/blog/resume-interrupted-file-copy-windows).
+4. **A tool that can resume.** File Explorer cannot. Use robocopy with `/Z`, or a tool that resumes. See [resume an interrupted file copy](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#resume).
 5. **Test first.** Copy one folder and measure.
 
 Devpit's [Share Files](/docs/features/share-files) does most of this list on its own for a copy between two Windows PCs: it measures the exact size first, checks free space, warns about FAT32 and long paths before it starts, keeps both PCs awake, copies up to 16 files at once, and resumes where it stopped.

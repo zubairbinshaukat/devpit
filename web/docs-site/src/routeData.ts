@@ -17,7 +17,8 @@ import { getEntry } from 'astro:content';
 
 // The body font's Latin subset. Preloading it starts the download with the HTML
 // instead of after the CSS, which is what keeps the first paint on the real font.
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+// (web/fonts is shared with the landing page; see web/tokens.css.)
+import bodyFont from '../../fonts/hanken-grotesk.woff2?url';
 
 import { BASE, SITE } from '../site.config.mjs';
 import { cleanHref, hrefFor } from './lib/href';
@@ -206,6 +207,9 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
       }
     }
   } else {
+    // A page with `noindex: true` stays reachable but out of search (and out
+    // of the sitemap, see scripts/lib/noindex.mjs). Its links are followed.
+    if (data.noindex) robots = 'noindex, follow';
     // Starlight appends " | Devpit Docs". Keep the whole <title> within about
     // 60 characters: use " | Devpit" when that is shorter and fits, else none.
     // A page with a long H1 (a full error message) can give a short `seoTitle`.
@@ -239,14 +243,13 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
 
   // ---- links shared with the landing page ---------------------------------
   head.push(
-    { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: geistLatin, crossorigin: '' } },
+    { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: bodyFont, crossorigin: '' } },
     // Google Search only shows a favicon that is a multiple of 48px square.
     { tag: 'link', attrs: { rel: 'icon', href: '/icon-192.png', type: 'image/png', sizes: '192x192' } },
     { tag: 'link', attrs: { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' } },
     { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
     { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
-    { tag: 'meta', attrs: { name: 'theme-color', content: '#11111b', media: '(prefers-color-scheme: dark)' } },
-    { tag: 'meta', attrs: { name: 'theme-color', content: '#eff1f5', media: '(prefers-color-scheme: light)' } },
+    { tag: 'meta', attrs: { name: 'theme-color', content: '#f3f4f7' } },
   );
   // One sitemap for the whole site: web/scripts/build.mjs merges the docs
   // sitemap into /sitemap.xml, so point crawlers there.

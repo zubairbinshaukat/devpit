@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { BASE, DIST, Report, SITE, builtPages, requireDist } from './lib/dist.mjs';
+import { noindexPaths } from './lib/noindex.mjs';
 
 requireDist();
 const r = new Report('check-meta');
@@ -17,6 +18,15 @@ const titles = new Map();
 const descriptions = new Map();
 const meta = (root, sel) => root.querySelector(sel)?.getAttribute('content')?.trim();
 const pages = builtPages();
+const noindex = noindexPaths();
+// The docs' own sitemap (web/scripts/build.mjs merges it into /sitemap.xml later).
+const sitemapFile = path.join(DIST, 'sitemap-0.xml');
+const sitemapLocs = new Set(
+  fs.existsSync(sitemapFile) ? [...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : [],
+);
+for (const u of noindex) {
+  if (!pages.some((p) => p.urlPath === u)) r.error(u, 'has noindex: true but no built page');
+}
 
 for (const p of pages) {
   const where = p.rel;
@@ -83,8 +93,12 @@ for (const p of pages) {
   if (!root.querySelector('html')?.getAttribute('lang')) r.error(where, 'missing <html lang>');
   const robots = meta(root, 'meta[name="robots"]') ?? '';
   const thin = /^blog\/(tags\/|authors\/|\d+\.html)/.test(p.rel);
-  if (/noindex/i.test(robots) && !thin) r.error(where, 'page is noindex');
-  if (thin && !/noindex/i.test(robots)) r.error(where, 'thin blog archive page should be noindex');
+  // `noindex: true` in the frontmatter: reachable, links followed, not in search.
+  const flagged = noindex.has(p.urlPath);
+  if (/noindex/i.test(robots) && !thin && !flagged) r.error(where, 'page is noindex');
+  if ((thin || flagged) && !/noindex/i.test(robots)) r.error(where, `${flagged ? 'frontmatter-noindex' : 'thin blog archive'} page should be noindex`);
+  if (flagged && !/\bfollow\b/i.test(robots.replace(/nofollow/gi, ''))) r.error(where, 'noindex page must still be "follow"');
+  if (flagged && sitemapLocs.has(`${SITE}${p.urlPath}`)) r.error(where, 'noindex page is listed in the sitemap');
   const draft = /\(draft\)| draft$|^Draft/i.test(title) || /Draft page that is being written/.test(desc);
   if (draft && process.env.ALLOW_DRAFTS !== '1') r.warn(where, 'looks like a draft page');
 }

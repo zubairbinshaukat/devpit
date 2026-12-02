@@ -1,6 +1,7 @@
 ---
 title: "My AI agent changed an account without asking"
 description: "An AI agent switched which account a tool uses through Devpit? Why that needs --yes, how to see what changed, how to undo it, and how to stop it next time."
+noindex: true
 sidebar:
   label: "AI agent changed an account"
 related:
@@ -8,11 +9,6 @@ related:
   - features/accounts
   - troubleshooting/accounts-undo-file-changed-by-hand
   - troubleshooting/accounts-wrong-account-used
-faq:
-  - question: "Can an AI agent change my accounts through Devpit without --yes?"
-    answer: "No. An agent runs devpit with no terminal to answer in. Then every command that would change something changes nothing and exits with code 3 unless --yes is on the command line."
-  - question: "Can I undo a change an agent made?"
-    answer: "Yes, the same way as any account change: run devpit undo, or press u on the Accounts page. Both show what will be put back and ask first, with No as the default."
 ---
 
 Devpit changes an account only after a yes.

@@ -6,24 +6,9 @@ sidebar:
   order: 10
 published: 2026-09-29
 related:
-  - features/network-tools
+  - features/fix-stuck-ports
   - safety-and-privacy
   - troubleshooting
-faq:
-  - question: "How fast is the copy?"
-    answer: "The network sets the speed limit. Time is the folder size divided by your real speed. Devpit shows the real speed and the time left while it copies, so measure it on your own network. A direct hotspot can be faster, because the copy skips the router, but Devpit makes no promise. It checks the link and offers to go back if the hotspot is clearly slower."
-  - question: "What is Direct hotspot?"
-    answer: "A mode where the sharing PC starts its own Wi-Fi hotspot and the other PC joins it, so the copy goes straight between the two PCs. Devpit suggests it only when the sharing PC is on Wi-Fi with a Wi-Fi 6 or newer card. You can always pick your normal network instead. When the copy ends, Devpit stops the hotspot it started and puts the other PC back on its own Wi-Fi."
-  - question: "Does Direct hotspot change my hotspot settings?"
-    answer: "By default Devpit starts your hotspot with the name and password already saved in Windows. If the saved band is not 5 GHz, Devpit asks first. You can switch it to 5 GHz, which stays switched after sharing, use a temporary name and password for this share only, or keep it as it is. Devpit never changes anything without that choice."
-  - question: "What if the Wi-Fi drops halfway?"
-    answer: "Devpit waits until the other PC answers again and carries on by itself, as long as Devpit stays open. If you stopped the copy or closed Devpit, open Share Files and choose the resume entry. Finished files are skipped and half-copied files carry on."
-  - question: "Does the other PC need Devpit?"
-    answer: "No. The sharing PC shows the address, share name, user name and password, plus a net use line and a robocopy line for someone who does not have Devpit. Copying works whether or not the other PC has Devpit. With a direct hotspot, a PC without Devpit joins the hotspot by hand from the Windows Wi-Fi list and then uses the same two lines."
-  - question: "Does Devpit use my Windows password to share?"
-    answer: "No. Devpit creates a temporary login just for this share, so your own Windows password is never used. Stop sharing removes it. If it is ever left behind, it expires by itself after 48 hours."
-  - question: "What does Devpit change in the firewall?"
-    answer: "It turns on the File and Printer Sharing rule for incoming SMB, named FPS-SMB-In-TCP, only if that rule is off. When you stop sharing it turns off only the rule it turned on. A direct hotspot adds one more rule, named like devpit-hs-x7k2, that lets in file sharing from the hotspot's own network only. It is removed when you stop."
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -216,7 +201,7 @@ This works as long as Devpit stays open.
 
 You can also stop it yourself with <kbd>Esc</kbd>.
 Closing Devpit in the middle also leaves the copy to resume.
-To resume a copy made without Devpit, see [resume an interrupted file copy](/docs/blog/resume-interrupted-file-copy-windows).
+To resume a copy made without Devpit, see [resume an interrupted file copy](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#resume).
 
 1. Open Devpit and choose **Share Files**.
 2. Choose **Resume the copy from** the other PC. It shows how much is already copied.
@@ -242,11 +227,11 @@ If the folder you received holds a big archive (a `.zip`, `.7z` or `.rar` of 1 G
 - A direct hotspot skips the router, so it can be faster. It can also be slower, for example when the card runs the hotspot at a lower link rate than your Wi-Fi. That is why Devpit checks the link after the other PC joins and offers to go back.
 - Windows needs this PC to be connected to a network before it can start a hotspot.
 - A PC that ran its own Mobile Hotspot before can hold the hotspot's address itself, and then it cannot reach the sharing PC. Devpit checks this after it joins a hotspot, and when you type an address, and offers a one-prompt fix. A PC that joined by hand from the Windows Wi-Fi list can have the same problem. Typing the sharing PC's address in Devpit's receiving screen catches it. See [If this PC is talking to itself](#if-this-pc-is-talking-to-itself).
-- For the fastest, steadiest link, connect the two PCs with a cable. See [connect two PCs with an Ethernet cable](/docs/blog/direct-ethernet-cable-between-two-pcs).
+- For the fastest, steadiest link, connect the two PCs with a cable. See [connect two PCs with an Ethernet cable](/docs/blog/transfer-files-between-two-pcs-over-wifi#cable).
 - It works in any Windows language.
 - It works whether or not the other PC has Devpit.
 - If this PC has strict password rules, Windows can refuse a 6-digit code and Devpit says so. Open Local Security Policy, then Account Policies, then Password Policy. Set the minimum password length to 6 or less and turn off the complexity rule, then share again.
-- Both PCs must be on the same network, or the receiving PC must join the sharing PC's direct hotspot. Sending over the internet is not part of this feature. For phones, Macs or other ways to move files, see [transfer files between two PCs over Wi-Fi](/docs/blog/transfer-files-between-two-pcs-over-wifi) and [LocalSend vs Quick Share vs Syncthing](/docs/blog/localsend-vs-quick-share-vs-syncthing).
+- Both PCs must be on the same network, or the receiving PC must join the sharing PC's direct hotspot. Sending over the internet is not part of this feature. For phones, Macs or other ways to move files, see [transfer files between two PCs over Wi-Fi](/docs/blog/transfer-files-between-two-pcs-over-wifi) and [LocalSend vs Quick Share vs Syncthing](/docs/blog/transfer-files-between-two-pcs-over-wifi#compared).
 
 ## Safety
 
@@ -268,5 +253,5 @@ If the folder you received holds a big archive (a `.zip`, `.7z` or `.rar` of 1 G
 - **Cleanup stops a leftover hotspot when it can tell it is Devpit's.** After a crash of both Devpit and its helper, `devpit share cleanup` (or **Clean up an old share**) removes the rule and turns the setting back on. It stops your saved hotspot only if it still has the name Devpit recorded. It cannot tell a temporary `Devpit-` hotspot from another one, so it leaves that one on. If that setting was on before, Windows then ends the hotspot a few minutes after the last device leaves. If it is still on, turn it off in Settings, Network & internet, Mobile hotspot.
 - **On the other PC,** Devpit deletes only the Wi-Fi entry it added, and reconnects to the network the PC was on before.
 - Share only the folder you mean to. Anyone on your network who has the password can read it while it is shared.
-- Devpit does not turn on SMB encryption for the share. Unless your Windows is set to require it, the files cross the network unencrypted. Use it on a network you trust. See [SMB vs FTP vs HTTP](/docs/blog/smb-vs-ftp-vs-http-local-network) for what SMB protects and what it does not.
+- Devpit does not turn on SMB encryption for the share. Unless your Windows is set to require it, the files cross the network unencrypted. Use it on a network you trust. See [SMB vs FTP vs HTTP](/docs/blog/transfer-files-between-two-pcs-over-wifi#protocols) for what SMB protects and what it does not.
 - Devpit refuses to share Windows folders, Program Files, the shared program data folder, or the whole system drive.

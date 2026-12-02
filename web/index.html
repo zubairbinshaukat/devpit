@@ -1,59 +1,48 @@
 <!DOCTYPE html>
-<!-- Background effect: data-effect="rays" (light rays) or "blackhole" -->
-<html lang="en" data-effect="rays">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- SEO -->
-  <title>Devpit — Developer Toolkit for Windows</title>
-  <meta name="description" content="Free, open-source developer toolkit for Windows by zubyr: the right account in every folder, disk space back, stuck ports freed, tools updated, folders moved.">
+  <title>Devpit: a pit stop for your Windows dev machine</title>
+  <meta name="description" content="Free, open-source terminal menu that keeps a Windows dev machine in order: the right account per folder, disk space, tools and ports. Asks before it changes anything.">
+  <link rel="canonical" href="https://devpit.zubyr.dev/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Zubair bin Shaukat">
   <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
   <link rel="alternate" type="application/rss+xml" href="/docs/blog/rss.xml" title="Devpit blog">
-  <meta name="author" content="Zubair bin Shaukat">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#030305">
-  <link rel="canonical" href="https://devpit.zubyr.dev/">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Devpit">
-  <meta property="og:title" content="Devpit — Developer Toolkit for Windows">
-  <meta property="og:description" content="The right account in every folder for Claude Code, Git, GitHub and more, plus disk space, stuck ports, updates and PC-to-PC transfers. Free and open source.">
+  <meta property="og:title" content="Devpit: a pit stop for your Windows dev machine">
+  <meta property="og:description" content="One terminal menu, for you and your AI agent: the right account in every folder, room on the disk, tools that work. It asks before it changes anything.">
   <meta property="og:url" content="https://devpit.zubyr.dev/">
   <meta property="og:image" content="https://devpit.zubyr.dev/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Devpit: a pit stop for your dev machine. A free developer toolkit for Windows, installed with irm devpit.zubyr.dev/install | iex">
+  <meta property="og:image:alt" content="Devpit: a pit stop for your Windows dev machine">
   <meta property="og:locale" content="en_US">
-
-  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@zubyrdev">
   <meta name="twitter:creator" content="@zubyrdev">
-  <meta name="twitter:title" content="Devpit — Developer Toolkit for Windows">
-  <meta name="twitter:description" content="Free, open-source toolkit for Windows developers: the right account in every folder, disk space back, stuck ports freed and tools updated.">
+  <meta name="twitter:title" content="Devpit: a pit stop for your Windows dev machine">
+  <meta name="twitter:description" content="One terminal menu, for you and your AI agent: the right account in every folder, room on the disk, tools that work.">
   <meta name="twitter:image" content="https://devpit.zubyr.dev/og-image.png">
 
-  <!-- Icons (PNG / ICO, generated from the Devpit logo). Google Search only
-       shows a favicon that is a multiple of 48px square, hence the 192px one. -->
   <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#f3f4f7">
+  <meta name="color-scheme" content="light">
 
-  <!-- Fonts: Geist (UI + headlines), Instrument Serif (italic accents), JetBrains Mono (terminal) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
-
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Structured data. The FAQPage answers are the visible FAQ below, word for word. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +51,6 @@
         "@type": "Person",
         "@id": "https://zubyr.dev/#person",
         "name": "Zubair bin Shaukat",
-        "alternateName": ["Zubair Bin Shaukat", "zubyr", "ZUBYR"],
         "url": "https://zubyr.dev",
         "image": "https://devpit.zubyr.dev/author-avatar.webp",
         "jobTitle": "Software Engineer",
@@ -70,8 +58,7 @@
         "sameAs": [
           "https://github.com/zubairbinshaukat",
           "https://www.linkedin.com/in/zubairbinshaukat",
-          "https://x.com/zubyrdev",
-          "https://www.instagram.com/zubairbinshaukat"
+          "https://x.com/zubyrdev"
         ]
       },
       {
@@ -79,7 +66,6 @@
         "@id": "https://devpit.zubyr.dev/#website",
         "url": "https://devpit.zubyr.dev/",
         "name": "Devpit",
-        "alternateName": ["Devpit CLI", "Devpit by Zubair bin Shaukat", "Devpit by zubyr"],
         "publisher": { "@id": "https://zubyr.dev/#person" },
         "inLanguage": "en"
       },
@@ -87,55 +73,20 @@
         "@type": "SoftwareApplication",
         "@id": "https://devpit.zubyr.dev/#app",
         "name": "Devpit",
-        "alternateName": "Devpit CLI",
         "url": "https://devpit.zubyr.dev/",
-        "description": "Free, open-source toolkit (CLI) for developers on Windows: the right account in every folder for Claude Code, Git, GitHub and more, plus disk space cleanup, stuck ports, installs and updates, and big-folder transfers between PCs, from one terminal menu.",
+        "description": "A free, open-source terminal menu for Windows developers and their AI agents: the right account in every folder, disk space back, tools updated, stuck ports freed and big folders moved between PCs. It asks before it changes anything.",
         "applicationCategory": "DeveloperApplication",
-        "applicationSubCategory": "Developer tools",
         "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "0.5.4",
         "author": { "@id": "https://zubyr.dev/#person" },
-        "creator": { "@id": "https://zubyr.dev/#person" },
         "codeRepository": "https://github.com/zubairbinshaukat/devpit",
         "programmingLanguage": "Go",
         "downloadUrl": "https://github.com/zubairbinshaukat/devpit/releases/latest",
-        "installUrl": "https://devpit.zubyr.dev/install",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "screenshot": "https://devpit.zubyr.dev/og-image.png",
-        "image": "https://devpit.zubyr.dev/logo.png",
-        "featureList": [
-          "Use the right account in every folder for Claude Code, Git, GitHub, Vercel, Firebase, Supabase and Cloudflare",
-          "See which account each tool uses in a folder, and why",
-          "Preview every account change in plain words, undo it, and verify before you deploy",
-          "Run two Claude Code accounts on one PC and share your skills between them",
-          "Free disk space from node_modules, build folders, package caches, Docker leftovers and old Scoop versions",
-          "Free busy ports such as 3000, 5173 and 8080, and check your network",
-          "Install developer apps and update everything through winget, Scoop, Chocolatey and npm at once",
-          "Copy big folders between two Windows PCs on the same network, with live progress and resume",
-          "Read a PC's battery, memory, drives and Windows on one read-only page, with a Buyer's check for used laptops",
-          "Command line with --json output for scripts and AI agents"
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://devpit.zubyr.dev/#faq",
-        "mainEntity": [
-          { "@type": "Question", "name": "What is Devpit?", "acceptedAnswer": { "@type": "Answer", "text": "Devpit (also searched as Devpit CLI) is a free, open-source toolkit for developers on Windows. One terminal menu puts the right account in every folder, frees disk space, fixes stuck ports, installs and updates your tools and moves big folders between PCs." } },
-          { "@type": "Question", "name": "Can I use two Claude Code accounts on one PC?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add both in Accounts, then choose which one each folder uses. Devpit gives every extra account its own Claude Code config folder (CLAUDE_CONFIG_DIR, the multi-account method Claude Code documents) and sets it only for the claude process started in that folder. Your skills can be shared with the other account and your settings copied over; plugins are installed per account from the same list." } },
-          { "@type": "Question", "name": "Where are my tokens stored?", "acceptedAnswer": { "@type": "Answer", "text": "Where they already were. Each tool keeps its own login: Claude Code in its account folder, and gh, Vercel, Firebase, Supabase and Wrangler in their own storage. Devpit never stores, shows, copies or uploads a token. Its rules file holds only account names, emails and folder paths." } },
-          { "@type": "Question", "name": "Does Devpit change my repo?", "acceptedAnswer": { "@type": "Answer", "text": "No. Folder rules live in Devpit's own files in your user profile, never in a repo, so nothing shows up in git status. For Git, Devpit adds marked lines to your global Git config that point at its own rules file, and devpit accounts cleanup removes exactly what it added. Every change is previewed first and can be undone." } },
-          { "@type": "Question", "name": "Does it work in VS Code and desktop apps?", "acceptedAnswer": { "@type": "Answer", "text": "In terminals, yes: Windows Terminal, PowerShell, cmd, Git Bash and the VS Code terminal, and AI agents or scripts that run the tool from a folder. Editor extensions and desktop apps keep their own login, so Devpit does not switch those." } },
-          { "@type": "Question", "name": "Which tools can Accounts switch?", "acceptedAnswer": { "@type": "Answer", "text": "Claude Code, Git, GitHub, Vercel, Firebase, Supabase and Cloudflare (beta, folder rules only). Convex is shown and checked but not switched, because Convex picks the account per project." } },
-          { "@type": "Question", "name": "Who made Devpit?", "acceptedAnswer": { "@type": "Answer", "text": "Devpit is built by Zubair bin Shaukat (zubyr), a software engineer from Lahore, Pakistan. His portfolio is at zubyr.dev and the source is on GitHub under the MIT license." } },
-          { "@type": "Question", "name": "Is it safe to delete node_modules?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. node_modules comes back when you run npm install (or pnpm or yarn install). Devpit labels it Safe, shows the size first and never deletes anything until you confirm." } },
-          { "@type": "Question", "name": "How do I fix \"port 3000 is already in use\" on Windows?", "acceptedAnswer": { "@type": "Answer", "text": "Open Devpit, choose Ports & Network, then Fix stuck ports & apps, and type 3000. Devpit shows which app is holding the port and stops it after you confirm." } },
-          { "@type": "Question", "name": "How do I copy a big folder between two PCs on the same Wi-Fi?", "acceptedAnswer": { "@type": "Answer", "text": "On the PC that has the files, open Devpit, choose Share Files, then Share a folder, and approve one admin prompt. Devpit shows the IP address, a temporary user name and a password. On the other PC, choose Copy from a shared folder, or type the two lines from the card (net use, then robocopy) if that PC does not have Devpit. You see live progress, and the copy resumes if the network drops. Comparing tools? Read every way to move files between two PCs." } },
-          { "@type": "Question", "name": "How do I install Devpit?", "acceptedAnswer": { "@type": "Answer", "text": "Three ways, all in PowerShell. The one-liner irm devpit.zubyr.dev/install | iex downloads the latest release, checks its SHA256 and adds it to your PATH. With winget, run winget install Zubyr.Devpit. Scoop users add the zubyr bucket and run scoop install devpit, and scoop update keeps it current." } },
-          { "@type": "Question", "name": "Is Devpit free and safe to install?", "acceptedAnswer": { "@type": "Answer", "text": "Free and open source under the MIT license. Releases are built on GitHub Actions with SHA256 checksums, and the install script is short enough to read in a minute." } },
-          { "@type": "Question", "name": "Does Devpit collect my data?", "acceptedAnswer": { "@type": "Answer", "text": "Not unless you opt in. Usage stats are off by default and only send totals such as space freed; file names, paths and usernames are never sent. Set DEVPIT_NO_TELEMETRY=1 and nothing is ever sent. Accounts talks to no server of its own: the only network traffic is each tool's own sign-in and who-am-I check." } },
-          { "@type": "Question", "name": "Does it work on Mac or Linux?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 and 11 (x64 and ARM64) today. Linux and macOS are planned." } }
-        ]
+        "screenshot": "https://devpit.zubyr.dev/shots/home-menu-1280.webp",
+        "image": "https://devpit.zubyr.dev/logo.png"
       }
     ]
   }
@@ -145,489 +96,383 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Background: WebGL light rays (drawn by main.js in a worker) + CSS rays underneath -->
-  <canvas id="space" class="space" aria-hidden="true"></canvas>
-  <div class="space-fallback" aria-hidden="true"></div>
-  <div class="junk-layer" id="junk-layer" aria-hidden="true"></div>
-
-  <!-- ===================== NAV ===================== -->
-  <header class="nav" id="top">
-    <div class="nav__pill">
-      <a class="brand" href="#top">
-        <img class="brand__mark" src="logo-mark.png" alt="" width="31" height="22">
-        <span class="brand__name">Devpit</span>
+  <header class="top" id="top">
+    <div class="wrap top__in">
+      <a class="mark" href="/" aria-label="Devpit home">
+        <span class="mark__badge">DEVPIT</span><span class="mark__ver">v0.5.4</span>
       </a>
-      <nav class="nav__links" aria-label="Main">
-        <a href="#demo">Demo</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#accounts">Accounts</a>
-        <a href="#safety">Safety</a>
-        <a href="#faq">FAQ</a>
-        <a href="/docs">Docs</a>
+      <nav class="top__nav" aria-label="Main">
+        <div class="top__group">
+          <a href="#accounts">Accounts</a>
+          <a href="#disk">Disk space</a>
+          <a href="#upkeep">Upkeep</a>
+          <a href="#two-pcs">Two PCs</a>
+        </div>
+        <div class="top__group">
+          <a href="/docs">Docs</a>
+          <a href="/docs/blog">Blog</a>
+          <a class="top__gh" href="https://github.com/zubairbinshaukat/devpit" rel="noopener">GitHub</a>        </div>
       </nav>
-      <a class="star" href="https://github.com/zubairbinshaukat/devpit" rel="noopener">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        <span data-stat="stars">Star</span>
-      </a>
     </div>
   </header>
 
   <main id="main">
-    <!-- ===================== HERO ===================== -->
+
+    <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Free &amp; open source <span class="eyebrow__sep" aria-hidden="true"></span> Windows 10 &amp; 11</p>
-        <h1 class="hero__title" id="hero-title">A pit stop for your <em>dev machine.</em></h1>
-        <p class="hero__lede">Devpit is a free, open-source toolkit for Windows developers: the right account in every folder, disk space back, stuck ports freed, tools updated and big folders moved between PCs. One menu.</p>
+      <div class="wrap hero__grid">
+        <div class="hero__head">
+          <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Free and open source, for Windows 10 and 11</p>
+          <h1 class="hero__title" id="hero-title">A pit stop for your Windows dev machine.</h1>
+        </div>
+        <div class="hero__side">
+          <p class="hero__lede">Wrong account in this folder? Disk full again? Port 3000 stuck? Devpit is one terminal menu that fixes the small things that stop you coding. You or your AI agent can run it, and it asks before it changes anything.</p>
 
-        <div class="install-group" data-install-group>
-          <div class="install__tabs" role="tablist" aria-label="Install method">
-            <button class="install__tab is-active" type="button" role="tab" id="tab-ps-1" aria-selected="true" aria-controls="panel-ps-1" data-method="ps">PowerShell</button>
-            <button class="install__tab" type="button" role="tab" id="tab-winget-1" aria-selected="false" aria-controls="panel-winget-1" data-method="winget" tabindex="-1">winget</button>
-            <button class="install__tab" type="button" role="tab" id="tab-scoop-1" aria-selected="false" aria-controls="panel-scoop-1" data-method="scoop" tabindex="-1">Scoop</button>
-          </div>
-          <div class="install" id="panel-ps-1" role="tabpanel" aria-labelledby="tab-ps-1" data-panel="ps">
-            <span class="install__ps" aria-hidden="true">PS&gt;</span>
-            <code class="install__cmd">irm devpit.zubyr.dev/install | iex</code>
-            <button class="copy" type="button" data-copy="irm https://devpit.zubyr.dev/install | iex" aria-label="Copy install command">
-              <svg class="ico ico--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15V6.5a2 2 0 0 1 2-2H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ico ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="install" id="panel-winget-1" role="tabpanel" aria-labelledby="tab-winget-1" data-panel="winget" hidden>
-            <span class="install__ps" aria-hidden="true">PS&gt;</span>
-            <code class="install__cmd">winget install Zubyr.Devpit</code>
-            <button class="copy" type="button" data-copy="winget install Zubyr.Devpit" aria-label="Copy winget install command">
-              <svg class="ico ico--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15V6.5a2 2 0 0 1 2-2H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ico ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="install install--multi" id="panel-scoop-1" role="tabpanel" aria-labelledby="tab-scoop-1" data-panel="scoop" hidden>
-            <div class="install__lines">
-              <div class="install__line"><span class="install__ps" aria-hidden="true">PS&gt;</span><code class="install__cmd">scoop bucket add zubyr https://github.com/zubairbinshaukat/scoop-bucket</code></div>
-              <div class="install__line"><span class="install__ps" aria-hidden="true">PS&gt;</span><code class="install__cmd">scoop install devpit</code></div>
+          <div class="install" data-install>
+            <div class="install__tabs" role="tablist" aria-label="Install with">
+              <button type="button" role="tab" id="tab-winget" aria-selected="true" aria-controls="pane-winget" data-method="winget">winget</button>
+              <button type="button" role="tab" id="tab-scoop" aria-selected="false" aria-controls="pane-scoop" data-method="scoop" tabindex="-1">scoop</button>
+              <button type="button" role="tab" id="tab-ps" aria-selected="false" aria-controls="pane-ps" data-method="ps" tabindex="-1">script</button>
             </div>
-            <button class="copy" type="button" data-copy="scoop bucket add zubyr https://github.com/zubairbinshaukat/scoop-bucket&#10;scoop install devpit" aria-label="Copy Scoop install commands">
-              <svg class="ico ico--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15V6.5a2 2 0 0 1 2-2H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ico ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-        <p class="install__alt">or grab the <a href="https://github.com/zubairbinshaukat/devpit/releases/latest" rel="noopener">.exe from GitHub Releases</a> <span aria-hidden="true">·</span> then type <code>devpit</code></p>
-        <a class="hero__docs" href="/docs/getting-started">Read the docs <span aria-hidden="true">→</span></a>
-      </div>
-
-      <!-- The black hole is drawn centered on this element -->
-      <div class="hole-anchor" id="hole-top" aria-hidden="true"></div>
-
-      <!-- ===================== TERMINAL DEMO ===================== -->
-      <div class="wrap stage" id="demo">
-        <h2 class="visually-hidden">See Devpit run</h2>
-        <figure class="term" aria-label="Animated Devpit terminal demo">
-          <div class="term__bar">
-            <div class="term__tabs" role="tablist" aria-label="Demo scenarios">
-              <button type="button" role="tab" class="tab is-active" id="demo-tab-0" aria-selected="true" aria-controls="term" data-scene="0">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5.5h4.5M19.5 3l2.5 2.5L19.5 8M22 12.5h-4.5M19.5 10 17 12.5l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Accounts</span>
-              </button>
-              <button type="button" role="tab" class="tab" id="demo-tab-1" aria-selected="false" aria-controls="term" data-scene="1" tabindex="-1">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12.5" width="18" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 12.5 8 4.5h8l2.5 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                <span>Disk space</span>
-              </button>
-              <button type="button" role="tab" class="tab" id="demo-tab-2" aria-selected="false" aria-controls="term" data-scene="2" tabindex="-1">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3a6 6 0 0 1-12 0zM12 16.5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Port 3000</span>
-              </button>
-              <button type="button" role="tab" class="tab" id="demo-tab-3" aria-selected="false" aria-controls="term" data-scene="3" tabindex="-1">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.7-4.4M4 3.5v4h4M4 13a8 8 0 0 0 14.7 4.4M20 20.5v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Update all</span>
-              </button>
-              <button type="button" role="tab" class="tab" id="demo-tab-4" aria-selected="false" aria-controls="term" data-scene="4" tabindex="-1">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M12 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Get Devpit</span>
-              </button>
+            <div class="install__pane" role="tabpanel" id="pane-winget" aria-labelledby="tab-winget" data-pane="winget">
+              <code><span class="ps" aria-hidden="true">PS&gt; </span>winget install Zubyr.Devpit<span class="caret" aria-hidden="true"></span></code>
+              <button class="copy" type="button" data-copy="winget install Zubyr.Devpit">copy</button>
             </div>
-            <div class="term__win" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="install__pane" role="tabpanel" id="pane-scoop" aria-labelledby="tab-scoop" data-pane="scoop" hidden>
+              <code><span class="ps" aria-hidden="true">PS&gt; </span>scoop bucket add zubyr https://github.com/zubairbinshaukat/scoop-bucket<br><span class="ps" aria-hidden="true">PS&gt; </span>scoop install devpit</code>
+              <button class="copy" type="button" data-copy="scoop bucket add zubyr https://github.com/zubairbinshaukat/scoop-bucket&#10;scoop install devpit">copy</button>
+            </div>
+            <div class="install__pane" role="tabpanel" id="pane-ps" aria-labelledby="tab-ps" data-pane="ps" hidden>
+              <code><span class="ps" aria-hidden="true">PS&gt; </span>irm devpit.zubyr.dev/install | iex</code>
+              <button class="copy" type="button" data-copy="irm https://devpit.zubyr.dev/install | iex">copy</button>
+            </div>
           </div>
-          <div class="term__body" id="term" role="tabpanel" aria-labelledby="demo-tab-0" tabindex="0" aria-live="off"></div>
-          <div class="term__keys" id="term-keys" aria-hidden="true"></div>
-          <div class="term__press" id="term-press" aria-hidden="true"></div>
-        </figure>
-
-        <!-- Plain-language subtitles, synced to the terminal -->
-        <div class="subs">
-          <div class="subs__dots" id="subs-dots" aria-hidden="true"></div>
-          <p class="subs__text" id="subs-text" aria-live="polite"></p>
-          <div class="subs__side">
-            <span class="subs__metric" id="subs-metric"></span>
-            <button class="subs__pause" type="button" id="demo-pause" aria-pressed="false" aria-label="Pause demo">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path id="pause-path" d="M8.5 5.5v13M15.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Text transcript for crawlers and screen readers -->
-        <div class="visually-hidden">
-          <p>Demo 1, Accounts: typing devpit opens the main menu with Accounts first. The Accounts page lists every tool with the account it uses in C:\Work\client-api and why: Claude Code uses default (you@gmail.com) everywhere, Git and GitHub use the work account by a folder rule on C:\Work, Vercel and Cloudflare use the default everywhere, Convex is set by the project's .env.local, Firebase is not signed in and Supabase is not installed. Choosing Claude Code, then Use another account here, then work (you@work.com) shows a plain-words preview with the default answer No. After confirming, Devpit writes the folder rule, checks who is signed in and shows a done card with verify and undo. Verify confirms Claude Code, Git and GitHub match.</p>
-          <p>Demo 2, Free Up Disk Space: a full scan checks projects, package caches, Docker and Scoop, then lists node_modules (1.84 GB), .next (610 MB), npm cache (3.1 GB), Docker build cache (2.4 GB) and old Scoop versions (750 MB), each labeled Safe, Review or Careful. After confirming, Devpit frees 8.7 GB in 42 seconds.</p>
-          <p>Demo 3, Ports &amp; Network: npm run dev fails with EADDRINUSE on port 3000. In Fix stuck ports &amp; apps, typing 3000 shows node.exe holds the port; after confirming, the port is free and the dev server starts.</p>
-          <p>Demo 4, Install &amp; Update: Update everything checks Scoop, winget and npm, lists five updates, and installs the four ticked ones.</p>
-          <p>Demo 5, getting Devpit: irm https://devpit.zubyr.dev/install | iex downloads Devpit, verifies its SHA256 checksum and adds it to PATH.</p>
+          <p class="hero__facts">Then type <code>devpit</code>. No admin rights needed. Windows 10 and 11, x64 and ARM64. Free and open source (MIT).</p>
+          <p class="hero__links"><a class="btn btn--solid" href="/docs/getting-started">Take the two-minute tour</a> <a class="btn" href="https://github.com/zubairbinshaukat/devpit" rel="noopener">Read the source on GitHub</a></p>
         </div>
       </div>
-    </section>
 
-    <!-- ===================== COUNTER (hidden until /api/stats reports real totals over 100 GB) ===================== -->
-    <section class="count" id="stats" aria-labelledby="count-title" hidden>
-      <div class="wrap count__inner">
-        <h2 class="count__label" id="count-title">Freed by Devpit users so far</h2>
-        <p class="count__num"><span data-stat="totalGB">0</span><span class="count__unit">GB</span></p>
-        <p class="count__row">
-          <span><b data-stat="weekGB">0 GB</b> this week</span>
-          <span><b data-stat="users">0</b> people</span>
-          <span><b data-stat="biggest">0 GB</b> biggest single cleanup</span>
-        </p>
-        <p class="count__note">Opt-in, anonymous totals. No file names, no paths.</p>
-      </div>
-    </section>
-
-    <!-- ===================== TOOLKIT (mirrors the home menu, 1–6) ===================== -->
-    <section class="chores" id="toolkit" aria-labelledby="toolkit-title">
       <div class="wrap">
-        <p class="kicker">The toolkit</p>
-        <h2 class="h2" id="toolkit-title">One menu. <em>Six stops.</em></h2>
-        <p class="lede">Type <code>devpit</code> and press a number. Every stop shows you what it will do and asks before it changes anything.</p>
-        <ol class="chores__list">
-          <li class="chore chore--lead">
-            <span class="chore__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5.5h4.5M19.5 3l2.5 2.5L19.5 8M22 12.5h-4.5M19.5 10 17 12.5l2.5 2.5"/></svg></span>
-            <h3 class="chore__name"><kbd class="chore__key" aria-hidden="true">1</kbd><a href="#accounts">Accounts</a></h3>
-            <p class="chore__what">The right account in every folder for Claude Code, Git, GitHub, Vercel, Firebase, Supabase and Cloudflare. Each tool shows which account is active and why.</p>
-            <span class="chore__tag">New in 0.4</span>
+        <figure class="bay bay--hero">
+          <div class="bay__stage">
+            <ul class="notes notes--left" aria-label="What is on this screen">
+              <li style="--y: 8%"><b>Top bar</b>Your node and git versions, and the free space on the drive.</li>
+              <li style="--y: 58%"><b>Six sections</b>Accounts, disk space, ports and network, installs, sharing and settings.</li>
+            </ul>
+            <button class="fig__open" type="button" data-full="shots/home-menu.webp" aria-label="Enlarge: the Devpit main menu">
+              <picture>
+                <source type="image/avif" srcset="shots/home-menu-720.avif 720w, shots/home-menu-1280.avif 1280w, shots/home-menu.avif 1856w" sizes="(min-width: 80rem) 60vw, 100vw">
+                <img src="shots/home-menu-1280.webp" srcset="shots/home-menu-720.webp 720w, shots/home-menu-1280.webp 1280w, shots/home-menu.webp 1856w" sizes="(min-width: 80rem) 60vw, 100vw" width="1856" height="1344" alt="Devpit main menu with the block-letter DEVPIT logo and six sections: Multiple Accounts, Free Up Disk Space, Ports & Network, Install & Update, Share Files and Devpit Settings" fetchpriority="high" decoding="async">
+              </picture>
+            </button>
+            <ul class="notes notes--right" aria-label="More on this screen">
+              <li style="--y: 30%"><b>Any terminal</b>Windows Terminal, PowerShell, cmd, Git Bash and the VS Code terminal.</li>
+              <li style="--y: 92%"><b>Keys on screen</b>Arrows to move, Enter to pick, q to quit, ? for help.</li>
+            </ul>
+          </div>
+          <figcaption><span class="fig__n">Fig. 1</span> What you get when you type <code>devpit</code>. Rendered from the real v0.5.4 app with demo data, not drawn by hand.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ THE PROBLEM ============ -->
+    <section class="sec" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="sec__head">
+          <p class="label">The problem</p>
+          <h2 id="problem-title">The small stuff that eats an afternoon.</h2>
+        </div>
+        <ol class="moments">
+          <li>
+            <span class="moments__n" aria-hidden="true">01</span>
+            <p>You push to a client repo and it goes up under your personal email. Or your agent deploys from the wrong Vercel team.</p>
+            <a class="moments__to" href="#accounts">Accounts</a>
           </li>
-          <li class="chore">
-            <span class="chore__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="12.5" width="18" height="7.5" rx="2"/><path d="M5.5 12.5 8 4.5h8l2.5 8M7 16.3h.01M10.5 16.3h.01"/></svg></span>
-            <h3 class="chore__name"><kbd class="chore__key" aria-hidden="true">2</kbd><a href="/docs/features/free-up-disk-space">Free up disk space</a></h3>
-            <p class="chore__what">Clears <code>node_modules</code>, build folders, package caches, Docker leftovers and old app versions. You see sizes first.</p>
-            <span class="chore__tag">Safe · Review · Careful</span>
+          <li>
+            <span class="moments__n" aria-hidden="true">02</span>
+            <p>The build fails because the disk is full, and you have no idea which of forty <code>node_modules</code> folders to blame.</p>
+            <a class="moments__to" href="#disk">Disk space</a>
           </li>
-          <li class="chore">
-            <span class="chore__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6 7.5h12v3a6 6 0 0 1-12 0zM12 16.5v5"/></svg></span>
-            <h3 class="chore__name"><kbd class="chore__key" aria-hidden="true">3</kbd><a href="/docs/features/fix-stuck-ports">Ports &amp; Network</a></h3>
-            <p class="chore__what">Port 3000 already in use? See which app holds it and stop it in two keystrokes. Plus your IP, ping and a DNS flush.</p>
-            <span class="chore__tag">EADDRINUSE, fixed</span>
+          <li>
+            <span class="moments__n" aria-hidden="true">03</span>
+            <p><code>npm run dev</code> says port 3000 is in use, by something you closed an hour ago.</p>
+            <a class="moments__to" href="#upkeep">Upkeep</a>
           </li>
-          <li class="chore">
-            <span class="chore__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-4.4M4 3.5v4h4M4 13a8 8 0 0 0 14.7 4.4M20 20.5v-4h-4"/></svg></span>
-            <h3 class="chore__name"><kbd class="chore__key" aria-hidden="true">4</kbd><a href="/docs/features/update-everything">Install &amp; Update</a></h3>
-            <p class="chore__what">Install dev apps from a catalog, then update everything through winget, Scoop, Chocolatey and npm in one pass. Untick anything you want to keep.</p>
-            <span class="chore__tag">winget · Scoop · Choco · npm</span>
-          </li>
-          <li class="chore">
-            <span class="chore__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="8" height="6" rx="1.5"/><rect x="13.5" y="14" width="8" height="6" rx="1.5"/><path d="M6.5 10v4.5a2 2 0 0 0 2 2H11M9.5 14.5 11.5 16.5l-2 2M17.5 14V9.5a2 2 0 0 0-2-2H13M14.5 9.5l-2-2 2-2"/></svg></span>
-            <h3 class="chore__name"><kbd class="chore__key" aria-hidden="true">5</kbd><a href="/docs/features/share-files">Share files</a></h3>
-            <p class="chore__what">Move a huge folder from one PC to another over your Wi&#8209;Fi or cable, with live progress. If the network drops, it carries on where it stopped.</p>
-            <span class="chore__tag">No commands to type</span>
+          <li>
+            <span class="moments__n" aria-hidden="true">04</span>
+            <p>You got a new laptop, and 120 GB of projects are still on the old one.</p>
+            <a class="moments__to" href="#two-pcs">Two PCs</a>
           </li>
         </ol>
-        <p class="chores__more"><kbd class="chore__key" aria-hidden="true">6</kbd><a href="/docs/features/settings">Devpit Settings</a> <span>PC specs, theme, icon font, never-touch list, dev ports and privacy</span></p>
       </div>
     </section>
 
-    <!-- ===================== ACCOUNTS ===================== -->
-    <section class="acc" id="accounts" aria-labelledby="accounts-title">
+    <!-- ============ WHY I BUILT IT ============ -->
+    <section class="sec why" id="why" aria-labelledby="why-title">
+      <div class="wrap why__grid">
+        <div class="why__head">
+          <p class="label">Why I built it</p>
+          <h2 id="why-title">I had all of these problems, and a different app for each one.</h2>
+        </div>
+        <div class="why__body">
+          <p>One tool to switch accounts. Another to clean the disk. A script for stuck ports. A forum thread every time I had to move files to my other PC. I kept installing things just to look after one laptop.</p>
+          <p>So I built one menu that does all of it, on the machine I actually code on. It shows you what it will do and waits for your yes. That's Devpit.</p>
+          <p>When I hit a new chore on my own PC, it becomes the next stop. If you hit one I haven't, <a href="https://github.com/zubairbinshaukat/devpit/issues" rel="noopener">tell me on GitHub</a>.</p>
+          <p class="sig">
+            <img src="author-avatar.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
+            <span><a href="https://zubyr.dev" rel="me">Zubair bin Shaukat</a><span class="sig__sub">Software engineer, Lahore</span></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE FOUR STOPS ============ -->
+    <section class="sec stops" aria-labelledby="stops-title">
       <div class="wrap">
-        <p class="kicker"><kbd class="chore__key" aria-hidden="true">1</kbd>Accounts</p>
-        <h2 class="h2" id="accounts-title">The right account, <em>in every folder.</em></h2>
-        <p class="lede">Work repo, side project, a client's Vercel team. Tell Devpit once which account a folder uses, and <code>claude</code>, <code>git</code>, <code>gh</code>, <code>vercel</code> and the rest use it there by themselves.</p>
+        <div class="sec__head">
+          <p class="label">The four stops</p>
+          <h2 id="stops-title">Each stop answers one question about your machine.</h2>
+        </div>
+        <ol class="lanes">
+          <li><a href="#accounts"><kbd>1</kbd><span class="lanes__name">Accounts</span><span class="lanes__q">Am I the right person here?</span></a></li>
+          <li><a href="#disk"><kbd>2</kbd><span class="lanes__name">Disk space</span><span class="lanes__q">Is there room to work?</span></a></li>
+          <li><a href="#upkeep"><kbd>3</kbd><span class="lanes__name">Upkeep</span><span class="lanes__q">Is everything working and up to date?</span></a></li>
+          <li><a href="#two-pcs"><kbd>4</kbd><span class="lanes__name">Two PCs</span><span class="lanes__q">Can my files get where they need to be?</span></a></li>
+        </ol>
+      </div>
 
-        <figure class="why">
-          <div class="why__bar" aria-hidden="true"><span>Accounts</span><span>in <b>C:\Work\client-api</b></span></div>
-          <table class="why__table">
-            <caption class="visually-hidden">Example of the Accounts page in C:\Work\client-api: each tool, the account it uses, and why</caption>
-            <thead>
-              <tr><th scope="col">Tool</th><th scope="col">Account</th><th scope="col">Why</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Claude Code</th><td>work <span class="dim">(you@work.com)</span></td><td><span class="why--rule">folder rule: C:\Work\client-api</span></td></tr>
-              <tr><th scope="row">Git</th><td>You <span class="dim">&lt;you@work.com&gt;</span></td><td><span class="why--rule">folder rule: C:\Work</span></td></tr>
-              <tr><th scope="row">GitHub</th><td>work <span class="dim">(you-at-work)</span></td><td><span class="why--rule">folder rule: C:\Work</span></td></tr>
-              <tr><th scope="row">Vercel</th><td>default <span class="dim">(you@gmail.com)</span></td><td><span class="why--every">everywhere</span></td></tr>
-              <tr><th scope="row">Cloudflare</th><td>default <span class="dim">(you@gmail.com)</span></td><td><span class="why--every">everywhere · beta</span></td></tr>
-              <tr><th scope="row">Convex</th><td>project: client-api</td><td><span class="why--proj">set by this project's .env.local</span></td></tr>
-              <tr><th scope="row">Firebase</th><td class="dim">not signed in</td><td></td></tr>
-              <tr><th scope="row">Supabase</th><td class="dim">not installed</td><td></td></tr>
-            </tbody>
-          </table>
-          <figcaption class="why__keys" aria-hidden="true"><b>enter</b> open · <b>v</b> verify · <b>b</b> browse folders · <b>u</b> undo last</figcaption>
-        </figure>
-
-        <ul class="why__legend" aria-label="What the Why column means">
-          <li><span class="why--every">everywhere</span><p>Your default account, used wherever no rule applies.</p></li>
-          <li><span class="why--rule">folder rule: C:\Work</span><p>You set it for that folder. The nearest rule wins, one tool at a time.</p></li>
-          <li><span class="why--proj">set by the project</span><p>The project picks it, like Convex with <code>.env.local</code>. Devpit shows it.</p></li>
-        </ul>
-
-        <div class="acc__grid">
-          <div class="acc__card">
-            <h3 class="acc__h3">How a switch goes</h3>
-            <ol class="steps">
-              <li><b>Pick a tool.</b> Open Accounts and choose the row you want to change.</li>
-              <li><b>Pick an account.</b> One you already use, or sign in through the tool's own login.</li>
-              <li><b>Read the preview.</b> Plain words, exactly what changes. The default answer is No.</li>
-              <li><b>Verify or undo.</b> <kbd>v</kbd> checks each tool, expected against actual. <kbd>u</kbd> takes it back.</li>
-            </ol>
+      <!-- STOP 1: ACCOUNTS -->
+      <article class="stop" id="accounts" aria-labelledby="accounts-title">
+        <div class="wrap stop__grid">
+          <div class="stop__copy">
+            <p class="label"><kbd>1</kbd> Accounts</p>
+            <h3 id="accounts-title">The right you, in every folder.</h3>
+            <p>Tell Devpit once which account a folder uses. From then on <code>claude</code>, <code>git</code>, <code>gh</code>, <code>vercel</code>, <code>firebase</code>, <code>supabase</code> and <code>wrangler</code> use it there by themselves.</p>
+            <ul class="ticks">
+              <li>Two Claude Code accounts side by side, with your skills shared.</li>
+              <li><code>devpit accounts verify</code> before you push or deploy.</li>
+              <li>No tokens stored. Nothing written to your repos. Every change can be undone.</li>
+            </ul>
+            <a class="more" href="/docs/features/accounts">Read the Accounts guide</a>
           </div>
-          <div class="acc__card">
-            <h3 class="acc__h3">Or from the command line</h3>
-            <div class="cli" role="list">
-              <div class="cli__row" role="listitem"><code><span class="cli__ps" aria-hidden="true">PS&gt;</span> devpit claude</code><span>which account is used here, and why</span></div>
-              <div class="cli__row" role="listitem"><code><span class="cli__ps" aria-hidden="true">PS&gt;</span> devpit claude use work</code><span>switch, after a preview</span></div>
-              <div class="cli__row" role="listitem"><code><span class="cli__ps" aria-hidden="true">PS&gt;</span> devpit accounts verify</code><span>about to deploy with the wrong account?</span></div>
-              <div class="cli__row" role="listitem"><code><span class="cli__ps" aria-hidden="true">PS&gt;</span> devpit accounts verify --json</code><span>the same, for scripts and AI agents</span></div>
+          <figure class="bay">
+            <div class="bay__stage">
+              <button class="fig__open" type="button" data-full="shots/accounts-page.webp" aria-label="Enlarge: the Accounts page">
+                <picture>
+                  <source type="image/avif" srcset="shots/accounts-page-720.avif 720w, shots/accounts-page-1280.avif 1280w, shots/accounts-page.avif 1856w" sizes="(min-width: 70rem) 58vw, 100vw">
+                  <img src="shots/accounts-page-1280.webp" srcset="shots/accounts-page-720.webp 720w, shots/accounts-page-1280.webp 1280w, shots/accounts-page.webp 1856w" sizes="(min-width: 70rem) 58vw, 100vw" width="1856" height="1268" alt="Devpit Accounts page for a project folder: each tool with the account it uses there and why, such as a folder rule on C:\Projects, everywhere, or set by the project's .env.local for Convex" loading="lazy" decoding="async">
+                </picture>
+              </button>
             </div>
-            <p class="acc__note">Without a terminal to ask in, a change needs <code>--yes</code>, so an AI agent cannot switch an account until you agree.</p>
+            <figcaption><span class="fig__n">Fig. 2</span> One project folder: every tool, the account it uses here, and why.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- STOP 2: DISK SPACE -->
+      <article class="stop" id="disk" aria-labelledby="disk-title">
+        <div class="wrap stop__grid">
+          <div class="stop__copy">
+            <p class="label"><kbd>2</kbd> Disk space</p>
+            <h3 id="disk-title">Room to work.</h3>
+            <p>Devpit finds <code>node_modules</code>, build folders, package caches, Docker leftovers and old app versions, and shows you the sizes first.</p>
+            <ul class="ticks">
+              <li>Every item is labelled <b class="risk risk--ok">Safe</b>, <b class="risk risk--warn">Review</b> or <b class="risk risk--bad">Careful</b>.</li>
+              <li>Unzips a huge archive in place when the disk is too full for a normal extract.</li>
+              <li>On my PC: a 124 GB zip unpacked with 25 GB free. <a href="/docs/blog/extract-124gb-zip-with-25gb-free">Read the test</a>.</li>
+            </ul>
+            <a class="more" href="/docs/features/free-up-disk-space">Read the Disk space guide</a>
+          </div>
+          <figure class="bay">
+            <div class="bay__stage">
+              <button class="fig__open" type="button" data-full="shots/clean-results.webp" aria-label="Enlarge: clean-up results">
+                <picture>
+                  <source type="image/avif" srcset="shots/clean-results-720.avif 720w, shots/clean-results-1280.avif 1280w, shots/clean-results.avif 2036w" sizes="(min-width: 70rem) 58vw, 100vw">
+                  <img src="shots/clean-results-1280.webp" srcset="shots/clean-results-720.webp 720w, shots/clean-results-1280.webp 1280w, shots/clean-results.webp 2036w" sizes="(min-width: 70rem) 58vw, 100vw" width="2036" height="1344" alt="Scan results grouped by project, each row with a tick box, a size bar and a risk label of Safe, Review or Careful, and a footer showing the selected total" loading="lazy" decoding="async">
+                </picture>
+              </button>
+            </div>
+            <figcaption><span class="fig__n">Fig. 3</span> A scan of a projects folder. Nothing is deleted yet.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- STOP 3: UPKEEP -->
+      <article class="stop" id="upkeep" aria-labelledby="upkeep-title">
+        <div class="wrap stop__grid">
+          <div class="stop__copy">
+            <p class="label"><kbd>3</kbd> Upkeep</p>
+            <h3 id="upkeep-title">Everything working and up to date.</h3>
+            <p>Update winget, Scoop, Chocolatey and npm in one pass. When an update fails, you get the reason in plain words and the exact command to fix it.</p>
+            <ul class="ticks">
+              <li>Install dev apps from a short list.</li>
+              <li>Free a stuck port in two keys. IP, ping and a DNS flush.</li>
+              <li>PC specs: battery, memory, drives and Windows on one read-only page.</li>
+            </ul>
+            <a class="more" href="/docs/features/update-everything">Read the Upkeep guide</a>
+          </div>
+          <figure class="bay">
+            <div class="bay__stage">
+              <button class="fig__open" type="button" data-full="shots/update-summary-problems.webp" aria-label="Enlarge: update summary">
+                <picture>
+                  <source type="image/avif" srcset="shots/update-summary-problems-720.avif 720w, shots/update-summary-problems-1280.avif 1280w, shots/update-summary-problems.avif 2036w" sizes="(min-width: 70rem) 58vw, 100vw">
+                  <img src="shots/update-summary-problems-1280.webp" srcset="shots/update-summary-problems-720.webp 720w, shots/update-summary-problems-1280.webp 1280w, shots/update-summary-problems.webp 2036w" sizes="(min-width: 70rem) 58vw, 100vw" width="2036" height="1420" alt="Update Everything summary with nine apps updated, Docker Desktop skipped because it needs admin rights, Visual Studio Code in use and Git crashed with code 0xC0000409, and a What to do next list with the exact command for each" loading="lazy" decoding="async">
+                </picture>
+              </button>
+            </div>
+            <figcaption><span class="fig__n">Fig. 4</span> Not every update works. Devpit says which ones failed, and what to do next.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- STOP 4: TWO PCS -->
+      <article class="stop" id="two-pcs" aria-labelledby="two-pcs-title">
+        <div class="wrap stop__grid">
+          <div class="stop__copy">
+            <p class="label"><kbd>4</kbd> Two PCs</p>
+            <h3 id="two-pcs-title">Your files, where you need them.</h3>
+            <p>Copy a big folder from one PC to another over Wi&#8209;Fi, a direct hotspot or a cable.</p>
+            <ul class="ticks">
+              <li>Live progress, and it carries on where it stopped if the network drops.</li>
+              <li>The other PC does not need Devpit.</li>
+            </ul>
+            <a class="more" href="/docs/features/share-files">Read the Share files guide</a>
+          </div>
+          <figure class="bay">
+            <div class="bay__stage">
+              <button class="fig__open" type="button" data-full="shots/share-progress.webp" aria-label="Enlarge: a copy in progress">
+                <picture>
+                  <source type="image/avif" srcset="shots/share-progress-720.avif 720w, shots/share-progress-1280.avif 1280w, shots/share-progress.avif 2036w" sizes="(min-width: 70rem) 58vw, 100vw">
+                  <img src="shots/share-progress-1280.webp" srcset="shots/share-progress-720.webp 720w, shots/share-progress-1280.webp 1280w, shots/share-progress.webp 2036w" sizes="(min-width: 70rem) 58vw, 100vw" width="2036" height="1268" alt="Copy from a shared folder in progress: 47 of 80 GB done, current speed and time left, the files being copied right now and a retrying notice" loading="lazy" decoding="async">
+                </picture>
+              </button>
+            </div>
+            <figcaption><span class="fig__n">Fig. 5</span> A folder on its way from one PC to the other.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ THE PROMISE ============ -->
+    <section class="promise" id="safety" aria-labelledby="safety-title">
+      <div class="wrap promise__grid">
+        <div class="promise__text">
+          <p class="label">The promise</p>
+          <h2 id="safety-title">Nothing changes until you say yes. Not even for your agent.</h2>
+          <p class="yn" aria-hidden="true"><span class="yn__b">[</span>y<span class="yn__s">/</span><span class="yn__no">N</span><span class="yn__b">]</span></p>
+          <p>Every change starts with a preview in plain words, and the default answer is No. Clean-ups label every item. Account switches can be undone and checked.</p>
+          <p>AI agents like Claude Code can run Devpit too. They get <code>--json</code> output and exit codes that mean something. They cannot change anything without <code>--yes</code>, and Devpit's skill tells them to ask you first. Devpit never prints a token, in text or in JSON.</p>
+          <p class="promise__links"><a class="more" href="/docs/safety-and-privacy">Safety and privacy</a> <a class="more" href="/docs/ai-agents">Using Devpit with AI agents</a></p>
+        </div>
+        <div class="promise__terms">
+          <div class="term" role="group" aria-label="What you see before a delete">
+            <p class="term__title"><span class="term__dot" aria-hidden="true"></span>you, in a terminal</p>
+            <pre><span class="t-dim">?</span> Delete 14 folders <span class="t-dim">(2.1 GB)</span>? You can reinstall with <span class="t-mint">npm install</span>. <span class="t-mint">[y/N]</span></pre>
+          </div>
+          <div class="term" role="group" aria-label="What an AI agent gets without --yes">
+            <p class="term__title"><span class="term__dot term__dot--agent" aria-hidden="true"></span>an agent, with no terminal</p>
+            <pre><span class="ps" aria-hidden="true">PS&gt; </span>devpit claude use work
+<span class="t-yellow">This would change which account Claude Code uses. Re-run with --yes after the user agrees.</span>
+<span class="ps" aria-hidden="true">PS&gt; </span>$LASTEXITCODE
+3</pre>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="acc__limits">
-          <h3 class="acc__h3">What it does not do</h3>
-          <ul>
-            <li><b>Store or show tokens.</b> Each tool keeps its own login. Devpit's rules file holds names, emails and folders.</li>
-            <li><b>Touch your repos.</b> Rules live in Devpit's own files, so nothing shows up in <code>git status</code>.</li>
-            <li><b>Switch editor extensions or desktop apps.</b> Rules apply in terminals, including the VS Code terminal.</li>
-            <li><b>Switch Convex.</b> Convex picks the account per project; Devpit shows it. Cloudflare support is beta.</li>
+    <!-- ============ FROM THE BUILD LOG ============ -->
+    <section class="sec" id="log" aria-labelledby="log-title">
+      <div class="wrap split">
+        <div class="split__head">
+          <p class="label">From the build log</p>
+          <h2 id="log-title">Written while building it.</h2>
+        </div>
+        <div class="split__body">
+          <ul class="posts">
+            <li><a href="/docs/blog/extract-124gb-zip-with-25gb-free"><time datetime="2026-11-13">13 Nov 2026</time><span>I unzipped a 124 GB archive with only 25 GB free</span></a></li>
+            <li><a href="/docs/blog/making-a-cli-ai-agents-can-use-safely"><time datetime="2026-10-02">2 Oct 2026</time><span>Making a CLI that AI agents can use safely</span></a></li>
+            <li><a href="/docs/blog/shims-vs-shell-hooks-windows"><time datetime="2026-10-02">2 Oct 2026</time><span>Shims or shell hooks? Per-folder settings on Windows</span></a></li>
           </ul>
-          <a class="hero__docs" href="/docs/features/accounts">Read the Accounts guide <span aria-hidden="true">→</span></a>
+          <p class="news"><span class="news__tag">Latest</span> <b>v0.5.4</b> <span class="news__date">12 November 2026</span> <span class="news__what">Extract a big archive in place.</span> <a href="/docs/whats-new">Everything that changed</a></p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SAFETY ===================== -->
-    <section class="safe" id="safety" aria-labelledby="safety-title">
-      <div class="wrap safe__inner">
-        <h2 class="h2" id="safety-title">Nothing changes <em>until you say so.</em></h2>
-        <p class="lede">Every change gets a preview first, and the default answer is always No.</p>
-        <div class="safe__grid">
-          <div class="safe__card">
-            <h3 class="acc__h3">When it frees space</h3>
-            <p class="safe__sub">Every item gets a flag before you choose.</p>
-            <ul class="flags">
-              <li class="flag flag--safe"><span class="flag__dot"></span><b>Safe</b><span>Rebuilds on its own. Pre-ticked.</span></li>
-              <li class="flag flag--review"><span class="flag__dot"></span><b>Review</b><span>Safe, but the next build is slower.</span></li>
-              <li class="flag flag--careful"><span class="flag__dot"></span><b>Careful</b><span>May hold data. Asks twice.</span></li>
-            </ul>
-            <div class="confirm" aria-hidden="true">
-              <span class="t-a">?</span> Delete 14 folders <span class="t-c">(2.1 GB)</span>? You can reinstall with <span class="t-w">npm install</span>. <span class="t-w">[y/N]</span><span class="cursor"></span>
-            </div>
-          </div>
-          <div class="safe__card">
-            <h3 class="acc__h3">When it switches accounts</h3>
-            <p class="safe__sub">Same rules, plus a few of its own.</p>
-            <ul class="promises">
-              <li><b>No tokens.</b> Never stored, shown, copied, uploaded or logged.</li>
-              <li><b>Preview first.</b> In plain words, with the default answer No.</li>
-              <li><b>Undo.</b> Press <kbd>u</kbd>, or run <code>devpit undo</code>.</li>
-              <li><b>Verify.</b> Expected against actual, before you push or deploy.</li>
-              <li><b>Login folders are protected.</b> Free Up Disk Space can never select them.</li>
-            </ul>
-            <div class="confirm confirm--wrap" aria-hidden="true">
-              <span class="t-a">?</span> In C:\Work and every folder inside it, Claude Code will use <span class="t-w">work</span> <span class="t-c">(you@work.com)</span>. <span class="t-w">[y/N]</span><span class="cursor"></span>
-            </div>
-          </div>
+    <!-- ============ QUESTIONS ============ -->
+    <section class="sec" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="split__head">
+          <p class="label">Questions</p>
+          <h2 id="faq-title">Before you install.</h2>
         </div>
-        <a class="hero__docs" href="/docs/safety-and-privacy">Read the safety rules <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <!-- ===================== FIXES (links to the troubleshooting guides) ===================== -->
-    <section class="fixes" id="fixes" aria-labelledby="fixes-title">
-      <div class="wrap fixes__inner">
-        <h2 class="h2" id="fixes-title">Stuck on a Windows dev error? <em>Start here.</em></h2>
-        <p class="lede">Short, step-by-step guides for errors you may hit on a Windows dev machine.</p>
-        <ul class="fixes__list">
-          <li><a href="/docs/troubleshooting/eaddrinuse-address-already-in-use-3000">EADDRINUSE: address already in use :::3000</a></li>
-          <li><a href="/docs/troubleshooting/npm-err-code-eacces">npm ERR! code EACCES: permission denied</a></li>
-          <li><a href="/docs/troubleshooting/eperm-operation-not-permitted-rmdir">EPERM: operation not permitted, rmdir (node_modules)</a></li>
-          <li><a href="/docs/troubleshooting/winget-upgrade-all-not-upgrading">winget upgrade --all does not upgrade some apps</a></li>
-          <li><a href="/docs/troubleshooting/git-push-asks-for-password-or-wrong-account">git push asks for a password or uses the wrong account</a></li>
-          <li><a href="/docs/troubleshooting/permission-denied-publickey">Permission denied (publickey)</a></li>
-          <li><a href="/docs/troubleshooting/git-please-tell-me-who-you-are">git: Please tell me who you are</a></li>
-          <li><a href="/docs/troubleshooting/accounts-wrong-account-used">A tool used the wrong account in this folder</a></li>
-        </ul>
-        <a class="hero__docs" href="/docs/troubleshooting">All troubleshooting guides <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <!-- ===================== FAQ (keep in sync with the FAQPage JSON-LD above, word for word) ===================== -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq__inner">
-        <h2 class="h2" id="faq-title">Questions</h2>
-        <div class="faq__list">
-          <details open>
+        <div class="split__body faq">
+          <details>
             <summary>What is Devpit?</summary>
-            <p>Devpit (also searched as <em>Devpit CLI</em>) is a free, open-source toolkit for developers on Windows. One terminal menu puts the right account in every folder, frees disk space, fixes stuck ports, installs and updates your tools and moves big folders between PCs.</p>
+            <p>A free, open-source terminal menu for developers on Windows. It keeps the right account in every folder, frees disk space, keeps your tools updated, fixes stuck ports and moves big folders between PCs. You run it by typing <code>devpit</code>.</p>
           </details>
           <details>
-            <summary>Can I use two Claude Code accounts on one PC?</summary>
-            <p>Yes. Add both in <a href="#accounts">Accounts</a>, then choose which one each folder uses. Devpit gives every extra account its own Claude Code config folder (<code>CLAUDE_CONFIG_DIR</code>, the multi-account method Claude Code documents) and sets it only for the <code>claude</code> process started in that folder. Your skills can be shared with the other account and your settings copied over; plugins are installed per account from the same list.</p>
+            <summary>Is it safe to install, and does it collect data?</summary>
+            <p>Releases are built on GitHub Actions with SHA256 checksums, and the install script is short enough to read in a minute. Usage stats are off unless you turn them on, and then they only send totals such as space freed: never file names, paths or user names. Set <code>DEVPIT_NO_TELEMETRY=1</code> and nothing is ever sent. <a href="/docs/safety-and-privacy">The full rules</a>.</p>
           </details>
           <details>
             <summary>Where are my tokens stored?</summary>
             <p>Where they already were. Each tool keeps its own login: Claude Code in its account folder, and gh, Vercel, Firebase, Supabase and Wrangler in their own storage. Devpit never stores, shows, copies or uploads a token. Its rules file holds only account names, emails and folder paths.</p>
           </details>
           <details>
-            <summary>Does Devpit change my repo?</summary>
-            <p>No. Folder rules live in Devpit's own files in your user profile, never in a repo, so nothing shows up in <code>git status</code>. For Git, Devpit adds marked lines to your global Git config that point at its own rules file, and <code>devpit accounts cleanup</code> removes exactly what it added. Every change is previewed first and can be undone.</p>
+            <summary>Does it change my repo?</summary>
+            <p>No. Folder rules live in Devpit's own files in your user profile, so nothing shows up in <code>git status</code>. For Git, Devpit adds marked lines to your global Git config that point at its own rules file, and <code>devpit accounts cleanup</code> removes exactly what it added.</p>
+          </details>
+          <details>
+            <summary>Can an AI agent change things on its own?</summary>
+            <p>No. With no terminal to answer in, a command that would change something changes nothing and exits with code 3. It needs <code>--yes</code>, and Devpit's agent skill tells the agent to ask you before it adds it. <a href="/docs/ai-agents">How agents use Devpit</a>.</p>
           </details>
           <details>
             <summary>Does it work in VS Code and desktop apps?</summary>
-            <p>In terminals, yes: Windows Terminal, PowerShell, cmd, Git Bash and the VS Code terminal, and AI agents or scripts that run the tool from a folder. Editor extensions and desktop apps keep their own login, so Devpit does not switch those.</p>
-          </details>
-          <details>
-            <summary>Which tools can Accounts switch?</summary>
-            <p>Claude Code, Git, GitHub, Vercel, Firebase, Supabase and Cloudflare (beta, folder rules only). Convex is shown and checked but not switched, because Convex picks the account per project.</p>
-          </details>
-          <details>
-            <summary>Who made Devpit?</summary>
-            <p>Devpit is built by <a href="https://zubyr.dev" rel="me">Zubair bin Shaukat</a> (zubyr), a software engineer from Lahore, Pakistan. His portfolio is at <a href="https://zubyr.dev" rel="me">zubyr.dev</a> and the source is on <a href="https://github.com/zubairbinshaukat/devpit" rel="noopener">GitHub</a> under the MIT license.</p>
-          </details>
-          <details>
-            <summary>Is it safe to delete node_modules?</summary>
-            <p>Yes. <code>node_modules</code> comes back when you run <code>npm install</code> (or pnpm or yarn install). Devpit labels it <a href="/docs/features/free-up-disk-space">Safe</a>, shows the size first and never deletes anything until you confirm.</p>
-          </details>
-          <details>
-            <summary>How do I fix "port 3000 is already in use" on Windows?</summary>
-            <p>Open Devpit, choose <b>Ports &amp; Network</b>, then <a href="/docs/features/fix-stuck-ports"><b>Fix stuck ports &amp; apps</b></a>, and type <code>3000</code>. Devpit shows which app is holding the port and stops it after you confirm.</p>
-          </details>
-          <details>
-            <summary>How do I copy a big folder between two PCs on the same Wi-Fi?</summary>
-            <p>On the PC that has the files, open Devpit, choose <a href="/docs/features/share-files"><b>Share Files</b></a>, then <b>Share a folder</b>, and approve one admin prompt. Devpit shows the IP address, a temporary user name and a password. On the other PC, choose <b>Copy from a shared folder</b>, or type the two lines from the card (<code>net use</code>, then <code>robocopy</code>) if that PC does not have Devpit. You see live progress, and the copy resumes if the network drops. Comparing tools? Read <a href="/docs/blog/transfer-files-between-two-pcs-over-wifi">every way to move files between two PCs</a>.</p>
-          </details>
-          <details>
-            <summary>How do I install Devpit?</summary>
-            <p>Three ways, all in PowerShell. <a href="/docs/getting-started">The one-liner</a> <code>irm devpit.zubyr.dev/install | iex</code> downloads the latest release, checks its SHA256 and adds it to your PATH. With winget, run <code>winget install Zubyr.Devpit</code>. Scoop users add the <code>zubyr</code> bucket and run <code>scoop install devpit</code>, and <code>scoop update</code> keeps it current.</p>
-          </details>
-          <details>
-            <summary>Is Devpit free and safe to install?</summary>
-            <p>Free and open source under the MIT license. Releases are built on GitHub Actions with SHA256 checksums, and the install script is short enough to read in a minute.</p>
-          </details>
-          <details>
-            <summary>Does Devpit collect my data?</summary>
-            <p><a href="/docs/safety-and-privacy">Not unless you opt in.</a> Usage stats are off by default and only send totals such as space freed; file names, paths and usernames are never sent. Set <code>DEVPIT_NO_TELEMETRY=1</code> and nothing is ever sent. Accounts talks to no server of its own: the only network traffic is each tool's own sign-in and who-am-I check.</p>
+            <p>In terminals, yes: Windows Terminal, PowerShell, cmd, Git Bash and the VS Code terminal, plus AI agents and scripts that run a tool from a folder. Editor extensions and desktop apps keep their own login, so Devpit does not switch those.</p>
           </details>
           <details>
             <summary>Does it work on Mac or Linux?</summary>
-            <p>Windows 10 and 11 (x64 and ARM64) today. Linux and macOS are planned.</p>
+            <p>Not yet. Windows 10 and 11, on x64 and ARM64.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ===================== FINAL CTA ===================== -->
-    <section class="end" aria-labelledby="end-title">
-      <div class="hole-anchor hole-anchor--end" id="hole-end" aria-hidden="true"></div>
-      <div class="wrap end__inner">
-        <h2 class="end__title" id="end-title">Give your dev machine <em>a pit stop.</em></h2>
-        <div class="install-group" data-install-group>
-          <div class="install__tabs" role="tablist" aria-label="Install method">
-            <button class="install__tab is-active" type="button" role="tab" id="tab-ps-2" aria-selected="true" aria-controls="panel-ps-2" data-method="ps">PowerShell</button>
-            <button class="install__tab" type="button" role="tab" id="tab-winget-2" aria-selected="false" aria-controls="panel-winget-2" data-method="winget" tabindex="-1">winget</button>
-            <button class="install__tab" type="button" role="tab" id="tab-scoop-2" aria-selected="false" aria-controls="panel-scoop-2" data-method="scoop" tabindex="-1">Scoop</button>
-          </div>
-          <div class="install" id="panel-ps-2" role="tabpanel" aria-labelledby="tab-ps-2" data-panel="ps">
-            <span class="install__ps" aria-hidden="true">PS&gt;</span>
-            <code class="install__cmd">irm devpit.zubyr.dev/install | iex</code>
-            <button class="copy" type="button" data-copy="irm https://devpit.zubyr.dev/install | iex" aria-label="Copy install command">
-              <svg class="ico ico--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15V6.5a2 2 0 0 1 2-2H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ico ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="install" id="panel-winget-2" role="tabpanel" aria-labelledby="tab-winget-2" data-panel="winget" hidden>
-            <span class="install__ps" aria-hidden="true">PS&gt;</span>
-            <code class="install__cmd">winget install Zubyr.Devpit</code>
-            <button class="copy" type="button" data-copy="winget install Zubyr.Devpit" aria-label="Copy winget install command">
-              <svg class="ico ico--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15V6.5a2 2 0 0 1 2-2H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ico ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="install install--multi" id="panel-scoop-2" role="tabpanel" aria-labelledby="tab-scoop-2" data-panel="scoop" hidden>
-            <div class="install__lines">
-              <div class="install__line"><span class="install__ps" aria-hidden="true">PS&gt;</span><code class="install__cmd">scoop bucket add zubyr https://github.com/zubairbinshaukat/scoop-bucket</code></div>
-              <div class="install__line"><span class="install__ps" aria-hidden="true">PS&gt;</span><code class="install__cmd">scoop install devpit</code></div>
-            </div>
-            <button class="copy" type="button" data-copy="scoop bucket add zubyr https://github.com/zubairbinshaukat/scoop-bucket&#10;scoop install devpit" aria-label="Copy Scoop install commands">
-              <svg class="ico ico--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15V6.5a2 2 0 0 1 2-2H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <svg class="ico ico--ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="end__links">
-          <a class="btn btn--light" href="https://github.com/zubairbinshaukat/devpit/releases/latest" rel="noopener">Download for Windows</a>
-          <a class="btn btn--glass" href="https://github.com/zubairbinshaukat/devpit" rel="noopener">View on GitHub</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ===================== MAKER ===================== -->
-  <section class="maker" id="author" aria-labelledby="maker-title">
-    <div class="wrap maker__inner">
-      <img class="maker__photo" src="author-avatar.webp" alt="Zubair bin Shaukat, the developer of Devpit" width="168" height="168" loading="lazy" decoding="async">
-      <h2 class="maker__title" id="maker-title">A project by <em>Zubair bin Shaukat</em></h2>
-      <p class="maker__bio">Software engineer from Lahore, Pakistan, building developer tools, automation and web apps. Devpit is the toolkit he wanted for his own Windows machine, so he built it and gave it away.</p>
-      <div class="maker__links">
-        <a class="btn btn--light" href="https://zubyr.dev" rel="me">Portfolio</a>
-        <a class="btn btn--glass" href="https://github.com/zubairbinshaukat" rel="me noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          GitHub
-        </a>
-        <a class="btn btn--glass" href="https://www.linkedin.com/in/zubairbinshaukat" rel="me noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5a2 2 0 1 1-4-.01 2 2 0 0 1 4 .01ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
-          LinkedIn
-        </a>
-        <a class="btn btn--glass" href="https://x.com/zubyrdev" rel="me noopener" aria-label="Zubair bin Shaukat on X">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20Z"/></svg>
-          X
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FOOTER ===================== -->
   <footer class="foot">
     <div class="wrap">
-      <div class="foot__card">
-        <span class="foot__mark" aria-hidden="true">Devpit</span>
-        <div class="foot__top">
-          <a class="brand foot__brand" href="#top">
-            <img class="brand__mark" src="logo-mark.png" alt="" width="31" height="22" loading="lazy">
-            <span class="brand__name">Devpit</span>
-          </a>
-          <nav class="foot__links" aria-label="Footer">
-            <a href="#toolkit">Toolkit</a>
-            <a href="#accounts">Accounts</a>
-            <a href="#faq">FAQ</a>
-            <a href="/docs">Docs</a>
-            <a href="https://github.com/zubairbinshaukat/devpit" rel="noopener">GitHub</a>
-            <a href="https://github.com/zubairbinshaukat/devpit/releases" rel="noopener">Releases</a>
-            <a href="https://github.com/zubairbinshaukat/devpit/blob/main/PRIVACY.md" rel="noopener">Privacy</a>
-            <a href="https://zubyr.dev" rel="me">zubyr.dev</a>
-            <a href="https://www.zubyr.dev/projects/batwa" rel="noopener" title="Batwa, an offline-first budget app by the same developer">Batwa</a>
-          </nav>
-          <a class="foot__by" href="https://zubyr.dev" rel="me">
-            <span class="foot__by-dot" aria-hidden="true"></span>
-            <span>Built in Lahore by</span>
-            <b>Zubair bin Shaukat</b>
-          </a>
+      <div class="foot__cta">
+        <p class="foot__title">Give your dev machine a pit stop.</p>
+        <p class="foot__cmd"><code><span class="ps" aria-hidden="true">PS&gt; </span>winget install Zubyr.Devpit</code><button class="copy" type="button" data-copy="winget install Zubyr.Devpit">copy</button></p>
+      </div>
+      <div class="foot__cols">
+        <div class="foot__brand">
+          <a class="mark" href="/" aria-label="Devpit home"><span class="mark__badge">DEVPIT</span><span class="mark__ver">v0.5.4</span></a>
+          <p>A terminal menu for the Windows PC you code on. See you next lap.</p>
         </div>
-        <div class="foot__bottom">
-          <span>© 2026 Zubair bin Shaukat</span>
-          <span>MIT License</span>
-          <span>Open source, free forever</span>
-          <span>No sign-up, no tracking</span>
-          <span class="foot__tag"><em>devpit</em> = a pit stop for your dev machine</span>
+        <div>
+          <p class="foot__h">Devpit</p>
+          <a href="/docs/getting-started">Getting started</a>
+          <a href="/docs/whats-new">What's new</a>
+          <a href="https://github.com/zubairbinshaukat/devpit/releases" rel="noopener">Releases</a>
+        </div>
+        <div>
+          <p class="foot__h">Docs</p>
+          <a href="/docs">All docs</a>
+          <a href="/docs/command-line">Command line</a>
+          <a href="/docs/safety-and-privacy">Safety and privacy</a>
+          <a href="/docs/blog">Blog</a>
+        </div>
+        <div>
+          <p class="foot__h">Elsewhere</p>
+          <a href="https://github.com/zubairbinshaukat/devpit" rel="noopener">GitHub</a>
+          <a href="https://x.com/zubyrdev" rel="me noopener">X</a>
+          <a href="https://zubyr.dev" rel="me">zubyr.dev</a>
+          <a href="/docs/credits">Credits</a>
         </div>
       </div>
+      <p class="foot__line"><span>MIT licence · v0.5.4</span><span>Made in Lahore by Zubair bin Shaukat</span></p>
     </div>
   </footer>
 

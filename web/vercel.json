@@ -15,6 +15,416 @@
       "source": "/docs/features/git-and-ssh",
       "destination": "/docs/features/accounts-git-and-github",
       "permanent": true
+    },
+    {
+      "source": "/docs/features/network-tools",
+      "destination": "/docs/features/fix-stuck-ports#network-tools",
+      "permanent": true
+    },
+    {
+      "source": "/docs/features/network-tools.md",
+      "destination": "/docs/features/fix-stuck-ports.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/features/install-developer-apps",
+      "destination": "/docs/features/update-everything#install",
+      "permanent": true
+    },
+    {
+      "source": "/docs/features/install-developer-apps.md",
+      "destination": "/docs/features/update-everything.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/not-enough-disk-space-to-extract-windows",
+      "destination": "/docs/blog/why-unzipping-needs-double-disk-space#other-fixes",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/not-enough-disk-space-to-extract-windows.md",
+      "destination": "/docs/blog/why-unzipping-needs-double-disk-space.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/claude-config-dir-explained",
+      "destination": "/docs/blog/two-claude-code-accounts-windows#what-moves",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/claude-config-dir-explained.md",
+      "destination": "/docs/blog/two-claude-code-accounts-windows.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/share-claude-code-skills-between-accounts-windows",
+      "destination": "/docs/blog/two-claude-code-accounts-windows#share-skills",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/share-claude-code-skills-between-accounts-windows.md",
+      "destination": "/docs/blog/two-claude-code-accounts-windows.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/different-git-email-per-folder-windows-includeif",
+      "destination": "/docs/blog/multiple-github-accounts-gh-gcm-ssh#email-per-folder",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/different-git-email-per-folder-windows-includeif.md",
+      "destination": "/docs/blog/multiple-github-accounts-gh-gcm-ssh.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/port-3000-already-in-use-windows",
+      "destination": "/docs/features/fix-stuck-ports#without-devpit",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/port-3000-already-in-use-windows.md",
+      "destination": "/docs/features/fix-stuck-ports.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/reclaim-space-from-node-modules-on-windows",
+      "destination": "/docs/features/free-up-disk-space#measure-it-yourself",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/reclaim-space-from-node-modules-on-windows.md",
+      "destination": "/docs/features/free-up-disk-space.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/what-devpit-sends-privacy",
+      "destination": "/docs/safety-and-privacy#usage-stats",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/what-devpit-sends-privacy.md",
+      "destination": "/docs/safety-and-privacy.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/localsend-vs-quick-share-vs-syncthing",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi#compared",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/localsend-vs-quick-share-vs-syncthing.md",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/smb-vs-ftp-vs-http-local-network",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi#protocols",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/smb-vs-ftp-vs-http-local-network.md",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/direct-ethernet-cable-between-two-pcs",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi#cable",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/direct-ethernet-cable-between-two-pcs.md",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/set-up-ftp-server-windows-11",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi#protocols",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/set-up-ftp-server-windows-11.md",
+      "destination": "/docs/blog/transfer-files-between-two-pcs-over-wifi.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/resume-interrupted-file-copy-windows",
+      "destination": "/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#resume",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/resume-interrupted-file-copy-windows.md",
+      "destination": "/docs/blog/copy-huge-folders-between-pcs-robocopy-resume.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/share-a-folder-on-windows-11",
+      "destination": "/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#share-by-hand",
+      "permanent": true
+    },
+    {
+      "source": "/docs/blog/share-a-folder-on-windows-11.md",
+      "destination": "/docs/blog/copy-huge-folders-between-pcs-robocopy-resume.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/moving-from-claude-acc",
+      "destination": "/docs/blog/move-from-claude-acc-to-devpit",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/moving-from-claude-acc.md",
+      "destination": "/docs/blog/move-from-claude-acc-to-devpit.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/eaddrinuse-address-already-in-use-3000",
+      "destination": "/docs/features/fix-stuck-ports",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/eaddrinuse-address-already-in-use-3000.md",
+      "destination": "/docs/features/fix-stuck-ports.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/flush-dns-ipconfig-flushdns",
+      "destination": "/docs/features/fix-stuck-ports#network-tools",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/flush-dns-ipconfig-flushdns.md",
+      "destination": "/docs/features/fix-stuck-ports.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/eperm-operation-not-permitted-rmdir",
+      "destination": "/docs/blog/why-windows-cannot-delete-some-folders#locked",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/eperm-operation-not-permitted-rmdir.md",
+      "destination": "/docs/blog/why-windows-cannot-delete-some-folders.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/source-file-names-are-larger-than-supported",
+      "destination": "/docs/blog/why-windows-cannot-delete-some-folders#long-paths",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/source-file-names-are-larger-than-supported.md",
+      "destination": "/docs/blog/why-windows-cannot-delete-some-folders.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/nerd-font-icons-show-as-boxes-windows-terminal",
+      "destination": "/docs/blog/windows-terminal-nerd-fonts-done-right",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/nerd-font-icons-show-as-boxes-windows-terminal.md",
+      "destination": "/docs/blog/windows-terminal-nerd-fonts-done-right.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/git-please-tell-me-who-you-are",
+      "destination": "/docs/blog/multiple-github-accounts-gh-gcm-ssh#email-per-folder",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/git-please-tell-me-who-you-are.md",
+      "destination": "/docs/blog/multiple-github-accounts-gh-gcm-ssh.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/permission-denied-publickey",
+      "destination": "/docs/blog/multiple-github-accounts-gh-gcm-ssh#ssh",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/permission-denied-publickey.md",
+      "destination": "/docs/blog/multiple-github-accounts-gh-gcm-ssh.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/robocopy-exit-codes",
+      "destination": "/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#exit-codes",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/robocopy-exit-codes.md",
+      "destination": "/docs/blog/copy-huge-folders-between-pcs-robocopy-resume.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-0x8a150101",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-0x8a150101.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-0x8a15002b",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-0x8a15002b.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-0x80073d28",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-0x80073d28.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-term-not-recognized",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-term-not-recognized.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-upgrade-all-not-upgrading",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/winget-upgrade-all-not-upgrading.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/msi-error-1603-fatal-error-during-installation",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/msi-error-1603-fatal-error-during-installation.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/msi-error-1618-another-installation-in-progress",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/msi-error-1618-another-installation-in-progress.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/scoop-is-held-to-version-still-running",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/scoop-is-held-to-version-still-running.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/npm-err-code-eacces",
+      "destination": "/docs/troubleshooting/update-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/npm-err-code-eacces.md",
+      "destination": "/docs/troubleshooting/update-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/system-error-53-network-path-not-found",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/system-error-53-network-path-not-found.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/system-error-1219-multiple-connections",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/system-error-1219-multiple-connections.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/system-error-1326-user-name-or-password-incorrect",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/system-error-1326-user-name-or-password-incorrect.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/you-do-not-have-permission-to-access",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/you-do-not-have-permission-to-access.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/windows-cannot-access-0x80004005",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/windows-cannot-access-0x80004005.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/specified-network-name-no-longer-available",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/specified-network-name-no-longer-available.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/guest-access-blocked-windows-11-24h2",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/guest-access-blocked-windows-11-24h2.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/network-discovery-is-turned-off",
+      "destination": "/docs/troubleshooting/shared-folder-errors",
+      "permanent": true
+    },
+    {
+      "source": "/docs/troubleshooting/network-discovery-is-turned-off.md",
+      "destination": "/docs/troubleshooting/shared-folder-errors.md",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -78,6 +488,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/shots/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     },

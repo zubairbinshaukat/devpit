@@ -10,17 +10,6 @@ related:
   - features/free-up-disk-space
   - keyboard-and-mouse
   - safety-and-privacy
-faq:
-  - question: "Do I need administrator rights to install Devpit?"
-    answer: "No. The installer puts devpit.exe in your own user folder, adds that folder to your user PATH and installs the icon font for your user only. Windows only asks for admin later, for the few jobs that need it, such as Chocolatey updates."
-  - question: "Is it safe to run the install one-liner?"
-    answer: "The script is short and readable at devpit.zubyr.dev/install. It downloads the latest release from GitHub, checks the SHA256 checksum against the checksums.txt file published with that release, and installs nothing if the checksum does not match."
-  - question: "How do I install Devpit without the icon font?"
-    answer: "Run the installer through a script block and pass -NoFont. The exact command is in the install steps on this page. You can add the font later from Settings, Icon font."
-  - question: "Windows SmartScreen warns about Devpit. Is that normal?"
-    answer: "Yes, for now. Devpit is not code-signed yet, so SmartScreen may say the publisher is unknown. You can check the download yourself with the SHA256 checksum and the build attestation on the GitHub release page."
-  - question: "Where does Devpit keep its settings?"
-    answer: "In one file, %APPDATA%\\devpit\\config.toml. Caches and logs are in %LOCALAPPDATA%\\devpit. Nothing in either folder is uploaded."
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -155,8 +144,8 @@ The menu has six sections, in this order:
 | --- | --- | --- | --- |
 | <kbd>1</kbd> | Multiple Accounts | The right account in every folder for Claude Code, Git, GitHub, Vercel and more | [Accounts](/docs/features/accounts) |
 | <kbd>2</kbd> | Free Up Disk Space | Scan and clean dev junk, caches and temp files | [Free up disk space](/docs/features/free-up-disk-space) |
-| <kbd>3</kbd> | Ports & Network | **Fix stuck ports & apps** and **Network tools** | [Fix stuck ports](/docs/features/fix-stuck-ports), [Network tools](/docs/features/network-tools) |
-| <kbd>4</kbd> | Install & Update | **Install developer apps** and **Update everything** | [Install developer apps](/docs/features/install-developer-apps), [Update everything](/docs/features/update-everything) |
+| <kbd>3</kbd> | Ports & Network | **Fix stuck ports & apps** and **Network tools** | [Fix stuck ports](/docs/features/fix-stuck-ports), [Network tools](/docs/features/fix-stuck-ports#network-tools) |
+| <kbd>4</kbd> | Install & Update | **Install developer apps** and **Update everything** | [Install developer apps](/docs/features/update-everything#install), [Update everything](/docs/features/update-everything) |
 | <kbd>5</kbd> | Share Files | Move big folders between two PCs on your network | [Share files](/docs/features/share-files) |
 | <kbd>6</kbd> | Devpit Settings | PC specs, theme, icons, never-touch list, dev ports, privacy | [Settings](/docs/features/settings) |
 

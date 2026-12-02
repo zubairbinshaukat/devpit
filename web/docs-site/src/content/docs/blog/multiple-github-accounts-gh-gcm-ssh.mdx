@@ -1,22 +1,14 @@
 ---
 title: "Multiple GitHub accounts on one PC: gh, GCM and SSH"
-description: "Three ways to use a work and a personal GitHub account on one Windows PC: Git Credential Manager, the gh CLI and SSH keys, with per-folder setups that work."
+description: "Work and personal GitHub on one Windows PC: Git Credential Manager, the gh CLI, SSH keys and a different Git email per folder, with setups that work."
 date: 2026-10-02
 authors: [zubair]
 tags: [github, git, accounts, ssh, windows]
 excerpt: "Git Credential Manager, gh and SSH keys each pick a GitHub account in a different way. Here is how each one works on Windows and how to make it follow the folder."
 related:
-  - blog/different-git-email-per-folder-windows-includeif
-  - blog/check-account-before-push-or-deploy
-  - troubleshooting/permission-denied-publickey
   - features/accounts-git-and-github
-faq:
-  - question: "Why does GitHub say Repository not found for a repo I can open in the browser?"
-    answer: "GitHub shows that error when the repository does not exist or the account you are pushing with has no access to it. For a private repository, this usually means Git sent the credentials of your other account. Check which account the credential helper or SSH key belongs to."
-  - question: "Does gh auth switch change the account Git pushes with?"
-    answer: "It changes the active gh account for that host. If you ran gh auth setup-git, Git asks gh for credentials, so pushes follow the active account too. It is one switch for the whole PC, not per folder."
-  - question: "Is user.email the same as the account I push with?"
-    answer: "No. user.email is written into the commit. The push account is decided by the credential helper for HTTPS remotes or by the SSH key for SSH remotes. GitHub links commits to accounts by the email in the commit."
+  - blog/check-account-before-push-or-deploy
+  - troubleshooting/git-push-asks-for-password-or-wrong-account
 ---
 
 You have a work GitHub account and a personal one. One day a push fails with `Permission to your-org/api.git denied to your-personal-name`, or a private repository says `Repository not found` even though you can open it in the browser. Git sent the other account.
@@ -62,7 +54,7 @@ GCM supports several accounts on one host, "with a bit of complexity". Its docs 
 git remote set-url origin https://your-work-login@github.com/your-org/api.git
 ```
 
-**Or set a default user name in config.** The docs show `credential.<URL>.username`. Combine it with a folder rule (see [a different Git email per folder](/docs/blog/different-git-email-per-folder-windows-includeif)) and every repository in `C:\Work` asks GCM for the work login. In your `.gitconfig-work`:
+**Or set a default user name in config.** The docs show `credential.<URL>.username`. Combine it with a folder rule (see [a different Git email per folder](#email-per-folder)) and every repository in `C:\Work` asks GCM for the work login. In your `.gitconfig-work`:
 
 ```ini
 [credential "https://github.com"]
@@ -91,6 +83,8 @@ Two more facts worth knowing:
 
 - `GH_TOKEN` and `GITHUB_TOKEN` "take precedence over previously stored credentials". If one of them is set in your environment, `gh` ignores the account you switched to.
 - `gh auth status` and `gh auth token` both have options that print the token itself. You never need them to check who you are, so leave them alone.
+
+<span id="ssh"></span>
 
 ## Option 3: one SSH key per account
 
@@ -123,7 +117,19 @@ GitHub answers "Hi USERNAME! You've successfully authenticated, but GitHub does 
 ssh -i C:/Users/you/.ssh/id_ed25519_work -o IdentitiesOnly=yes -T git@github.com
 ```
 
-**Good at:** fully per folder, no sign-in windows. **Watch out for:** it only applies to `git@github.com:` remotes. An HTTPS remote in the same folder still uses the credential helper. If your key has no access, see [Permission denied (publickey)](/docs/troubleshooting/permission-denied-publickey).
+**Good at:** fully per folder, no sign-in windows. **Watch out for:** it only applies to `git@github.com:` remotes. An HTTPS remote in the same folder still uses the credential helper.
+
+### Permission denied (publickey)
+
+This means the server found none of the keys your SSH client offered. GitHub's guide lists the usual reasons: a wrong server, a wrong user name (it must be `git`, as in `git@github.com`, never your own), no key in use, or a public key that is not attached to your account. A key made with `sudo` or as another user is also not the key your normal account offers.
+
+1. Run `ssh -vT git@github.com`. "identity file ... type -1" means SSH found no key file; "Offering public key" means it found one. For a key with another file name, add `-i ~/.ssh/KEY-FILE`.
+2. No key yet? `ssh-keygen -t ed25519 -C "your_email@example.com"`.
+3. If you use the ssh-agent, start it once in an administrator PowerShell (`Get-Service -Name ssh-agent | Set-Service -StartupType Manual` then `Start-Service ssh-agent`), and add the key in a normal window with `ssh-add c:/Users/YOU/.ssh/id_ed25519`.
+4. Add the `.pub` file to your GitHub account, under SSH keys in your settings.
+5. Test again with `ssh -T git@github.com`.
+
+Do not use administrator rights with Git for this.
 
 ## Side by side
 
@@ -135,6 +141,51 @@ ssh -i C:/Users/you/.ssh/id_ed25519_work -o IdentitiesOnly=yes -T git@github.com
 | Where the secret lives | Windows Credential Manager | System credential store, or a plain file if none | The key file in `.ssh` |
 | Two folders at the same time | Yes | No | Yes |
 
+<span id="email-per-folder"></span>
+
+## A different Git email per folder
+
+The commit email is the other half, and Git can pick it by folder by itself with a conditional include, `includeIf`. Say work code lives in `C:\Work`. In PowerShell, with your own emails and folder:
+
+```powershell
+git config --global user.email 'you@example.com'
+git config --global 'includeIf.gitdir/i:C:/Work/.path' '~/.gitconfig-work'
+git config --file "$HOME\.gitconfig-work" user.email 'you@work.example'
+```
+
+Your `%USERPROFILE%\.gitconfig` now ends with `[includeIf "gitdir/i:C:/Work/"]` and `path = ~/.gitconfig-work`, and that second file holds the work email. Inside any repository under `C:\Work`, Git reads it too and its email wins. We ran these exact lines in Windows PowerShell 5.1 and PowerShell 7 against a temporary config, and both gave the work email inside the folder and the personal one outside it.
+
+The Git docs say the `gitdir` condition is met "If the location of the .git directory matches the pattern", and the included file is "inserted immediately, as if they had been found at the location of the include directive". Check it from inside a repository:
+
+```powershell
+cd C:\Work\api
+git config --show-origin user.email
+git var GIT_AUTHOR_IDENT
+```
+
+`--show-origin` prints the file the value came from, and `git var GIT_AUTHOR_IDENT` prints the exact name and email a commit made now would get. `git config --show-origin --show-scope --get-all user.email` lists every value in the order found; the last one is in effect.
+
+The gotchas that make a rule match nothing without any error, all checked in our tests:
+
+- **No trailing slash.** "If the pattern ends with `/`, `**` will be automatically added." Without it, `gitdir/i:C:/Work` matches only a `.git` at exactly `C:/Work`, so `C:\Work\api` got the personal email.
+- **Case and backslashes.** Plain `gitdir:` with `c:/work/` did not match `C:\Work`, and `gitdir/i:C:\Work\` did not match either. Always use `gitdir/i:`, forward slashes and a trailing slash.
+- **Not a repository.** The condition is about the `.git` directory, so in a plain folder inside `C:\Work` the personal email applies. Check from a repository, not from `C:\Work` itself. `git clone` is fine: on Git 2.55 for Windows, a hook during the clone and the first commit both used the folder rule's email.
+- **Order of lines.** For one value like `user.email` the last value found wins. A `[user]` block after the include beats it, so keep includes at the end. For nested folders (`C:/Work/` and `C:/Work/oss/`), put the deeper rule last. A repository's own `.git\config` is read after the global file, so a `user.email` set there beats every rule.
+- **Worktrees and submodules.** The match uses "the final location where the .git directory is", so a linked worktree of a `C:\Work` repository placed in `D:\scratch` still gets the work email. Git 2.56 adds a `worktree/i` condition that matches where files are checked out; Git 2.55 ignores it without an error, so check `git --version` first.
+- **Git is not GitHub.** `user.email` only decides what is written into the commit. GitHub links a commit to an account by matching that email, but the push account is the helper or key above. GitHub's private address has the form `ID+USERNAME@users.noreply.github.com` for accounts made after 18 July 2017.
+
+Since Git 2.36, `includeIf "hasconfig:remote.*.url:https://github.com/your-org/**"` matches by remote instead of folder, wherever the repository sits. It applies only once the repository has a matching remote: in a test, a fresh repository showed the personal email, and the work email right after `git remote add`.
+
+### Please tell me who you are
+
+If a commit stops with `*** Please tell me who you are.` (often followed by `fatal: unable to auto-detect email address`), Git has no `user.name` or `user.email` at all: a new PC, a new Windows user or a fresh Git install. Set a default for your Windows account and try again:
+
+```powershell
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+Without `--global` the same commands set them for the current repository only. If you push to GitHub, use an email GitHub links to your account so the commits show as yours.
 ## How Devpit does the same thing
 
 Devpit's Accounts page shows GitHub as its own row, next to Git. The Git page has two lines: **Commits as** (name and email) and **Pushes as** (GitHub account). See [Git and GitHub accounts](/docs/features/accounts-git-and-github).
@@ -142,7 +193,8 @@ Devpit's Accounts page shows GitHub as its own row, next to Git. The Git page ha
 - **It uses `gh`'s own accounts.** You add an account with `gh auth login`, which is additive. Devpit never runs `gh auth switch`, so nothing global changes behind your back.
 - **`gh` follows the folder.** When you run `gh` in a folder with a rule, a small Devpit shim starts the real `gh` with that account's token for that one process. The token comes from `gh auth token --user <name>` in memory and is never shown, saved or logged.
 - **Pushes follow the folder.** For `github.com`, Devpit sets its own credential helper, which works out the folder (also during `git clone`, where it reads `GIT_DIR` because the working folder is still the parent). It is the only `github.com` helper while Devpit manages pushes. Git's docs explain why that is possible: an empty `helper =` line "resets the helper list to empty". For folders on your default account, it hands the request to the helper you had before, which Devpit records so undo can put it back. It never passes a work token to GCM to save.
-- **SSH remotes** follow the key, not the helper. The Git page says which one applies and offers a per-folder key with `core.sshCommand` and `IdentitiesOnly=yes`.
+- **SSH remotes** follow the key, not the helper. The Git page says which one applies and offers a per-folder key with `core.sshCommand` and `IdentitiesOnly=yes`. **Push with an SSH key** creates an ed25519 key with `ssh-keygen`, with its own file name per account and an empty passphrase, and never overwrites an existing key. Devpit does not upload it to GitHub or load it into the ssh-agent; you do those two steps.
+- **Commit email per folder.** **Use another account here…** on the Git row writes the `includeIf` rules for you, always `gitdir/i:` with forward slashes and a trailing slash, shallow to deep, into one Devpit file (`%USERPROFILE%\.devpit\git\rules.gitconfig`) with one small file per identity, and one `include.path` line kept last in your `.gitconfig`. The preview shows the exact lines. **Verify** reads `git config --show-origin` and reports which file won. It uses `worktree/i:` only after checking your Git understands it.
 - Every change has a preview that defaults to No, and can be undone. Devpit stores no token of its own.
 
 ## Checklist
@@ -152,7 +204,7 @@ Devpit's Accounts page shows GitHub as its own row, next to Git. The Git page ha
 3. For SSH, give each account its own key and set `core.sshCommand` per folder with `IdentitiesOnly=yes`.
 4. Use `gh auth switch` only if one account at a time is enough.
 5. Make sure `GH_TOKEN` is not set if `gh` ignores your switch.
-6. Set the commit email separately.
+6. Set the commit email per folder with `gitdir/i:C:/Your/Folder/`, includes last, and test with `git var GIT_AUTHOR_IDENT` from inside a repository.
 
 ## Sources
 
@@ -171,3 +223,11 @@ Devpit's Accounts page shows GitHub as its own row, next to Git. The Git page ha
 - [GitHub Docs: Error: Permission to user/repo denied to other-user](https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-to-userrepo-denied-to-other-user)
 - [GitHub Docs: Troubleshooting cloning errors (Repository not found)](https://docs.github.com/en/repositories/creating-and-managing-repositories/troubleshooting-cloning-errors)
 - [OpenSSH: ssh_config (`IdentitiesOnly`)](https://man.openbsd.org/ssh_config)
+- [GitHub Docs: Error: Permission denied (publickey)](https://docs.github.com/authentication/troubleshooting-ssh/error-permission-denied-publickey)
+- [GitHub Docs: Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+- [Git: git-config, Conditional includes](https://git-scm.com/docs/git-config#_conditional_includes)
+- [Git: git-var](https://git-scm.com/docs/git-var)
+- [Git release notes 2.36.0 (`hasconfig:remote.*.url`)](https://github.com/git/git/blob/master/Documentation/RelNotes/2.36.0.adoc)
+- [Git release notes 2.56.0 (`worktree` condition)](https://github.com/git/git/blob/master/Documentation/RelNotes/2.56.0.adoc)
+- [Git source: ident.c ("Please tell me who you are")](https://github.com/git/git/blob/master/ident.c)
+- [GitHub Docs: Setting your commit email address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)

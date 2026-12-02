@@ -1,20 +1,46 @@
 ---
 title: All features
-description: Everything the Devpit toolkit does on Windows, one short guide per feature, from accounts per folder and disk space to stuck ports and sharing big folders.
+description: Everything Devpit does on a Windows dev machine, grouped by the four questions it answers (accounts, disk space, upkeep, two PCs), one line per feature.
 ---
 
-import SectionList from '@/components/SectionList.astro';
+Every Devpit feature answers one of four questions about your machine.
+And one promise sits over all of them: it asks before it changes anything, and an agent cannot skip the asking.
 
-Devpit has one menu with six sections.
-Each feature has its own guide.
+## Accounts: am I the right person here?
 
-| Key | Section | Guides |
-| --- | --- | --- |
-| <kbd>1</kbd> | Accounts | [Accounts](/docs/features/accounts), [Claude Code](/docs/features/accounts-claude-code), [Git and GitHub](/docs/features/accounts-git-and-github), [Other tools](/docs/features/accounts-other-tools) |
-| <kbd>2</kbd> | Free Up Disk Space | [Free up disk space](/docs/features/free-up-disk-space), [Extract in place](/docs/features/extract-archives-in-place) |
-| <kbd>3</kbd> | Ports & Network | [Fix stuck ports and apps](/docs/features/fix-stuck-ports), [Network tools](/docs/features/network-tools) |
-| <kbd>4</kbd> | Install & Update | [Install developer apps](/docs/features/install-developer-apps), [Update everything](/docs/features/update-everything) |
-| <kbd>5</kbd> | Share Files | [Share files](/docs/features/share-files) |
-| <kbd>6</kbd> | Devpit Settings | [Settings](/docs/features/settings), [PC specs](/docs/features/pc-specs) |
+| Feature | What it does |
+| --- | --- |
+| [Accounts per folder](/docs/features/accounts) | Tell Devpit once which account a folder uses; tools pick it up there by themselves. Preview, undo and `devpit accounts verify`. |
+| [Claude Code](/docs/features/accounts-claude-code) | Several Claude Code accounts side by side, with skills, agents and `CLAUDE.md` shared. Imports claude-acc. |
+| [Git and GitHub](/docs/features/accounts-git-and-github) | Commit name and email per folder, the GitHub account that pushes, and an SSH key per account. |
+| [Other tools](/docs/features/accounts-other-tools) | Vercel, Firebase, Supabase and Cloudflare per folder; Convex is shown, not switched. |
 
-<SectionList dir="features" />
+## Disk space: is there room to work?
+
+| Feature | What it does |
+| --- | --- |
+| [Free up disk space](/docs/features/free-up-disk-space) | Finds `node_modules`, build folders, package caches, Docker leftovers and old app versions, sizes first, each labelled Safe, Review or Careful. |
+| [Extract in place](/docs/features/extract-archives-in-place) | Unpacks a big `.zip`, `.7z` or `.rar` while removing the archive as it goes, when the disk is too full for a normal extract. |
+
+## Upkeep: is everything working and up to date?
+
+| Feature | What it does |
+| --- | --- |
+| [Install and update](/docs/features/update-everything) | Installs dev apps from a short list, and updates winget, Scoop, Chocolatey and npm in one pass with plain reasons when one fails. |
+| [Ports and network](/docs/features/fix-stuck-ports) | Frees a stuck port such as 3000, stops stuck Node processes, shows your IP, pings a host and flushes DNS. |
+| [PC specs](/docs/features/pc-specs) | Battery, memory, drives and Windows on one read-only page, with a Buyer's check. |
+| [Settings](/docs/features/settings) | Themes, icons and the icon font, the never-touch list, dev ports and usage stats. |
+
+## Two PCs: can my files get where they need to be?
+
+| Feature | What it does |
+| --- | --- |
+| [Share files](/docs/features/share-files) | Copies a big folder to another PC over Wi-Fi, a direct hotspot or a cable, with live progress and resume. The other PC does not need Devpit. |
+
+## The promise
+
+| Page | What it covers |
+| --- | --- |
+| [Safety and privacy](/docs/safety-and-privacy) | Previews, a default of No, risk labels, undo, no tokens stored, and exactly what opt-in usage stats send. |
+| [Using Devpit with AI agents](/docs/ai-agents) | The agent skill, `--json` output, exit codes, and the `--yes` gate an agent cannot skip. |
+| [Command line](/docs/command-line) | Every `devpit` command and flag. |

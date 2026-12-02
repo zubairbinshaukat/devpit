@@ -9,13 +9,6 @@ related:
   - blog/two-claude-code-accounts-windows
   - blog/making-a-cli-ai-agents-can-use-safely
   - blog/multiple-accounts-vercel-firebase-supabase-cloudflare-convex
-faq:
-  - question: "Does direnv work on Windows?"
-    answer: "direnv lists Windows among its packaged platforms and has a PowerShell hook. Its pwsh hook needs PowerShell 7.2 or later. Like any shell hook, it only runs inside an interactive shell that loaded your profile."
-  - question: "Why does my VS Code task not see my per-folder settings?"
-    answer: "VS Code runs tasks as non-login, non-interactive shells, and says the startup scripts for your shell won't be run. A hook in your PowerShell profile never loads there. A shim on the PATH, or a tool's own exec command, does work."
-  - question: "Why not just make the shim a .cmd file?"
-    answer: "Windows runs .cmd and .bat files through cmd.exe, which parses arguments with its own rules. Characters like % and & in an argument can change what runs. Several language runtimes had to patch or document this in 2024. A small .exe shim avoids it."
 ---
 
 Lots of developer tools change something when you enter a folder: the Node version, environment variables, the cloud account. They all solve the same problem, "the right setting for this folder", and they solve it in one of two ways:

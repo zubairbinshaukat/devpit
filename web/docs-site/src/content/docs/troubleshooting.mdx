@@ -1,15 +1,42 @@
 ---
 title: Troubleshooting
-description: Plain-words fixes for real Devpit and Windows problems, from winget error codes to stuck ports and icons that show as boxes.
+description: Help for the messages Devpit shows, grouped by pillar - accounts, disk space, upkeep and two PCs - plus the update and shared folder error codes.
+noindex: true
 sidebar:
   order: 0
 ---
 
-import SectionList from '@/components/SectionList.astro';
-
-Something not working? Find your problem below.
-Each page starts with the short answer, then the steps.
+Something not working? Find the message you saw below.
+Most of these pages are the ones Devpit links to from its own screens and from `--json` output.
 
 If your problem is not here, [open an issue on GitHub](https://github.com/zubairbinshaukat/devpit/issues) and include what you saw on the screen.
 
-<SectionList dir="troubleshooting" />
+## Accounts
+
+- [A tool used the wrong account in this folder](/docs/troubleshooting/accounts-wrong-account-used)
+- [A Devpit folder rule is not applying](/docs/troubleshooting/accounts-folder-rule-not-applying)
+- [Devpit's shim is not first on PATH](/docs/troubleshooting/accounts-shim-not-first-on-path)
+- [Login expired or signed out](/docs/troubleshooting/accounts-signed-out-or-expired)
+- [git push asks for a password or uses the wrong account](/docs/troubleshooting/git-push-asks-for-password-or-wrong-account)
+- [CLAUDE_CONFIG_DIR is set by something other than Devpit](/docs/troubleshooting/claude-config-dir-set-by-something-else)
+- [A shared Claude Code skill link is broken](/docs/troubleshooting/claude-shared-skill-link-broken)
+- [Undo stopped: a file was changed after Devpit wrote it](/docs/troubleshooting/accounts-undo-file-changed-by-hand)
+- [Old account still used in VS Code or a desktop app](/docs/troubleshooting/accounts-old-account-in-vs-code-or-desktop-app)
+- [My AI agent changed an account without asking](/docs/troubleshooting/ai-agent-changed-account-without-asking)
+- Moving from claude-acc: see [the migration guide](/docs/blog/move-from-claude-acc-to-devpit).
+
+## Disk space
+
+- [Extract stopped: disk full, crash or power cut](/docs/troubleshooting/extract-stopped-disk-full-or-crashed)
+- A folder will not delete (locked, path too long, `EPERM`): see [why Windows can't delete some folders](/docs/blog/why-windows-cannot-delete-some-folders).
+
+## Upkeep
+
+- [Update errors: winget, Scoop, MSI and npm](/docs/troubleshooting/update-errors), with a section per code.
+- Port 3000 already in use (`EADDRINUSE`): see [Ports and network](/docs/features/fix-stuck-ports).
+- Icons show as boxes: see [Windows Terminal and Nerd Fonts](/docs/blog/windows-terminal-nerd-fonts-done-right).
+
+## Two PCs
+
+- [Shared folder errors on Windows 11](/docs/troubleshooting/shared-folder-errors): system errors 53, 5, 1219, 1326, 64, 0x80004005, guest access and network discovery.
+- Robocopy exit codes: see [the manual way](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#exit-codes).

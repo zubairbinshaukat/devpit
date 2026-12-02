@@ -16,7 +16,7 @@ import (
 // host owns.
 const (
 	// demoVersion is the version the screenshots say they were taken from.
-	demoVersion = "0.4.0"
+	demoVersion = "0.5.4"
 	// demoNode and demoGit fill the header's tool pills.
 	demoNode = "22.11.0"
 	demoGit  = "2.47.1"

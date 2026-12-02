@@ -1,25 +1,14 @@
 ---
 title: Fix "port 3000 is already in use" on Windows
-description: Free a busy port such as 3000 or 5173 in two keystrokes, list busy dev ports, and stop stuck Node processes safely with Devpit.
+description: Free a busy port such as 3000 or 5173 in two keystrokes, stop stuck Node processes, check your IP, ping a host and flush DNS, all with Devpit.
 sidebar:
-  label: Fix stuck ports and apps
+  label: Ports and network
   order: 6
 published: 2026-09-29
 related:
   - features/settings
+  - features/share-files
   - safety-and-privacy
-  - troubleshooting
-faq:
-  - question: "How do I fix port 3000 is already in use on Windows?"
-    answer: "Open Devpit, choose Ports and Network, then Fix stuck ports and apps, then Kill a port, type 3000 and press Enter. Devpit shows which app holds the port. Press y to stop it. Then start your dev server again."
-  - question: "Can Devpit kill any process?"
-    answer: "No. Devpit refuses to stop PID 0 and 4, Windows services, and other programs that live in the Windows System32 folder. It shows the reason instead of a tick box. The shell programs cmd, PowerShell and conhost are the exception, because dev tools start them all the time."
-  - question: "What does Kill process tree do?"
-    answer: "A dev server is often started by another program such as npm, pnpm, yarn, node, cmd or PowerShell. If you kill only the server, its parent can start it again. Kill process tree also stops the parent and everything it started."
-  - question: "Devpit says it needs admin. What now?"
-    answer: "Windows refused to let Devpit stop that process because it runs with higher rights. Devpit does not raise its own rights for this. Close the app in its own window, or run Devpit from a terminal that was opened as administrator."
-  - question: "Which ports does Busy dev ports check?"
-    answer: "3000 to 3010, 4200, 5000, 5173, 5174, 8000, 8080, 8081, 8888, 9000 and the Expo range 19000 to 19006. You can change the list in Settings."
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -34,7 +23,13 @@ Something else is using the port.
 Often it is an old copy of the same server that never closed.
 Devpit finds it and stops it, after you say yes.
 
+`EADDRINUSE` is Node's short name for "address already in use": the server tried to listen on an address that another server on the same computer already holds.
+In `:::3000`, the `::` is the IPv6 "any address" (Node listens there when you give no host name and IPv6 is available) and `3000` is the port.
+Only one program can listen on one address and port at a time.
+Most of the time the owner is your own dev server from an earlier run (you closed the terminal, but `node` kept running), a second project with the same default port, or another program that happens to use 3000.
+
 Open it from the main menu: press <kbd>3</kbd> for **Ports & Network**, then <kbd>1</kbd> for **Fix stuck ports & apps**.
+The same menu has [network tools](#network-tools) for your IP, ping and DNS.
 
 <Shot name="portsnet-menu" />
 
@@ -133,9 +128,124 @@ Devpit does not raise its own rights for this.
 1. Close the app the normal way, in its own window, or
 2. Open a terminal as administrator, run `devpit` there, and try again.
 
+## Without Devpit
+
+You can do the same by hand in PowerShell.
+Ask Windows which process listens on the port, and see its name in one go:
+
+```powershell
+Get-NetTCPConnection -LocalPort 3000 -State Listen
+Get-Process -Id (Get-NetTCPConnection -LocalPort 3000 -State Listen).OwningProcess
+```
+
+The `OwningProcess` column is the process ID (PID).
+Look at the name before you stop anything.
+If it is `node` and it is your own old dev server, it is safe to stop.
+If you do not know it, search for the name first, or use another port.
+
+```powershell
+Stop-Process -Id 12345
+```
+
+Replace `12345` with your PID.
+In Command Prompt, `netstat -ano` lists every connection with its PID (`-a` all, `-n` numbers, `-o` owning PID), and `taskkill` ends a process.
+`/f` forces it and `/t` also ends the processes it started:
+
+```text
+netstat -ano
+taskkill /pid 12345 /t /f
+```
+
+Dev tools often start a child: `npm run dev` starts `node`, which may start another process.
+If you stop only the child, the parent can start it again and the port fills up again.
+Stop the whole tree, which is what `taskkill /t` and Devpit's [process tree option](#kill-the-whole-process-tree) do.
+
+You can also just pick another port.
+Many frameworks read a `PORT` environment variable or have a `--port` option; check your tool's documentation.
+If two projects fight over one port, giving each its own port ends it for good.
+Your own Node server can also catch the error: the Node.js docs show listening for the server's `error` event, checking `e.code === 'EADDRINUSE'` and retrying after a moment.
+That helps a server that restarts quickly, not a port another program holds for a long time.
+
+## Network tools
+
+Three small tools for checking your connection.
+Open them from the main menu: press <kbd>3</kbd> for **Ports & Network**, then <kbd>2</kbd> for **Network tools**.
+
+<Shot name="network-menu" />
+
+### My IP addresses
+
+1. Choose **My IP addresses**.
+2. Devpit lists your **local interfaces**, for example Wi-Fi or Ethernet, with their IPv4 and IPv6 addresses. Interfaces that are down, and the loopback address, are left out.
+3. Under **Public IP** it shows the address the internet sees. It says "Looking up…" first, and "Offline" if it cannot reach a lookup service.
+
+<Shot name="network-ip" />
+
+The local list appears at once.
+The public address takes a moment because Devpit has to ask a website for it: `api.ipify.org` first and `ifconfig.me` second, giving up after five seconds.
+That is the only part of this screen that uses the internet, and it only happens when you open it.
+
+Use the local address when another PC on your Wi-Fi needs to reach yours.
+Use the public address when you need to tell a service where you connect from.
+
+### Ping a host
+
+1. Choose **Ping a host**.
+2. Type a host name or IP address, for example `github.com`. Leave it empty to use `1.1.1.1`.
+3. Press <kbd>Enter</kbd>.
+4. The replies stream in as they arrive. After four requests (the same as `ping -n 4`) you see a summary: packets sent and received, and the minimum, average and maximum time.
+
+<Shot name="network-ping" />
+
+A reply time of a few milliseconds means a healthy connection.
+"Request timed out" on every line means nothing came back.
+If a host does not answer but other hosts do, that host may block ping.
+
+### Flush DNS cache
+
+When you open a site, Windows asks a DNS server for its address and keeps the answer for a while, in the **DNS client resolver cache**.
+Flushing it throws those saved answers away, including remembered failures, so Windows asks again next time.
+
+1. Choose **Flush DNS cache**.
+2. Read the question: "Flush the DNS resolver cache?" It clears cached lookups. Nothing else on your PC changes. The default answer is **No**.
+3. Press <kbd>y</kbd>.
+4. Devpit runs `ipconfig /flushdns` and shows its answer, for example "Successfully flushed the DNS Resolver Cache."
+
+Flush it when:
+
+- a site moved to a new server and your PC still goes to the old one,
+- a name failed once while its DNS record was missing, and still fails after the record was fixed,
+- you changed a record on a test domain and want a fresh lookup.
+
+It does not help when the problem is the connection, the site itself or your firewall, and it does not make your internet faster.
+Ping a host first to tell a DNS problem from a connection problem.
+
+By hand, `ipconfig /flushdns` in either shell or `Clear-DnsClientCache` in PowerShell do the same thing.
+`ipconfig /displaydns` shows what is in the cache first.
+
+:::note
+On some PCs Windows only allows this command from a terminal opened as administrator.
+If Devpit shows an error, open a terminal as administrator, run `devpit`, and try again.
+:::
+
 ## Safety
 
 Nothing is stopped without your confirmation, and the default answer is No.
 Devpit stops only the processes you picked.
 Stopping a program ends it right away, so save your work first.
 Dev servers can usually just be started again.
+
+The network tools run on your PC and send nothing about you to Devpit's own server.
+The public IP lookup is a normal web request to a lookup service.
+See [Safety and privacy](/docs/safety-and-privacy) for everything Devpit connects to.
+
+## Sources
+
+- [Node.js: Common system errors (EADDRINUSE)](https://nodejs.org/api/errors.html#common-system-errors)
+- [Node.js: net.Server listen, the `::` address and handling EADDRINUSE](https://nodejs.org/api/net.html#serverlisten)
+- [Microsoft: Get-NetTCPConnection](https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection)
+- [Microsoft: Stop-Process](https://learn.microsoft.com/powershell/module/microsoft.powershell.management/stop-process)
+- [Microsoft: netstat](https://learn.microsoft.com/windows-server/administration/windows-commands/netstat)
+- [Microsoft: taskkill](https://learn.microsoft.com/windows-server/administration/windows-commands/taskkill)
+- [Microsoft: ipconfig (/flushdns, /displaydns)](https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig)
+- [Microsoft: Clear-DnsClientCache](https://learn.microsoft.com/powershell/module/dnsclient/clear-dnsclientcache)

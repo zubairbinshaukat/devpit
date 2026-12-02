@@ -7,19 +7,8 @@ sidebar:
 related:
   - features/accounts
   - troubleshooting/claude-config-dir-set-by-something-else
-  - troubleshooting/moving-from-claude-acc
-  - blog/share-claude-code-skills-between-accounts-windows
-faq:
-  - question: "Where does each Claude Code account keep its login?"
-    answer: "In its own config folder, where Claude Code itself puts it. Your main account is your normal .claude folder. Each account you add in Devpit gets a folder under .devpit\\accounts\\claude in your user folder. Devpit never opens, copies or links the login files."
-  - question: "Can both accounts use the same skills?"
-    answer: "Yes. Devpit can link each skill from your main account into the other one, so a skill you change is changed for both. Agents and commands are linked as whole folders, and CLAUDE.md gets one import line."
-  - question: "Why are plugins not shared?"
-    answer: "A plugins folder shared between accounts hits an open Claude Code bug (issue 82272) whose suggested fix deletes plugins. So Devpit copies the list of enabled plugins and marketplaces, and each account installs its own copy."
-  - question: "Can I sign in to the same account twice?"
-    answer: "Devpit warns you if a new account has the same email as one you already have. Two folders signed in to the same account can sign each other out when the login refreshes."
-  - question: "Does it switch the Claude desktop app or the VS Code extension?"
-    answer: "No. Devpit's rules apply to claude started in a terminal, including the VS Code terminal, and to scripts and agents started there. The desktop app and editor extensions keep their own login."
+  - blog/move-from-claude-acc-to-devpit
+  - blog/two-claude-code-accounts-windows
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -178,7 +167,7 @@ Devpit can import claude-acc's accounts and folder links in place, so nobody sig
 devpit claude import --from claude-acc
 ```
 
-See [Moving from claude-acc](/docs/troubleshooting/moving-from-claude-acc) for the safe order of steps.
+See [Moving from claude-acc](/docs/blog/move-from-claude-acc-to-devpit) for the safe order of steps.
 
 ## Safety
 

@@ -1,0 +1,197 @@
+---
+title: "Update errors: winget, Scoop, MSI and npm"
+description: The winget, Scoop, MSI and npm errors you are most likely to meet while updating Windows dev tools, what each one means, and how Devpit reports it.
+noindex: true
+sidebar:
+  label: Update errors
+  order: 30
+published: 2026-09-29
+related:
+  - features/update-everything
+  - troubleshooting
+---
+
+import Shot from '@/components/Shot.astro';
+
+[Update everything](/docs/features/update-everything#update-everything) runs winget, Scoop, Chocolatey and npm for you.
+When a step fails, Devpit reads the exit code and the last lines the manager printed, and shows a plain reason instead of a bare number.
+This page lists the codes and messages you are most likely to see, what they mean, and what to do.
+
+Press <kbd>l</kbd> on the update screen to see the raw output of any step.
+For any winget code, `winget error <code>` prints winget's own description, for example `winget error 0x8A150101`.
+
+| Code or message | Manager | What Devpit shows |
+| --- | --- | --- |
+| [0x8A150101, 0x8A150103, 0x8A150111](#winget-0x8a150101-the-app-is-running) | winget | in use, close it and retry |
+| [0x8A15002B](#winget-0x8a15002b-no-applicable-update-found) | winget | already up to date |
+| [0x80073D28](#winget-0x80073d28-needs-administrator-rights) | winget | needs admin rights, retrying at the end |
+| [The term 'winget' is not recognized](#the-term-winget-is-not-recognized) | winget | winget is not used |
+| [`upgrade --all` skips apps](#winget-upgrade-all-skips-some-apps) | winget | a note, or **needs explicit upgrade** |
+| [1603 / 0x8A150049](#msi-error-1603-fatal-error-during-installation) | Windows Installer | msi install failed |
+| [1618 / 0x8A150102](#msi-error-1618-another-installation-in-progress) | Windows Installer | another install is running |
+| [is held to version, still running](#scoop-is-held-to-version-or-still-running) | Scoop | held, or in use, close it and retry |
+| [EACCES](#npm-err-code-eacces) | npm | failed, with the path npm named |
+
+## winget 0x8A150101: the app is running
+
+Winget's message is "Application is currently running. Exit the application then try again."
+The installer wanted to replace program files that are in use, Windows does not allow that, so the upgrade stopped and nothing changed.
+Two close cousins mean the same thing: `0x8A150103` ("One or more file is being used") and `0x8A150111` ("Application is currently in use by another application").
+
+The app may be open, still running in the system tray after you closed its window, or a helper process of it may be running.
+
+**What Devpit shows:** for all three codes the row says **in use, close it and retry**, and names the app when it can, for example "close Contoso App and retry".
+Scoop's "still running" message and npm's `EBUSY` are read the same way.
+You can press <kbd>s</kbd> twice to skip the app; the summary says how to retry it.
+
+**What to do:** save your work and close the app, including from the system tray.
+If it will not go away, end it in Task Manager or with `taskkill /im appname.exe /f`.
+Then run the upgrade again with `winget upgrade --id Publisher.PackageName -e`.
+
+## winget 0x8A15002B: no applicable update found
+
+This is winget saying there was nothing to upgrade: the package is already current, or no newer version applies to it, or the list you saw is old because another update ran in the meantime.
+A script that only looks at the exit code sees a non-zero number, so it looks like an error.
+
+**What Devpit shows:** **already up to date**, and it counts the package as fine.
+It does the same for winget's "already installed" codes and the texts "No available upgrade found" and "No newer package versions are available".
+
+**What to do:** nothing.
+If you expected a newer version, the package may be pinned or its version unknown; see [`upgrade --all` skips apps](#winget-upgrade-all-skips-some-apps).
+
+## winget 0x80073D28: needs administrator rights
+
+The text with it is "The package installation failed because administrator privileges are required".
+It is not one of winget's own `0x8A15....` codes and is not in winget's return code table.
+Some apps, such as a desktop app that installs a background service, can only be updated as administrator.
+Winget should ask for elevation, but it does not always: Microsoft's WSL project has a public report where `winget upgrade Microsoft.WSL` stopped with 0x80073d28 instead of showing the prompt.
+
+**What Devpit shows:** Devpit runs updates as a normal user and never runs as administrator itself.
+The row says "needs admin rights, retrying at the end".
+After the other apps are done, Devpit tries all of these apps again together, with one administrator prompt.
+
+<Shot name="update-admin-retry" />
+
+If you decline the prompt, or the retry fails, the summary shows the command to run yourself in an administrator terminal.
+
+**What to do:** close the app, open Windows Terminal or PowerShell with **Run as administrator**, and run `winget upgrade --id Publisher.PackageName -e` with the ID from `winget upgrade`.
+
+## The term 'winget' is not recognized
+
+PowerShell says "The term 'winget' is not recognized as the name of a cmdlet…", and Command Prompt says "'winget' is not recognized as an internal or external command".
+Your shell cannot find `winget.exe`.
+Winget comes inside a Microsoft Store component called **App Installer**, and `winget` is an alias that App Installer adds to a folder in your `PATH`.
+
+Microsoft's troubleshooting page lists these reasons: App Installer is too old (it should be newer than 1.11.11451), the **App execution alias** for winget is off, the alias folder `%userprofile%\AppData\Local\Microsoft\WindowsApps` is not on `PATH`, App Installer was installed for another Windows user, or the package is broken.
+On a brand-new Windows account, winget is not available until you have signed in once.
+
+**What Devpit shows:** Devpit does not install winget.
+It uses the package managers it finds on your `PATH`, so if winget is missing it is simply not used.
+If no manager is found at all, it says there is nothing to update.
+
+**What to do, in order:**
+
+1. Check App Installer: `Get-AppxPackage microsoft.desktopappinstaller`.
+2. Turn on the winget entry in Windows Settings › **App execution aliases**.
+3. Try `& "$env:LOCALAPPDATA\Microsoft\WindowsApps\winget"`. If that works, add the folder to your user `PATH` and open a new terminal.
+4. On a new account, register it: `Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe`.
+5. If App Installer is missing, get it from the Microsoft Store. If it is broken, on Windows 11 run `Get-AppxPackage Microsoft.DesktopAppInstaller | Reset-AppxPackage`.
+
+## winget upgrade --all skips some apps
+
+`winget upgrade --all` only upgrades what winget can clearly upgrade, and it says why it skipped the rest in the lines under its table:
+
+| Winget says | What it means |
+| --- | --- |
+| `N package(s) have version numbers that cannot be determined. Use --include-unknown to see all results.` | The app reports no version, so winget cannot tell if a newer one exists. Left out. |
+| `N package(s) have pins that prevent upgrade. …` | You pinned these. Left out unless you add `--include-pinned` (non-blocking pins only). |
+| `The following packages have an upgrade available, but require explicit targeting for upgrade:` | An upgrade exists, but not with `--all`. Name the package. |
+
+**What Devpit shows:** apps with an unknown version are not listed, and a note under winget says how many.
+Pinned apps are left alone, with a note; pinned Chocolatey apps and held Scoop apps appear as **pinned** or **held** and cannot be ticked.
+Packages that need explicit targeting are listed as **needs explicit upgrade** and start unticked; tick them and Devpit updates them by name.
+Every app you tick runs as `winget upgrade` with its exact ID (`--id` and `-e`), silent, with the agreement flags, so it never waits on a prompt nobody can see.
+Devpit never adds `--include-unknown` or `--include-pinned` for you. Pins are your decision.
+
+**What to do:** read the lines under `winget upgrade`.
+`winget upgrade --all --include-unknown` includes unknown versions (use it with care: winget cannot tell whether an upgrade is needed).
+`winget pin list` and `winget pin remove --id Publisher.PackageName` show and remove pins.
+A blocking pin blocks even a named upgrade until you remove it.
+
+## MSI error 1603: fatal error during installation
+
+"A fatal error occurred during installation" is Windows Installer's general "the install failed" code (`ERROR_INSTALL_FAILURE`). It does not say why.
+When winget runs an MSI package that fails, winget reports its own code `0x8A150049` ("Running MSI install failed"), and its output can show "Installer failed with exit code: 1603".
+Public reports in the winget project show 1603 for very different causes, such as a package that needs administrator rights or an old MSI file that is missing.
+
+**What Devpit shows:** **msi install failed**, followed by the last line the installer printed.
+Other winget codes without a special meaning show as `error 0x` plus the code, so you can search for it.
+Devpit does not repair Windows Installer.
+
+**What to do:** make sure no other install is running (or you get [1618](#msi-error-1618-another-installation-in-progress)).
+Then run the installer yourself with a full log, and search the log for `error`:
+
+```text
+msiexec /i "C:\example.msi" /L*V "C:\package.log"
+```
+
+Fix what the log names. If it points at a missing file or a permission, try again from an administrator terminal.
+
+## MSI error 1618: another installation in progress
+
+"Another installation is already in progress." Windows Installer runs one install at a time; it holds a lock (the `_MSIExecute` mutex) while it works.
+Winget's own code for the same thing is `0x8A150102`.
+Another installer or updater may be running in the background, Windows Update may be installing, or a previous install is still finishing.
+
+**What Devpit shows:** Update everything runs one step at a time, so Devpit never starts two installs itself.
+If something else holds the installer, the row says **another install is running**.
+Winget's other MSI outcomes have their own words too: "disk full" for `0x8A150105` and "no network" for `0x8A150107`.
+
+**What to do:** wait a few minutes, finish or close any installer you started, check Windows Update, then retry.
+If nothing is installing and it still fails, restart Windows and retry before you open other programs.
+
+## Scoop: is held to version, or still running
+
+Scoop skipped an app on purpose with one of two messages:
+
+- `'app' is held to version 1.2.3`: someone ran `scoop hold <app>` ("Hold an app to disable updates"). `scoop status` shows "Held package".
+- `The following instances of "app" are still running. Close them and try again.`: a running process comes from the app's folder, so Scoop cannot replace its files.
+
+**What Devpit shows:** Devpit reads `scoop status` first.
+A held app is listed as **held** and is not ticked, so Devpit never tries it; if Scoop still says "is held to version", the row shows **held**.
+"Still running" shows as **in use, close it and retry**.
+Devpit never runs `scoop unhold` for you.
+
+**What to do:** for a held app, `scoop unhold <app>` then `scoop update <app>` (add `-g` for a global app, which needs admin).
+For a running app, close it fully, including from the tray, and run `scoop update <app>` again.
+Scoop has a setting to ignore running processes; leave it off, because updating files in use can break the app.
+
+## npm ERR! code EACCES
+
+npm was denied permission to read, write or create something.
+The error names the path it could not use; read that first, it is the whole clue.
+On Windows the usual cause is a global install (`npm install -g`) whose prefix folder your user cannot write to.
+By default that folder is `%AppData%\npm`, in your profile.
+A file another program holds usually shows as `EPERM` or `EBUSY` instead.
+
+**What Devpit shows:** Update everything can run `npm update -g`.
+Devpit runs it as your normal user, so a global folder that needs admin fails, and the summary shows the last line npm printed with the path.
+Devpit does not change your npm settings.
+
+**What to do:** run `npm config get prefix`.
+If it points to a protected folder, set it to one you own with `npm config set prefix "$env:APPDATA\npm"`, make sure that folder is on your `PATH`, open a new terminal and retry.
+Avoid fixing it by running everything as administrator.
+
+## Sources
+
+- [winget return codes](https://github.com/microsoft/winget-cli/blob/master/doc/windows/package-manager/winget/returnCodes.md)
+- [Microsoft: winget upgrade command](https://learn.microsoft.com/windows/package-manager/winget/upgrade)
+- [Microsoft: winget pin command](https://learn.microsoft.com/windows/package-manager/winget/pinning)
+- [winget-cli: troubleshooting](https://github.com/microsoft/winget-cli/tree/master/doc/troubleshooting)
+- [Microsoft WSL issue #41645: winget upgrade fails with 0x80073d28](https://github.com/microsoft/wsl/issues/41645)
+- [Microsoft: Windows Installer error codes](https://learn.microsoft.com/windows/win32/msi/error-codes)
+- [Microsoft: msiexec logging options](https://learn.microsoft.com/windows-server/administration/windows-commands/msiexec)
+- [Microsoft: _MSIExecute mutex](https://learn.microsoft.com/windows/win32/msi/-msiexecute-mutex)
+- [Scoop source: scoop-update.ps1](https://github.com/ScoopInstaller/Scoop/blob/master/libexec/scoop-update.ps1)
+- [npm docs: folders](https://docs.npmjs.com/cli/configuring-npm/folders)
+- [Node.js: common system errors](https://nodejs.org/api/errors.html#common-system-errors)

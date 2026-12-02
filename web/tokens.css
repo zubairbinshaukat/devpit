@@ -1,0 +1,141 @@
+/*
+ * Devpit design tokens, shared by the landing page (web/index.html) and the
+ * docs (imported by docs-site/src/styles/devpit.css). One file, so the two
+ * halves of the site can never drift apart. Only fonts and custom properties
+ * live here: no element styles.
+ *
+ * "The pit lane at night": a deep blue-black surface tuned to sit just under
+ * the app's own Catppuccin Mocha, the app's mint as the one signal colour,
+ * Archivo (set wide) for headings, Hanken Grotesk for reading, and Cascadia
+ * Mono (the Windows Terminal font) for everything a machine would say. Real
+ * screenshots are staged on dark "bays" in both themes. See plans/site-design.md.
+ */
+
+/* --- Fonts (self-hosted, Latin subset, OFL; licences in web/fonts/) -------- */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('./fonts/archivo.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/hanken-grotesk.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Most readers are on Windows and already have Cascadia: use theirs first. */
+@font-face {
+  font-family: 'Devpit Mono';
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src:
+    local('Cascadia Mono'),
+    local('CascadiaMono-Regular'),
+    url('./fonts/cascadia-mono.woff2') format('woff2-variations');
+}
+
+:root {
+  color-scheme: light;
+
+  /* Type */
+  --font-display: 'Archivo', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Devpit Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, Menlo, monospace;
+  /* Box-drawing and block glyphs are outside the Latin subset. */
+  --font-glyph: 'Cascadia Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', Menlo, monospace;
+  /* Archivo's width axis: headings are set wide, like a pit board. */
+  --display-stretch: 118%;
+  --display-weight: 640;
+
+  /* The root size grows a little on very wide screens (about 18px at 1440,
+     21px at 2560), so a 2560px monitor at 100% does not get tiny print. */
+  --root-size: clamp(16.5px, 14.1px + 0.27vw, 21px);
+
+  --t-display: clamp(2.4rem, 0.6rem + 5vw, 6.4rem);
+  --t-h1: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  --t-h2: clamp(1.75rem, 1.2rem + 1.7vw, 3rem);
+  --t-h3: 1.3rem;
+  --t-body: 1rem;
+  --t-lede: clamp(1.08rem, 1rem + 0.25vw, 1.25rem);
+  --t-small: 0.9rem;
+  --t-mono: 0.8125rem;
+  --t-label: 0.72rem;
+
+  --measure: 62ch;
+
+  /* Space (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --s-11: 11rem;
+
+  --gutter: clamp(1rem, 4.5vw, 6rem);
+  /* About 1310px of content at 1440 and 1930px at 2560. */
+  --page-max: 104rem;
+
+  --r-s: 6px;
+  --r: 10px;
+  --r-l: 18px;
+  --r-xl: 26px;
+  --r-term: 10px;
+
+  /* Colour: light. Cool paper, near-black ink, a deep teal for text links. */
+  --bg: #f3f4f7;
+  --bg-sunk: #eceef2;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --bg-raised: #e6e9ef;
+  --ink: #0c0e15;
+  --ink-2: #41465a;
+  --ink-3: #5d6275;
+  --rule: #dfe2e9;
+  --rule-strong: #c6cbd6;
+  --accent: #0b7566;
+  --accent-ink: #0a6a5d;
+  --accent-bg: #d3efe9;
+  --mint: #7fdbca;
+  --ok: #2a7a3a;
+  --warn: #8a5300;
+  --bad: #b0262e;
+  --lift: 0 1px 2px rgb(12 14 21 / 0.05), 0 8px 24px -12px rgb(12 14 21 / 0.12);
+
+  /* A terminal is dark in both themes. These match the app (Catppuccin Mocha). */
+  --term-bg: #1e1e2e;
+  --term-bar: #11111b;
+  --term-fg: #cdd6f4;
+  --term-dim: #8b91ab;
+  --term-mint: #7fdbca;
+  --term-green: #a6e3a1;
+  --term-yellow: #f9e2af;
+  --term-red: #f38ba8;
+
+  /* The bay a screenshot sits in: dark in both themes, lit from above. */
+  --bay-bg: #0d0e15;
+  --bay-bg-2: #12131c;
+  --bay-line: rgb(255 255 255 / 0.08);
+  --bay-dot: rgb(205 214 244 / 0.075);
+  --bay-glow: rgb(127 219 202 / 0.2);
+  --bay-ink: #eef0f6;
+  --bay-ink-2: #aeb3c6;
+  --bay-ink-3: #868ba2;
+
+  --shadow-term: 0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px rgb(0 0 0 / 0.25), 0 28px 70px -24px rgb(0 0 0 / 0.75);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+}

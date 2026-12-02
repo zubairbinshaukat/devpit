@@ -10,18 +10,7 @@ related:
   - blog/why-unzipping-needs-double-disk-space
   - features/free-up-disk-space
   - blog/move-100gb-between-computers
-  - blog/resume-interrupted-file-copy-windows
-faq:
-  - question: "Can you unzip a file that is bigger than your free disk space?"
-    answer: "Yes, if the archive is removed as the files come out. hatchzip does this: it extracts from the end of the archive and cuts the archive shorter after each file. In our test a 123.9 GB zip unpacked to 128.6 GB on a disk with 25.0 GB free. You still need some free space: roughly how much bigger the files are than the archive, plus the biggest single file, plus a 2 GB reserve."
-  - question: "Does extracting in place delete the archive?"
-    answer: "Yes. When it finishes, the archive is gone. If it stops half way, the files already written stay, and what is left of the archive holds only what is not extracted yet. Keep another copy of an archive you cannot download or make again."
-  - question: "What happens if the PC or the app crashes during the extraction?"
-    answer: "hatchzip keeps a progress journal beside the archive. In our test Devpit was hard-killed at 26 percent. After a restart, Devpit offered Resume, and the extraction finished with every file present and the right size. A power cut was not tested."
-  - question: "Why does hatchzip say not enough disk space when the disk has space?"
-    answer: "It is a known hatchzip issue (#79) on NTFS: Windows gives back the space of the truncated part only when hatchzip closes the archive. During a long run, free space can drop low enough to stop it. Running it again carries on. Devpit now does this by itself while each run makes progress."
-  - question: "Is hatchzip free?"
-    answer: "Yes. hatchzip is open source, by xevrion, under the MIT or Apache 2.0 license. Devpit runs it and does not extract anything itself."
+  - blog/copy-huge-folders-between-pcs-robocopy-resume
 ---
 
 I had a 123.9 GB zip on a disk with 25 GB free. It unpacks to 128.6 GB.

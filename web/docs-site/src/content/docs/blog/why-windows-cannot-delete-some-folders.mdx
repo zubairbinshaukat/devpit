@@ -7,9 +7,7 @@ tags: [windows, delete, long paths, troubleshooting]
 excerpt: "Three real reasons a folder will not delete on Windows, how to tell them apart, and the fix for each one."
 related:
   - features/free-up-disk-space
-  - troubleshooting/source-file-names-are-larger-than-supported
-  - troubleshooting/eperm-operation-not-permitted-rmdir
-  - troubleshooting/robocopy-exit-codes
+  - blog/copy-huge-folders-between-pcs-robocopy-resume
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -17,6 +15,8 @@ import Shot from '@/components/Shot.astro';
 You right-click a folder, press Delete, and Windows says no. The message is often confusing. Under the message there are only a few real reasons. If you know which one you have, the fix is short.
 
 This post covers the three most common reasons for developer folders such as `node_modules` and build output.
+
+<span id="long-paths"></span>
 
 ## Reason 1: the path is too long
 
@@ -57,7 +57,9 @@ rmdir "C:\path\to\folder"
 rmdir C:\empty
 ```
 
-The order matters: the empty folder first, the folder to empty second. If you swap them, robocopy copies instead of deleting. Microsoft's pages describe `/MIR` but do not name this trick. It is a common use of the documented behaviour. If you see a code like 1 or 3 at the end, that is fine: see [robocopy exit codes](/docs/troubleshooting/robocopy-exit-codes).
+The order matters: the empty folder first, the folder to empty second. If you swap them, robocopy copies instead of deleting. Microsoft's pages describe `/MIR` but do not name this trick. It is a common use of the documented behaviour. If you see a code like 1 or 3 at the end, that is fine: see [robocopy exit codes](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#exit-codes).
+
+<span id="locked"></span>
 
 ## Reason 2: another program has a file open
 
@@ -67,9 +69,21 @@ Windows will not remove a file that a running program holds open. The system err
 
 Typical holders are a dev server, an editor with the project open, a terminal whose current folder is inside the tree, or a build watcher.
 
-**The fix:** find and close the program, then try again. Stop the dev server with <kbd>Ctrl</kbd>+<kbd>C</kbd>. Close the editor window. Move your terminal out of the folder. If you still cannot tell who holds it, restart Windows and delete the folder before you open anything else.
+From Node the same lock reads `Error: EPERM: operation not permitted, rmdir` or `EBUSY: resource busy or locked`. Node's error page says `EPERM` is "an attempt was made to perform an operation that requires elevated privileges", and libuv, which Node uses for file work, calls `EBUSY` "resource busy or locked". The error names the failing call in its `syscall` property, here `rmdir`. `node_modules` holds thousands of files, and if one of them is in use the whole delete stops. A read-only file or a [path that is too long](#long-paths) can cause it too.
 
-There is a full page for the Node version of this problem: [EPERM: operation not permitted, rmdir](/docs/troubleshooting/eperm-operation-not-permitted-rmdir).
+**The fix:** find and close the program, then try again.
+
+1. Stop the dev server with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+2. Close the editor window for the project, and any terminal whose folder is inside it.
+3. Move your terminal out of the folder and delete it. `/s` removes the whole tree and `/q` skips the question, so check the path first:
+
+```text
+cd ..
+rmdir /s /q my-project\node_modules
+```
+
+4. If you still cannot tell who holds it, restart Windows and delete the folder before you open anything else.
+5. Rebuild later with `npm install` in the project folder.
 
 ## Reason 3: you don't have the permission
 
@@ -88,8 +102,9 @@ Devpit never follows these links. It treats junctions, symlinks and other repars
 [Free Up Disk Space](/docs/features/free-up-disk-space) deletes folders with its own code, and it plans for all of the above:
 
 - **Long paths.** If a delete fails because the path is over the limit, Devpit retries with the extended `\\?\` form.
-- **Locks.** Devpit renames the folder to a name ending in `.devpit-` and random letters before it removes anything. If a program holds a file, the rename fails at once, before a single byte is deleted. The summary says which program holds it when Windows can tell, for example "Couldn't delete api\node_modules — it's open in Code.exe. Close it and press R to retry." Devpit never ends that program.
-- **Interrupted runs.** Because of the rename, an interrupted delete leaves a clearly named leftover, never a half-emptied folder that looks like a working one. The leftover is finished on the next start, or from Settings.
+- **Only real junk.** A `node_modules` folder is junk only when a `package.json` sits beside it; one without is shown as unverified and never ticked for you. You always see a preview first, and the default answer is No.
+- **Locks.** Devpit renames the folder to a name ending in `.devpit-` and random letters before it removes anything. If a program holds a file, the rename fails at once, before a single byte is deleted. The summary says which program holds it when Windows can tell, for example "Couldn't delete api\node_modules — it's open in Code.exe. Close it and press R to retry." Devpit never ends that program. It removes the folder's contents in parallel.
+- **Interrupted runs.** Because of the rename, an interrupted delete leaves a clearly named leftover, never a half-emptied folder that looks like a working one. The leftover is finished on the next start, or from **Settings**, **Resume**. Devpit only finishes folders that carry its own marker file, never one that merely looks similar.
 - **Links.** Never followed, as described above.
 
 <Shot name="blog-delete-summary" />
@@ -105,6 +120,9 @@ Devpit never follows these links. It treats junctions, symlinks and other repars
 ## Sources
 
 - [Microsoft: Maximum path length limitation](https://learn.microsoft.com/windows/win32/fileio/maximum-file-path-limitation)
+- [Node.js: Common system errors (EPERM) and error.syscall](https://nodejs.org/api/errors.html#common-system-errors)
+- [libuv: Error constants (UV_EBUSY, UV_EPERM)](https://docs.libuv.org/en/v1.x/errors.html)
+- [Jeff Geerling: deleting a directory with robocopy when the source path is too long](https://www.jeffgeerling.com/blog/2016/deleting-directory-windows-10-source-path-too-long-using-robocopy/)
 - [Microsoft: System error codes 0 to 499 (5 and 32)](https://learn.microsoft.com/windows/win32/debug/system-error-codes--0-499-)
 - [Microsoft: rmdir](https://learn.microsoft.com/windows-server/administration/windows-commands/rmdir)
 - [Microsoft: robocopy](https://learn.microsoft.com/windows-server/administration/windows-commands/robocopy)

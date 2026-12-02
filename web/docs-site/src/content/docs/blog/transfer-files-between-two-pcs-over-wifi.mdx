@@ -7,18 +7,9 @@ tags: [file transfer, file sharing, windows]
 excerpt: "The ways to move files between two computers on the same network, with steps for each and a table to pick the right one for your situation."
 related:
   - features/share-files
-  - blog/share-a-folder-on-windows-11
-  - blog/localsend-vs-quick-share-vs-syncthing
+  - blog/copy-huge-folders-between-pcs-robocopy-resume
   - blog/move-100gb-between-computers
-faq:
-  - question: "Can I transfer files between two laptops without the internet?"
-    answer: "Yes. A shared folder, Nearby sharing, LocalSend and a network cable all work inside your own network. The two PCs only need to reach each other through the same router or a cable. Cloud storage is the one method that needs the internet."
-  - question: "Do both PCs have to be on the same Wi-Fi network?"
-    answer: "For the local methods, yes, or at least on the same home network through the same router. A guest Wi-Fi network or a VPN often keeps devices apart on purpose. If the PCs cannot see each other, connect both to the main network first."
-  - question: "What is the fastest way to move files from one PC to another?"
-    answer: "Usually a cable, either both PCs plugged into the router or one cable between them, because it is steady and does not share airtime like Wi-Fi. A fast external SSD can also be quick, but you copy twice. Measure your own speed with a small test copy."
-  - question: "Is it safe to share a folder on my Wi-Fi?"
-    answer: "On your own trusted network, with a real account and a password and read-only access, it is the normal way Windows shares files. Do not use guest access, share only the folder you need, and stop sharing when you are done."
+  - troubleshooting/shared-folder-errors
 ---
 
 import Shot from '@/components/Shot.astro';
@@ -54,7 +45,7 @@ Every Windows PC can share a folder with other PCs on the network. It uses Windo
 4. Find that PC's IP address with `ipconfig`.
 5. On the other PC, type `\\192.168.1.20\ShareName` (with your IP and share name) in File Explorer's address bar and sign in.
 
-The full walk-through, with the permission details that cause most errors, is in [share a folder on Windows 11 with another PC](/docs/blog/share-a-folder-on-windows-11).
+The full walk-through, with the permission details that cause most errors, is in [share a folder by hand](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#share-by-hand).
 
 **Good:** built in, works with File Explorer, fine for any size.
 **Watch out:** dragging a huge folder in File Explorer cannot resume if the Wi-Fi drops. For a big copy, use robocopy (next section).
@@ -67,7 +58,7 @@ Robocopy is built into Windows. It retries, logs, and can pick up where it left 
 robocopy \\192.168.1.20\Games D:\Games /E /Z /R:5 /W:10 /LOG:C:\copy.log /TEE
 ```
 
-If the copy stops, run the same command again. It skips files that are already done. See [resume an interrupted file copy](/docs/blog/resume-interrupted-file-copy-windows) for all the options, and [robocopy exit codes](/docs/troubleshooting/robocopy-exit-codes) to read the result.
+If the copy stops, run the same command again. It skips files that are already done. See [resume an interrupted copy](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#resume) for all the options, and [robocopy exit codes](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#exit-codes) to read the result.
 
 ## Method 2: Devpit Share Files (the shared folder, set up for you)
 
@@ -125,13 +116,13 @@ If devices do not appear, LocalSend's README says the router's "AP isolation" se
 **Good:** phones and mixed devices.
 **Watch out:** its docs do not describe resuming a stopped transfer, so for a very large folder over weak Wi-Fi, prefer a method that resumes.
 
-For how it compares with Quick Share, Syncthing and others, read [LocalSend vs Quick Share vs Syncthing](/docs/blog/localsend-vs-quick-share-vs-syncthing).
+For how it compares with Quick Share, Syncthing and others, see [the tools compared](#compared) below.
 
 ## Method 5: a network cable
 
 Wi-Fi is convenient, but a cable is steadier. Plug both PCs into the router with Ethernet cables, and use any method above. The files then do not travel over the air at all.
 
-No free router port? You can connect the two PCs to each other with one cable. See [connect two PCs with an Ethernet cable](/docs/blog/direct-ethernet-cable-between-two-pcs).
+No free router port? You can connect the two PCs to each other with one cable. See [one cable between two PCs](#cable) below.
 
 ## Method 6: a USB drive or external SSD
 
@@ -151,11 +142,86 @@ OneDrive and Google Drive work when the PCs are not on the same network. Upload 
 
 ## Other options
 
-- **FTP or SFTP server**: useful for devices that speak FTP, such as phone file managers. See [set up a local FTP server on Windows 11](/docs/blog/set-up-ftp-server-windows-11).
-- **A quick web server**: `python -m http.server` lets any browser download from a folder. Plain HTTP, no password, for a short time only. See [SMB vs FTP vs HTTP](/docs/blog/smb-vs-ftp-vs-http-local-network).
+- **FTP or SFTP server**: useful for devices that speak FTP, such as phone file managers. See [SMB, FTP and HTTP](#protocols) below.
+- **A quick web server**: `python -m http.server` lets any browser download from a folder. Plain HTTP, no password, for a short time only. See [SMB, FTP and HTTP](#protocols).
 - **Syncthing**: for keeping folders in sync, not a one-off copy.
 - **croc**: a command-line tool that also works across the internet and can resume.
 
+<span id="compared"></span>
+
+## The tools compared
+
+Many free tools move files between devices on the same network, and they are good at different jobs.
+This table uses only what each project says on its own website, docs or GitHub.
+
+| Tool | Devices | Install on | How it finds the other side | Encryption (as the project states it) | Resume |
+| --- | --- | --- | --- | --- | --- |
+| LocalSend | Windows, macOS, Linux, Android, iOS | Both sides | Multicast on the local network, or type the IP | HTTPS with a certificate made on each device | Not documented |
+| Quick Share for Windows | Android and Windows | Both sides | Bluetooth plus the same network, close by | "Encrypted", end to end | Not documented |
+| Nearby sharing | Windows 10 (1803+) and 11 | Built in, turned on on both | Bluetooth, or Wi-Fi on the same Private network | Not stated | Not documented |
+| Syncthing | Windows, macOS, Linux, BSD and more | Both sides | Local broadcast, plus global discovery servers and relays | TLS 1.2 or 1.3 | Keeps partial files up to a day |
+| PairDrop | Any modern browser | Nothing | Same network automatically, or a room code | WebRTC, encrypted in transit | Not documented |
+| croc | Windows, macOS, Linux | Both sides | A code phrase, through a relay | End to end (PAKE) | Yes, per its README |
+| Devpit Share Files | Windows to Windows | Devpit on the sharing PC; the receiver can use plain Windows commands | Type the IP shown on the sharing PC | Windows file sharing (SMB). Devpit does not turn on SMB encryption | Yes |
+
+"Not documented" means the project's own pages do not say. It does not mean the feature is missing, only that you should test before you rely on it.
+
+- **LocalSend** is free and open source (Apache-2.0), with no account, and works without the internet. Its README warns that discovery fails when the router has "AP isolation" on, and that on Windows the network should be Private. Resuming a stopped transfer is an open feature request on GitHub. The project publishes security advisories, so keep it updated.
+- **Quick Share for Windows** is Google's app for Android to Windows. Google lists a 64-bit Windows 10 or later, Bluetooth and Wi-Fi or Ethernet on, the same network, and the devices within about 5 meters. Its pages do not say Windows-to-Windows works, and they disagree with each other about ARM-based PCs. Samsung PCs use Samsung's own Quick Share app.
+- **Nearby sharing** is built into Windows. Microsoft's troubleshooting page says it needs Bluetooth 4.0 or later with Low Energy, a Private network, devices within about 10 meters, and that "Bluetooth file transfers are much slower".
+- **Syncthing** keeps folders the same on several devices all the time; it is not a "send this file" tool. Changes go to a temporary file first, kept for up to a day after an error. Relays are used only when two devices cannot connect directly, and the data stays end-to-end encrypted. It is free and open source (MPL-2.0), and more setup than a one-off copy needs.
+- **PairDrop** runs in the browser. Its FAQ says no files go through a server when both devices are on the same network, but a signaling server is needed to connect them. It began as a fork of Snapdrop, whose GitHub page now says it was acquired by LimeWire.
+- **croc** (MIT) is a command-line tool that also works across the internet, through a public relay by default, and its README says it can resume interrupted transfers.
+- **Warpinator** is Linux Mint's local sharing tool. Its README links unofficial ports for Windows (`winget install slowscript.Warpinator`) and Android.
+- **Devpit Share Files** uses Windows' own file sharing (SMB) and robocopy. It is for tens or hundreds of gigabytes between two Windows PCs, not for phones, Macs, Linux, the internet or keeping folders in sync. Windows 11 24H2 Pro, Enterprise and Education require SMB signing by default, which protects against changes in transit but does not hide the contents, so use it on a network you trust.
+
+<span id="protocols"></span>
+
+## SMB, FTP and HTTP
+
+Under the apps, files on a local network almost always travel over one of three protocols.
+There are no speed charts here: on a local network the link, the disks and the number of files matter more than the protocol, so time a test folder on your own network.
+
+| | SMB | FTP / FTPS | SFTP | HTTP / HTTPS |
+| --- | --- | --- | --- | --- |
+| Built into Windows | Yes, client and server | Basic client; IIS server is an optional feature | Optional OpenSSH feature | Browser yes; server no |
+| Open in File Explorer | Yes | Not as a normal folder | No | No |
+| Sign-in | Windows account | FTP user | SSH account | Usually none for a quick server |
+| Encrypted by default | No (signing on 24H2 Pro and up) | FTP no, FTPS yes | Yes | HTTP no, HTTPS yes |
+| Resume | Through the copy tool (robocopy `/Z`) | `REST`, if supported | Depends on the client | Range requests, if supported |
+| Firewall | TCP 445 | 21 plus a passive range (990 for implicit FTPS) | TCP 22 | One port you choose |
+| Phones and TVs | Some apps | Many apps | Some apps | Any browser |
+| Best for | Windows to Windows | Mixed devices, old gear | Encrypted transfers, scripts | Quick one-off downloads |
+
+**SMB** is Windows file sharing, what `\\PC\share` uses. Current Windows blocks guest sign-in by default. SMB 3 can encrypt a share, but Microsoft says encryption is not on by default; you turn it on per share, for example `Set-SmbShare -Name Games -EncryptData $true`. SMB 1.0 is not installed on Windows 11 by default and was deprecated in 2014; update an old NAS rather than turning it back on.
+
+**FTP** is older than the web. Plain FTP sends passwords and data unencrypted (RFC 2577), so use FTPS (FTP with TLS) or SFTP (a different protocol over SSH). Windows has an FTP server in IIS as an optional feature, FileZilla Server is a free alternative (FTP and FTPS only), and the OpenSSH Server optional feature gives you SFTP on port 22. Passive data ports are what most often break: set a range in the server and allow it in the firewall. Use a separate account with read access only, keep it on your local network, and turn the server off when you are done. Devpit has no FTP feature; between two Windows PCs a shared folder is simpler.
+
+**HTTP** needs nothing on the receiving side but a browser. If Python is installed, this serves a folder to your network until you press <kbd>Ctrl</kbd>+<kbd>C</kbd>:
+
+```powershell
+python -m http.server 8000 --bind 192.168.1.20 --directory D:\Share
+```
+
+Python's documentation says `http.server` is not for production, only does basic security checks and follows symbolic links, so files outside the folder can be served. Anyone on your network can open it while it runs, with no password.
+
+<span id="cable"></span>
+
+## One cable between two PCs
+
+A single Ethernet cable between two PCs makes a tiny private network: no router, no Wi-Fi, nothing to drop or roam.
+You need an Ethernet port (or USB adapter) on each PC, one cable, and admin rights on both.
+
+Try a normal cable first. Gigabit ports with **auto-crossover** (IEEE 802.3, clause 40.4.4) work out the wiring themselves; if the link light stays off, a crossover cable is the fix.
+
+1. **Check the link.** Run `Get-NetAdapter` on each PC. **Status** should be `Up`, and **LinkSpeed** shows the agreed speed, for example `1 Gbps`. `100 Mbps` on gigabit hardware means try another cable.
+2. **Give each PC an address.** With no router, Windows gives itself a random `169.254.x.x` address after a minute (APIPA), which works but is awkward. Easier: in **Settings › Network & internet › Ethernet › IP assignment › Edit**, choose **Manual**, turn on IPv4 and set `192.168.50.1` on one PC and `192.168.50.2` on the other, mask `255.255.255.0`, gateway and DNS empty. Pick a range that is not your Wi-Fi's. With no gateway, internet traffic keeps using Wi-Fi.
+3. **Set the cable network to Private.** `Get-NetConnectionProfile` shows it; if it is Public, run `Set-NetConnectionProfile -InterfaceAlias "Ethernet" -NetworkCategory Private` as administrator.
+4. **Test it.** From the second PC, `Test-NetConnection 192.168.50.1 -Port 445` should say `TcpTestSucceeded : True`. Ping may fail if the firewall blocks it, so the port test is the better check.
+5. **Share and copy** with any method above, using the cable address. Share Files asks which connection to share on when a PC has more than one; pick the Ethernet one and the card shows the cable address.
+6. **Undo** when you are done: stop sharing, set **IP assignment** back to **Automatic (DHCP)** on both PCs, and unplug.
+
+A gigabit link is rated at 1,000 Mb/s, which is at most 125 MB/s, so 100 GB can never take less than about 13 minutes over it. That is arithmetic, not a measurement; the disks and the number of files usually make it slower.
 ## How long will it take?
 
 Time is the size divided by your real speed. A 50 GB folder at a real 40 MB/s is 50,000 ÷ 40 = 1,250 seconds, about 21 minutes. That is arithmetic with an example speed, not a promise: your real speed depends on the Wi-Fi signal, the disks and the number of files. Copy a small test folder first and time it. The full explanation is in [move 100 GB between PCs](/docs/blog/move-100gb-between-computers).
@@ -164,12 +230,12 @@ Time is the size divided by your real speed. A 50 GB folder at a real 40 MB/s is
 
 | What you see | Read |
 | --- | --- |
-| "The network path was not found", 0x80070035 | [System error 53](/docs/troubleshooting/system-error-53-network-path-not-found) |
-| "Windows cannot access", 0x80004005 | [0x80004005](/docs/troubleshooting/windows-cannot-access-0x80004005) |
-| "Network discovery is turned off" | [Network discovery](/docs/troubleshooting/network-discovery-is-turned-off) |
-| "You do not have permission to access" | [No permission](/docs/troubleshooting/you-do-not-have-permission-to-access) |
-| "...block unauthenticated guest access" | [Guest access blocked](/docs/troubleshooting/guest-access-blocked-windows-11-24h2) |
-| A copy stopped with "network name is no longer available" | [Error 64](/docs/troubleshooting/specified-network-name-no-longer-available) |
+| "The network path was not found", 0x80070035 | [System error 53](/docs/troubleshooting/shared-folder-errors#system-error-53-the-network-path-was-not-found) |
+| "Windows cannot access", 0x80004005 | [0x80004005](/docs/troubleshooting/shared-folder-errors#windows-cannot-access-0x80004005) |
+| "Network discovery is turned off" | [Network discovery](/docs/troubleshooting/shared-folder-errors#network-discovery-is-turned-off) |
+| "You do not have permission to access" | [No permission](/docs/troubleshooting/shared-folder-errors#you-do-not-have-permission-to-access) |
+| "...block unauthenticated guest access" | [Guest access blocked](/docs/troubleshooting/shared-folder-errors#guest-access-blocked) |
+| A copy stopped with "network name is no longer available" | [Error 64](/docs/troubleshooting/shared-folder-errors#the-specified-network-name-is-no-longer-available) |
 
 Also check that neither PC is on a guest Wi-Fi or a VPN, which often keep devices apart.
 
@@ -188,3 +254,17 @@ Also check that neither PC is on a guest Wi-Fi or a VPN, which often keep device
 - [Google: Quick Share for Windows](https://support.google.com/android/answer/13801258?hl=en)
 - [Syncthing](https://syncthing.net/)
 - [croc README](https://github.com/schollz/croc)
+- [LocalSend security advisories](https://github.com/localsend/localsend/security) and [resume feature request](https://github.com/localsend/localsend/issues/1191)
+- [Syncthing docs: Security principles](https://docs.syncthing.net/users/security.html) and [Understanding synchronization](https://docs.syncthing.net/users/syncing.html)
+- [PairDrop FAQ](https://github.com/schlagmichdoch/PairDrop/blob/master/docs/faq.md) and [Snapdrop repository notice](https://github.com/SnapDrop/snapdrop)
+- [Warpinator README](https://github.com/linuxmint/warpinator)
+- [Microsoft: Control SMB signing behavior](https://learn.microsoft.com/windows-server/storage/file-server/smb-signing)
+- [Microsoft: SMB security enhancements (EncryptData)](https://learn.microsoft.com/windows-server/storage/file-server/smb-security)
+- [Microsoft: SMBv1 is not installed by default](https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows)
+- [IETF RFC 2577: FTP Security Considerations](https://www.rfc-editor.org/rfc/rfc2577)
+- [Microsoft: Configuring FTP firewall settings in IIS 7](https://learn.microsoft.com/iis/publish/using-the-ftp-service/configuring-ftp-firewall-settings-in-iis-7)
+- [Microsoft: Get started with OpenSSH for Windows](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse)
+- [Python: http.server](https://docs.python.org/3/library/http.server.html)
+- [UNH-IOL: Auto-Crossover white paper](https://www.iol.unh.edu/sites/default/files/knowledgebase/ethernet/Auto-Crossover_White_Paper.pdf)
+- [Microsoft: Automatic TCP/IP addressing without a DHCP server (APIPA)](https://learn.microsoft.com/windows-server/troubleshoot/how-to-use-automatic-tcpip-addressing-without-a-dh)
+- [Microsoft: Set-NetConnectionProfile](https://learn.microsoft.com/powershell/module/netconnection/set-netconnectionprofile)

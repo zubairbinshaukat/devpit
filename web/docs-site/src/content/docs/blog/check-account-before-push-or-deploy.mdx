@@ -6,16 +6,8 @@ authors: [zubair]
 tags: [accounts, git, github, deploy, windows]
 excerpt: "A one-minute check of every account a folder uses, a Git hook that stops a push with the wrong email, and how to fix commits that are not pushed yet."
 related:
-  - blog/different-git-email-per-folder-windows-includeif
   - blog/multiple-github-accounts-gh-gcm-ssh
   - blog/multiple-accounts-vercel-firebase-supabase-cloudflare-convex
-faq:
-  - question: "Can I fix the email on commits I already pushed?"
-    answer: "Only by rewriting history and force-pushing, which changes the commit IDs for everyone who pulled them. On a shared branch, talk to your team first. Often it is enough to add the email to the right GitHub account, because GitHub links commits by email, although GitHub says old commits might not be linked after you change email settings."
-  - question: "Is it safe to run these check commands?"
-    answer: "Yes. Every command in this post only reads. None of them prints a token, as long as you do not add options such as --show-token, and you never run firebase login:list with --json, which prints tokens."
-  - question: "Why does a tool ignore the account I signed in with?"
-    answer: "An environment variable such as GH_TOKEN, VERCEL_TOKEN, CLOUDFLARE_API_TOKEN, SUPABASE_ACCESS_TOKEN or ANTHROPIC_API_KEY usually wins over the saved login. Check for them by name, as shown in this post."
 ---
 
 You finish a feature in your client's repository, push, and deploy. Then you see it: the commits say your personal email, and the preview deployment went to your personal Vercel team.
@@ -43,7 +35,7 @@ Then the check for the tool you are about to deploy with, from the table further
 git config --show-origin user.email
 ```
 
-That prints the config file that won. It may be your global `.gitconfig`, a folder rule file, or the repository's own `.git\config`. For the folder rule setup, see [a different Git email per folder](/docs/blog/different-git-email-per-folder-windows-includeif).
+That prints the config file that won. It may be your global `.gitconfig`, a folder rule file, or the repository's own `.git\config`. For the folder rule setup, see [a different Git email per folder](/docs/blog/multiple-github-accounts-gh-gcm-ssh#email-per-folder).
 
 To see commits you made but have not pushed:
 

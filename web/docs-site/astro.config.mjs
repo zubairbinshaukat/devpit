@@ -33,6 +33,8 @@ export default defineConfig({
   // Astro 7 defaults are fine; no adapter, the output is plain static files.
   devToolbar: { enabled: false },
   vite: {
+    // web/tokens.css and web/fonts live one level up, shared with the landing page.
+    server: { fs: { allow: ['..'] } },
     build: {
       rollupOptions: {
         // Astro's own "use astro:head-inject" directive triggers this harmless
@@ -50,8 +52,13 @@ export default defineConfig({
     sitemap({
       // Not the 404 page, and not the thin blog archive pages (tags, authors,
       // page numbers): routeData.ts marks those noindex, so listing them would
-      // contradict it.
-      filter: (page) => !/\/404$/.test(page) && !/\/blog\/(tags\/|authors\/|\d+$)/.test(page),
+      // contradict it. Pages with `noindex: true` in their frontmatter are left
+      // out for the same reason (scripts/lib/noindex.mjs reads them).
+      filter: await import('./scripts/lib/noindex.mjs').then(({ noindexPaths, isNoindexUrl }) => {
+        const skip = noindexPaths();
+        return (page) =>
+          !/\/404$/.test(page) && !/\/blog\/(tags\/|authors\/|\d+$)/.test(page) && !isNoindexUrl(page, skip);
+      }),
       // The docs home is /docs (no trailing slash), like every other page.
       serialize: (item) => ({ ...item, url: item.url.replace(/(?<=\w)\/$/, '') }),
     }),
@@ -66,11 +73,12 @@ export default defineConfig({
       // Keep the page light: no Expressive Code chrome needed beyond defaults,
       // and Pagefind search is the built-in, static, zero-server option.
       pagefind: true,
-      // Code blocks use the same Catppuccin palette as the app itself.
+      // Code blocks use the app's own Catppuccin Mocha in both themes: a
+      // terminal is dark whether the page is light or dark.
       expressiveCode: {
-        themes: ['catppuccin-mocha', 'catppuccin-latte'],
-        // Matches --dp-r in src/styles/devpit.css.
-        styleOverrides: { borderRadius: '0.8rem' },
+        themes: ['catppuccin-mocha'],
+        useStarlightUiThemeColors: false,
+        styleOverrides: { borderRadius: '6px', codeFontFamily: "'Devpit Mono', 'Cascadia Mono', Consolas, monospace" },
       },
       lastUpdated: false,
       credits: false,
@@ -81,16 +89,17 @@ export default defineConfig({
       editLink: {
         baseUrl: 'https://github.com/zubairbinshaukat/devpit/edit/main/web/docs-site/',
       },
-      customCss: [
-        '@fontsource-variable/geist',
-        '@fontsource-variable/jetbrains-mono',
-        './src/styles/devpit.css',
-      ],
+      // web/tokens.css is shared with the landing page (fonts, colours, space).
+      customCss: ['../tokens.css', './src/styles/devpit.css'],
       routeMiddleware: './src/routeData.ts',
       components: {
         Footer: './src/components/Footer.astro',
         Search: './src/components/Search.astro',
         PageTitle: './src/components/PageTitle.astro',
+        SiteTitle: './src/components/SiteTitle.astro',
+        // Light only: no dark theme and no theme picker.
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       sidebar,
       plugins: [

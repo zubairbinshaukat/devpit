@@ -91,7 +91,7 @@ func TestRender(t *testing.T) {
 
 	// Screens show the build identity; the screenshots show a release.
 	oldV, oldC, oldD := version.Version, version.Commit, version.Date
-	version.Version, version.Commit, version.Date = demoVersion, "3f9c2ab", "2026-09-29"
+	version.Version, version.Commit, version.Date = demoVersion, "3f8ca73", "2026-11-13"
 	t.Cleanup(func() { version.Version, version.Commit, version.Date = oldV, oldC, oldD })
 
 	known := knownScreens()

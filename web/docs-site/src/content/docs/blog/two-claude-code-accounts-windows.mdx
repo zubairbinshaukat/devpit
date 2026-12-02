@@ -1,22 +1,14 @@
 ---
 title: "How to use two Claude Code accounts on one Windows PC"
-description: "Run a work and a personal Claude Code account side by side on Windows with CLAUDE_CONFIG_DIR, a small PowerShell function, and no signing out and in again."
+description: "Run a work and a personal Claude Code account side by side on Windows with CLAUDE_CONFIG_DIR: what moves with it, how to share skills, and the open bugs."
 date: 2026-10-02
 authors: [zubair]
 tags: [claude code, accounts, windows, powershell]
 excerpt: "Anthropic documents one way to stay signed in to two Claude Code accounts. Here it is for Windows PowerShell, with the checks and the limits."
 related:
-  - blog/claude-config-dir-explained
-  - blog/share-claude-code-skills-between-accounts-windows
+  - features/accounts-claude-code
   - blog/move-from-claude-acc-to-devpit
   - blog/shims-vs-shell-hooks-windows
-faq:
-  - question: "Can I sign the same Claude account in to two folders?"
-    answer: "You can, but there is little reason to, and each folder then keeps its own copy of the login. There are open bug reports about logins being lost around token refresh when several config folders are in use, so use one folder per account."
-  - question: "Does this work in the VS Code extension or the desktop app?"
-    answer: "The method is for the claude command in a terminal, including the VS Code terminal. The VS Code extension has its own claudeCode.environmentVariables setting, and there are open issues about the extension and CLAUDE_CONFIG_DIR. The desktop app keeps its own login."
-  - question: "Do I lose my chat history when I add a second account?"
-    answer: "No. Your default account keeps its folder, %USERPROFILE%\\.claude, untouched. The second account starts with an empty folder and its own history."
 ---
 
 You have a Claude subscription for work and one of your own. Signing out and in again every time you change projects gets old fast, and it is easy to start a long session on the wrong plan.
@@ -95,8 +87,94 @@ The second folder starts empty. That means no:
 
 Project files are different. A repository's own `.claude\` folder, `CLAUDE.md` and `.mcp.json` live in the repository, so both accounts see them.
 
-You can copy or link your setup into the second folder. Be careful with what you take: never copy `.credentials.json` or `.claude.json`, which hold the login and account state. The details, and what is safe to share, are in [Share Claude Code skills between two accounts](/docs/blog/share-claude-code-skills-between-accounts-windows) and [CLAUDE_CONFIG_DIR explained](/docs/blog/claude-config-dir-explained).
+You can copy or link your setup into the second folder. Be careful with what you take: never copy `.credentials.json` or `.claude.json`, which hold the login and account state. [What moves](#what-moves) below maps the folder, and [Share skills](#share-skills) shows what is safe to share and how.
 
+<span id="what-moves"></span>
+
+## What moves, what stays and what breaks
+
+`CLAUDE_CONFIG_DIR` is the one setting behind every "two accounts" setup. The environment variable reference says: "Override the configuration directory (default: `~/.claude`). All settings, session history, and plugins are stored under this path." It is "Ignored in project and local settings", so set it in your shell, user settings or managed settings. `claude auth status` shows the folder in use in its `configDirectory` field (Claude Code 2.1.268 or later). What follows is from Anthropic's docs and what we saw on Claude Code 2.1.287.
+
+**Moves.** The `.claude` directory page says: "If you set `CLAUDE_CONFIG_DIR`, every `~/.claude` path on this page lives under that directory instead."
+
+| Item | Path inside the folder |
+| --- | --- |
+| Settings | `settings.json` |
+| User memory | `CLAUDE.md`, `rules\*.md` |
+| Skills | `skills\<name>\SKILL.md` |
+| Agents and commands | `agents\*.md`, `commands\*.md` |
+| Plugins | `plugins\` |
+| History | `history.jsonl`, `projects\<project>\...` |
+| Login | `.credentials.json` |
+| Keybindings, output styles, themes | their own files and folders |
+
+- **The login is a plain file on Windows.** The docs: "On Windows, credentials are stored in `%USERPROFILE%\.claude\.credentials.json` and inherit the access controls of your user profile directory", and with the variable set it lives under that folder instead. Windows Credential Manager is not involved.
+- **The account state file moves inside.** For the default account, `.claude.json` (sign-in session, MCP servers, per-project trust) sits outside the folder, at `%USERPROFILE%\.claude.json`. The docs do not say where it goes when the variable is set. In our test, `claude auth status` with `CLAUDE_CONFIG_DIR` pointing at an empty folder created `.claude.json` (and a `backups` folder) inside it. So the default account is two places, and every other account is one folder. Keep that in mind when you back up, copy or delete.
+
+**Stays.** Everything in your repositories (`.claude\`, `CLAUDE.md`, `.mcp.json`), managed settings from your company (`C:\Program Files\ClaudeCode\` and the `Policies\ClaudeCode` registry keys), credentials in your environment, and Console sign-ins without an API key.
+
+**Breaks, or needs care.** These are open issues on the Claude Code GitHub as of 2 October 2026:
+
+- **Shared plugin folders.** [#82272](https://github.com/anthropics/claude-code/issues/82272) reports that a marketplace added from one config folder is flagged "corrupted installLocation" in the other, because the path is checked as text. The suggested fix, removing and re-adding the marketplace, removed every installed plugin of it for the reporter. Install plugins in each account instead.
+- **Plugin installs landing in the default folder** ([#74393](https://github.com/anthropics/claude-code/issues/74393)). Check with `claude plugin list` under the account you meant.
+- **The user CLAUDE.md** can still be loaded from `~/.claude` when the variable points elsewhere ([#88528](https://github.com/anthropics/claude-code/issues/88528), [#80580](https://github.com/anthropics/claude-code/issues/80580)). If your accounts must not share instructions, test this on your version.
+- **Token refresh** with several folders: [#95822](https://github.com/anthropics/claude-code/issues/95822) and a Windows `.credentials.json` refresh problem, [#91571](https://github.com/anthropics/claude-code/issues/91571).
+
+**Never copy** `.credentials.json`, `.claude.json` or any `*.lock` file into another folder. Sign the new folder in with `claude auth login` instead.
+
+<span id="share-skills"></span>
+
+## Share skills, agents and CLAUDE.md
+
+The second folder starts empty. Copying your setup in works for a day, until you change a skill in one account and forget the other. Share each part with the method that fits it:
+
+| Part | Share it with | Why |
+| --- | --- | --- |
+| Skills | One junction per skill folder | Documented: a skill entry may be a link to a folder elsewhere |
+| Agents and commands | One junction for the whole folder | Worked in our test; not documented |
+| User `CLAUDE.md` | One `@` import line | Documented, and needs no link at all |
+| Settings and hooks | A copy you review | Hooks run commands |
+| Plugins | Install them again in each account | Linking the folder hits the open bug above |
+| MCP servers | Copy the entries by hand, carefully | They may hold API keys |
+| Login, `.claude.json` | Never | They belong to one account |
+
+**Junctions, not symlinks.** A junction links a folder on the same PC and needs no administrator rights or Developer Mode (`mklink /J` in `cmd`, `New-Item -ItemType Junction` in PowerShell). Symbolic links need the Create symbolic links right, which by default only Administrators have, or Developer Mode. On our test PC, with Developer Mode on, PowerShell 7 made a folder symlink but Windows PowerShell 5.1 still failed with "Administrator privilege required for this operation."
+
+**Skills, one link per skill.** The skills docs say "a `<skill-name>` entry in the enterprise, personal, or project location can be a symlink to a directory elsewhere on disk." On Claude Code 2.1.287 a per-skill junction was discovered the same way. This links every skill of your default account into the work account, skips any that already exist, and is safe to run again; we ran it in Windows PowerShell 5.1 and PowerShell 7, including a skill name with a space:
+
+```powershell
+$main = "$HOME\.claude\skills"
+$work = "$HOME\.claude-work\skills"
+New-Item -ItemType Directory -Force $work | Out-Null
+Get-ChildItem $main -Directory | ForEach-Object {
+  $link = Join-Path $work $_.Name
+  if (Test-Path $link) { "skip: $($_.Name) already exists" }
+  else { New-Item -ItemType Junction -Path $link -Target $_.FullName | Out-Null; "linked: $($_.Name)" }
+}
+```
+
+`Get-ChildItem "$HOME\.claude-work\skills" | Select-Object Name, LinkType, Target` shows what is linked. Link per skill, not the whole `skills` folder: a whole-folder link makes the two accounts one folder, so you can no longer keep a skill in one account, and anything either account writes lands in your default folder.
+
+**Agents and commands** are folders of single files, so one junction each is simpler. `mklink` refuses if the folder already exists; move it aside and merge by hand. This is not documented, but in our test an agent and a command reached only through these junctions both showed up. Recheck after big updates.
+
+```powershell
+cmd /c mklink /J "$HOME\.claude-work\agents" "$HOME\.claude\agents"
+cmd /c mklink /J "$HOME\.claude-work\commands" "$HOME\.claude\commands"
+```
+
+**CLAUDE.md** needs no link. Put an import line in `%USERPROFILE%\.claude-work\CLAUDE.md`, with your own user name, and add lines below it that apply only to the work account:
+
+```text
+@C:/Users/you/.claude/CLAUDE.md
+```
+
+The memory docs say relative and absolute paths both work, imports nest up to four hops, a space needs a backslash before it, and "A path wrapped in quotes isn't imported at all." User-scope imports load without the approval dialog, and in our test the account folder's `CLAUDE.md` counted as user scope.
+
+**Settings, hooks and MCP servers.** Do not link `settings.json`: accounts often need different permissions or models, and hooks run commands. Copy it once and read it. For the same MCP servers, add them again with `claude mcp add`, or copy only the server entries from `.claude.json` after checking them for API keys.
+
+**Plugins.** Keep the same list, not the same folder: run `claude-work plugin marketplace add <source>`, `claude-work plugin install <plugin>@<marketplace>`, then `claude-work plugin list`.
+
+**Removing a link safely.** `cmd /c rmdir "$HOME\.claude-work\skills\review"` (without `/s`) removes only the junction; in our test the target and its `SKILL.md` were still there. Never use a recursive delete on a link: a tool that walks into it deletes the real files in your default account.
 ## Making it follow the folder
 
 The function above is manual: you choose `claude` or `claude-work`. To pick the account by folder automatically, you need something that sets the variable for you:
@@ -122,7 +200,20 @@ Devpit's Accounts page does these steps with a preview and an undo. See [Claude 
 3. From then on, plain `claude` picks the right account by folder. Devpit adds a small `claude.exe` shim to a folder at the front of your user PATH. It only exists once a tool has a second account or a rule. On each call, it finds the nearest folder rule and starts the real Claude Code with `CLAUDE_CONFIG_DIR` set for that one process. Because it is a program, not a profile hook, it works for AI agents, VS Code tasks and `cmd.exe` too.
 4. For one command on another account, `devpit claude run <name> -- <command>` does it once.
 
-Devpit then asks one question about your setup: whether to share your skills, agents, commands and `CLAUDE.md` with the new account. Shared items are linked to your default `~/.claude`, so they stay in one place.
+Devpit then asks one question about your setup: whether to bring it over. Each item has a safety label, and the methods are the ones above:
+
+| Item | Default | How Devpit shares it |
+| --- | --- | --- |
+| Skills | Share | One junction per skill folder, never the whole folder |
+| Agents, commands | Share | One junction on each folder |
+| CLAUDE.md | Share | One `@` import line pointing at the default one |
+| Plugins | Same list | Copies the enabled-plugin list and marketplaces; each account installs its own copy |
+| Settings, hooks | Copy, review | Copies `settings.json` |
+| MCP servers | Copy, unticked | Only the server entries from `.claude.json`, asks twice |
+| Chat history | Skip | Big and private |
+| Login, account info | Locked | `.credentials.json`, `.claude.json` and `*.lock` are never cloned |
+
+Shared items link to your default `~/.claude`, which does not move, so the links keep working if you uninstall Devpit. When the account already has items, **Keep** (the default) keeps same-named ones and puts the other copy beside them as `name.from-work`, **Replace** moves them to a dated backup folder inside the account, and **Keep both** renames them. Nothing is deleted or overwritten. **Stop sharing** copies the target, removes only the link and puts the copy in its place. A broken link shows with a one-key repair, and a skill you add inside the work account stays local ("1 new skill in work is not shared yet"). Devpit's Clean feature refuses to select login and account folders.
 
 What Devpit does not do: it stores no token (each login stays in its own account folder, where Claude Code put it), and its rules apply to `claude` in terminals, not inside editor extensions or the desktop app. A PowerShell function or alias called `claude` runs before any program on the PATH, Devpit's shim included; `Get-Command claude` shows which one runs.
 
@@ -145,6 +236,18 @@ What Devpit does not do: it stores no token (each login stays in its own account
 - [Claude Code: Changelog (2.1.284)](https://code.claude.com/docs/en/changelog)
 - [Claude Code issue #30538: VS Code extension ignores CLAUDE_CONFIG_DIR](https://github.com/anthropics/claude-code/issues/30538)
 - [Claude Code issue #95822: short-lived commands and OAuth refresh](https://github.com/anthropics/claude-code/issues/95822)
+- [Claude Code: Skills](https://code.claude.com/docs/en/skills)
+- [Claude Code: Memory (imports)](https://code.claude.com/docs/en/memory)
+- [Claude Code: Settings (`.claude.json`)](https://code.claude.com/docs/en/settings)
+- [Claude Code: Managed settings](https://code.claude.com/docs/en/managed-settings)
+- [Issue #82272: installLocation validated by string prefix](https://github.com/anthropics/claude-code/issues/82272)
+- [Issue #74393: /plugin install writes to ~/.claude](https://github.com/anthropics/claude-code/issues/74393)
+- [Issue #88528: user memory not redirected](https://github.com/anthropics/claude-code/issues/88528)
+- [Issue #80580: user-level CLAUDE.md discovery](https://github.com/anthropics/claude-code/issues/80580)
+- [Issue #91571: Windows refresh-token rotation](https://github.com/anthropics/claude-code/issues/91571)
+- [Microsoft: Hard links and junctions](https://learn.microsoft.com/windows/win32/fileio/hard-links-and-junctions)
+- [Microsoft: mklink](https://learn.microsoft.com/windows-server/administration/windows-commands/mklink)
+- [Microsoft: Create symbolic links (user right)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/create-symbolic-links)
 - [Microsoft: about_Aliases](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_aliases)
 - [Microsoft: about_Profiles](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_profiles)
 - [Microsoft: about_Execution_Policies](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies)

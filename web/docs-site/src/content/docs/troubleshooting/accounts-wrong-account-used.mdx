@@ -1,17 +1,13 @@
 ---
 title: "A tool used the wrong account in this folder"
 description: "Claude Code, Git, gh or Vercel used another account than the one you set in Devpit? Find out why in one command and fix the cause."
+noindex: true
 sidebar:
   label: "Wrong account used"
 related:
   - features/accounts
   - troubleshooting/accounts-folder-rule-not-applying
   - troubleshooting/accounts-shim-not-first-on-path
-faq:
-  - question: "How do I see which account a tool uses in a folder?"
-    answer: "Run devpit accounts in that folder, or open Accounts in the app. Each tool shows the account it uses there and why: everywhere, a folder rule, or a project file. devpit accounts verify also asks the tools themselves and compares."
-  - question: "Can two folder rules disagree?"
-    answer: "Yes, and the nearest folder wins, one tool at a time. A rule on C:\\Work\\client wins over a rule on C:\\Work inside client. The tool page in Accounts shows the chain of rules and which one won."
 ---
 
 A tool used another account than the one you picked.

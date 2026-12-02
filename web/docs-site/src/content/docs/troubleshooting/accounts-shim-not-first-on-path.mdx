@@ -1,17 +1,13 @@
 ---
 title: "Devpit's shim is not first on PATH"
 description: "Verify says a tool is found before Devpit's shim, or that a new terminal is needed. What PATH order means on Windows and how to make folder rules apply."
+noindex: true
 sidebar:
   label: "Shim not first on PATH"
 related:
   - features/accounts
   - troubleshooting/accounts-folder-rule-not-applying
   - troubleshooting/accounts-wrong-account-used
-faq:
-  - question: "What is a shim?"
-    answer: "A small program with the tool's name, such as claude.exe or gh.exe, in Devpit's shim folder. When you run claude, Windows finds the shim first, the shim picks the account for the folder you are in, and starts the real claude with it."
-  - question: "Do I need administrator rights to fix this?"
-    answer: "Only if the tool was installed for all users into the system PATH. Then the fix is to move or remove it there, which needs admin, or to install the tool for your user only. Devpit itself never needs admin for Accounts."
 ---
 
 `devpit accounts verify` can show one of these:

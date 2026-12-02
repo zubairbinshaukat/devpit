@@ -280,6 +280,9 @@ function convertBody(page, ctx) {
   if (/^export\s/m.test(t)) throw new Error('`export` in MDX cannot be turned into Markdown');
   t = convertJsx(t, { ...ctx, abs });
   t = t.replace(/<kbd>([\s\S]*?)<\/kbd>/g, (_, k) => `\`${k}\``);
+  // An empty anchor (<span id="x"></span>) only gives a section a short link
+  // target in the HTML page; it has no text, so the twin drops it.
+  t = t.replace(/^[ \t]*<span id="[a-z0-9-]+"><\/span>[ \t]*$/gm, '');
   const left = /<\/?[A-Za-z][\w.:-]*(\s[^<>]*)?\/?>/.exec(t);
   if (left) throw new Error(`HTML or JSX left in the Markdown: ${left[0]}`);
   t = asides(t)

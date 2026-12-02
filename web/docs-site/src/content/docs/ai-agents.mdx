@@ -8,13 +8,6 @@ related:
   - features/accounts
   - troubleshooting/ai-agent-changed-account-without-asking
   - safety-and-privacy
-faq:
-  - question: "Can an AI agent change my accounts through Devpit on its own?"
-    answer: "Not without --yes. An agent runs devpit with no terminal to answer in, so a command that would change something changes nothing and exits with code 3 unless --yes is on the command line. The skill tells the agent to ask you first and pass --yes only after you agree."
-  - question: "Does the skill let an agent read my logins?"
-    answer: "No. Devpit's commands never print a token, and the skill tells the agent never to read account folders, login files or tokens."
-  - question: "Is the skill installed by default?"
-    answer: "No. The installer asks only when Claude Code is on the PC, and the default answer is No. You can also add it later in Settings or with devpit agent install."
 ---
 
 import Shot from '@/components/Shot.astro';

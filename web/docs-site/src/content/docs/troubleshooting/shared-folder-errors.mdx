@@ -1,0 +1,158 @@
+---
+title: Shared folder errors on Windows 11
+description: The Windows errors you meet when opening or copying from a shared folder, what each one means, and what Devpit's Share files does about it.
+noindex: true
+sidebar:
+  label: Shared folder errors
+  order: 31
+published: 2026-09-29
+related:
+  - features/share-files
+  - blog/copy-huge-folders-between-pcs-robocopy-resume
+  - troubleshooting
+---
+
+When one Windows PC opens a folder shared by another, Windows can fail in a handful of ways.
+[Share files](/docs/features/share-files) avoids most of them: it makes a temporary login with a password (no guest access), shares the folder read-only to that login only, turns on the firewall rule for file sharing, and copies with robocopy instead of File Explorer.
+When Windows still refuses, Devpit reads the Windows error number behind the failure and shows a plain sentence and a next step, in any Windows language.
+
+This page lists those errors, what they mean, and what to do by hand.
+
+| Error | Short meaning | What Devpit shows |
+| --- | --- | --- |
+| [53 / 0x80070035](#system-error-53-the-network-path-was-not-found) | Windows cannot reach the PC or share | Cannot find that PC |
+| [0x80004005](#windows-cannot-access-0x80004005) | File Explorer's "unspecified error" | (avoided: Devpit shows the real number) |
+| [5 / no permission](#you-do-not-have-permission-to-access) | Signed in, but not allowed in the folder | Access denied |
+| [1326](#system-error-1326-the-user-name-or-password-is-incorrect) | PC found, sign-in refused | The user name or password is wrong |
+| [1219](#system-error-1219-multiple-connections) | Already connected under another name | Already signed in to that PC as someone else |
+| [1272 / guest access](#guest-access-blocked) | Windows blocked a guest sign-in | Windows blocked the sign-in |
+| [64 / 0x80070040](#the-specified-network-name-is-no-longer-available) | The connection dropped mid-copy | The network dropped (then it retries) |
+| [Network discovery is turned off](#network-discovery-is-turned-off) | The Network list is empty | (not needed: you type the IP) |
+
+A Windows error shown as `0x8007....` is the same error as its last hex digits: `0x80070035` is 53 and `0x80070040` is 64.
+
+## System error 53: the network path was not found
+
+Windows could not reach the other PC or the share you typed (`ERROR_BAD_NETPATH`). It is a "cannot find it" error, not a permission error.
+
+Microsoft lists these causes: File and Printer Sharing is off on the sharing PC, the **TCP/IP NetBIOS Helper** service is stopped (or runs as Local System instead of Local Service), a firewall, security program or router blocks the connection, or the name or IP is wrong or the PCs are on different networks.
+
+**What Devpit shows:** "Cannot find that PC", and it tells you to check the address, that both PCs are on the same network, and that sharing is still on. A VPN or a guest Wi-Fi can also block it.
+
+**What to do:**
+
+1. From the receiving PC, test the SMB port: `Test-NetConnection 192.168.1.20 -Port 445`. `TcpTestSucceeded : True` means it answers.
+2. On the sharing PC, turn on network discovery and, under **Private**, file and printer sharing in **Advanced sharing settings**.
+3. In **Services**, check **TCP/IP NetBIOS Helper** is **Automatic**.
+4. Try the address instead of the name: `\\192.168.1.20\share`. If that works, the problem is name lookup.
+5. Check the firewall or security program on both PCs.
+
+## Windows cannot access: 0x80004005
+
+File Explorer's **Network Error** box says "Windows cannot access \\\\PC" with **Error code: 0x80004005 Unspecified error** (`E_FAIL`).
+It does not say what went wrong. Ask Windows again with `net use`, which gives a real number:
+
+```text
+net use \\192.168.1.20\share
+```
+
+Then find that number on this page.
+The usual causes are a share that only offers guest access, an old NAS or router that only speaks SMB 1.0, old saved sign-ins, sharing turned off on the other PC, or permissions.
+
+**What Devpit shows:** Share files does not go through File Explorer, so you do not get this code. You get the real error in words.
+
+**What to do:**
+
+1. Run `net use * /delete` to drop old connections (it deletes no files), and remove saved entries for that PC in **Credential Manager › Windows Credentials**.
+2. On the sharing PC, set the network to **Private** and turn on **File and printer sharing** for Private networks. Share with a real account, not guest access.
+3. For an old NAS or router, look for a firmware update with SMB 2 or 3. Microsoft says SMB 1.0 is not installed by default and should not be used; turn on the **SMB 1.0/CIFS Client** feature only for a device that can never be updated, and turn it off after.
+
+## You do not have permission to access
+
+File Explorer says "You do not have permission to access \\\\PC. Contact your network administrator to request access." With `net use` it is **System error 5: Access is denied**. On a home network, the "network administrator" is you.
+
+A shared folder has two sets of permissions, and Windows applies the more restrictive one:
+
+1. **Share permissions** (**Properties › Sharing › Advanced Sharing › Permissions**), which apply only over the network.
+2. **Folder (NTFS) permissions** (**Properties › Security**), which apply to everyone.
+
+Both must allow at least Read for the account you sign in with.
+A folder inside another user's profile, an old connection under another account ([1219](#system-error-1219-multiple-connections)), or a guest sign-in can also cause it.
+
+**What Devpit shows:** Share files sets both permissions, and only as much as needed: Read on the share for its temporary login only, and read access to the folder for that login. It reads the share's access list back and stops if anyone else has access. If Windows still denies access, Devpit shows "Access denied" and tells you to start the share again.
+
+**What to do (on the sharing PC):** add the user under **Advanced Sharing › Permissions** with **Read**, and under **Security › Edit** with **Read & execute**. Microsoft's guide shows **Everyone** and **Full Control**, which works but lets anyone who can sign in change and delete the files; Read for one account is enough to copy. Then on the receiving PC run `net use * /delete` and sign in again.
+
+## System error 1326: the user name or password is incorrect
+
+The other PC was found and did not accept the sign-in (`ERROR_LOGON_FAILURE`).
+Causes: a typo, an account that does not exist or is not active on the sharing PC, a user name from your own PC that the other PC does not know, or an old connection with other credentials.
+
+**What Devpit shows:** "The user name or password is wrong", and it asks again.
+If the user name looks like a Microsoft account e-mail, Devpit tells you to type it as `MicrosoftAccount\you@example.com` and to use the account password, not a PIN.
+The temporary login Devpit creates is shown on the sharing PC's card; type it exactly as shown. It is removed when sharing stops or Devpit quits, and expires by itself after 48 hours.
+
+**What to do:** on the sharing PC, `net user` lists the accounts. On the receiving PC, run `net use * /delete`, open the share again and type the user name and password carefully, or paste them.
+
+## System error 1219: multiple connections
+
+"Multiple connections to a server or shared resource by the same user, using more than one user name, are not allowed." (`ERROR_SESSION_CREDENTIAL_CONFLICT`)
+Windows already has a connection to that PC under one user name, and you tried another. A mapped drive with old credentials, or an earlier visit with your own account, does it.
+
+**What Devpit shows:** "Already signed in to that PC as someone else". Press <kbd>d</kbd> to close the old connections to that one PC, and Devpit tries again. Connections to other PCs are not touched.
+
+**What to do:** close File Explorer windows that show the share and run `net use * /delete`. It disconnects shared-folder connections on your PC and deletes no files. Then open the share again.
+
+## Guest access blocked
+
+"You can't access this shared folder because your organization's security policies block unauthenticated guest access."
+The other side asked for a guest sign-in (no user name, no password), and Windows blocks that by default.
+SMB2 and SMB3 clients have not allowed guest access by default since Windows 10 version 1709, and Windows 11 24H2 Pro, Enterprise and Education also require SMB signing, which guest sign-in cannot use.
+On a PC you own, "your organization" is usually just the Windows default. It is typical with a NAS, a router with a USB drive, or a folder shared to "Everyone" without a password.
+
+**What Devpit shows:** Share files never uses guest access; the receiving PC signs in with the temporary login. If Windows still blocks a sign-in (error 1272), Devpit says "Windows blocked the sign-in" and tells you not to turn off SMB signing. Devpit does not change these Windows policies.
+
+**What to do:** create a user with a password on the device that shares, and sign in with it. Microsoft's advice is to upgrade or replace devices that only support guest access.
+As a last resort only, `Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -Force` (admin PowerShell) or the **Enable insecure guest logons** policy allows it; Microsoft warns this exposes you to fake servers and relay attacks, and signing must be off too. Turn it back off when you are done.
+
+## The specified network name is no longer available
+
+A copy stopped in the middle with this message, **0x80070040** in File Explorer or **System error 64** (`ERROR_NETNAME_DELETED`).
+Unlike [53](#system-error-53-the-network-path-was-not-found), the PCs were connected, and the connection went away: Wi-Fi dropped or roamed, the other PC slept or restarted, the share was removed, or a cable or VPN changed. Firewalls and security software that cut long connections can also do it.
+
+**What Devpit shows:** Share files expects this during a long copy. It keeps both PCs awake, shows "The network dropped", waits and retries with a growing pause, and carries on by itself while Devpit stays open. If you close Devpit, open Share files again and choose the resume entry: robocopy in restartable mode (`/Z`) skips finished files and continues a half-copied one.
+
+**What to do by hand:** keep both PCs awake (`powercfg /change standby-timeout-ac 0`, and set it back after), use a cable if you can, and carry on with robocopy rather than starting over:
+
+```text
+robocopy \\192.168.1.20\share D:\Copy /E /Z /R:5 /W:10
+```
+
+Run the same command again if it drops again. See [the manual way](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#resume) and [robocopy exit codes](/docs/blog/copy-huge-folders-between-pcs-robocopy-resume#exit-codes).
+
+## Network discovery is turned off
+
+The Network folder in File Explorer says "Network discovery is turned off. Network computers and devices are not visible."
+Your PC is not looking for other PCs, so the list stays empty. The network is not broken.
+Discovery only fills the list you browse; typing `\\192.168.1.20\share` in the address bar goes straight to the PC without it.
+
+Usual causes: the network is set to **Public** (Windows 11 marks it "Recommended", and hides your PC on it), discovery is off for Private networks, one of the services it needs is stopped (**DNS Client**, **Function Discovery Resource Publication**, **Function Discovery Provider Host**, **SSDP Discovery**, **UPnP Device Host**), or a firewall blocks **Network discovery**. If it turns itself off again after you save, it is one of the last two.
+
+**What Devpit shows:** nothing; Share files does not need discovery. The receiving PC types the IP shown on the sharing PC's card. If the sharing PC's network is **Public**, Devpit asks before it switches it to **Private**, because Windows blocks file sharing on a Public network, and puts it back when you stop sharing. Devpit does not change the discovery setting.
+
+**What to do:** for a network you trust, set **Settings › Network & internet › Wi-Fi (or Ethernet) › your network › Network profile type** to **Private**, then turn on **Network discovery** under **Private networks** in **Advanced sharing settings**. If it does not stay on, start the services above in `services.msc` and allow **Network discovery** for Private in the Windows Defender Firewall.
+
+## Sources
+
+- [Microsoft: System error codes 0 to 499](https://learn.microsoft.com/windows/win32/debug/system-error-codes--0-499-)
+- [Microsoft: System error codes 1000 to 1299](https://learn.microsoft.com/windows/win32/debug/system-error-codes--1000-1299-)
+- [Microsoft: System error codes 1300 to 1699](https://learn.microsoft.com/windows/win32/debug/system-error-codes--1300-1699-)
+- [Microsoft: Can't access shared folders from File Explorer](https://learn.microsoft.com/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer)
+- [Microsoft: System error 51 or 53 when you access shared resources](https://learn.microsoft.com/troubleshoot/windows-server/networking/system-error-51-53-access-shared-resources)
+- [Microsoft: Troubleshoot SMB (net use * /delete)](https://learn.microsoft.com/troubleshoot/windows-server/networking/troubleshoot-smb-guidance)
+- [Microsoft: Common HRESULT values (E_FAIL)](https://learn.microsoft.com/windows/win32/seccrypto/common-hresult-values)
+- [Microsoft: SMBv1 is not installed by default](https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows)
+- [Microsoft: Enable insecure guest logons in SMB2 and SMB3](https://learn.microsoft.com/windows-server/storage/file-server/enable-insecure-guest-logons-smb2-and-smb3)
+- [Microsoft: Control SMB signing behavior](https://learn.microsoft.com/windows-server/storage/file-server/smb-signing)
+- [Microsoft: Can't turn on Network Discovery](https://learn.microsoft.com/troubleshoot/windows-client/networking/cannot-turn-on-network-discovery)
+- [Microsoft: robocopy](https://learn.microsoft.com/windows-server/administration/windows-commands/robocopy)

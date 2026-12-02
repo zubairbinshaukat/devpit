@@ -11,47 +11,71 @@ export const REPO = 'https://github.com/zubairbinshaukat/devpit';
 
 /**
  * Sidebar. Slugs are content ids under src/content/docs (no extension).
- * Features follow the app's home menu, in its order: Accounts, Free up disk
- * space, Ports & Network, Install & Update, Share files, Settings. The two
- * parent entries of the menu are sidebar groups over the pages that already
- * existed, so their URLs did not change.
+ * Grouped by the four pillars (plans/site-story.md, section 5): Accounts,
+ * Disk space, Upkeep and Two PCs, then the agent and trust pages. The first
+ * page of each pillar group is its pillar page. URLs do not follow the
+ * groups, so regrouping never moves a page. Help pages the app links to sit
+ * in a collapsed "Help" group inside their pillar; they are noindex.
  */
 export const sidebar = [
-  { label: 'Start here', items: ['getting-started'] },
   {
-    label: 'Features',
+    label: 'Start here',
+    items: ['getting-started', 'whats-new', { slug: 'features', label: 'All features' }],
+  },
+  {
+    label: 'Accounts',
     items: [
-      { slug: 'features', label: 'All features' },
+      { slug: 'features/accounts', label: 'Accounts' },
+      'features/accounts-claude-code',
+      'features/accounts-git-and-github',
+      'features/accounts-other-tools',
       {
-        label: 'Accounts',
+        label: 'Help',
+        collapsed: true,
         items: [
-          { slug: 'features/accounts', label: 'Accounts' },
-          'features/accounts-claude-code',
-          'features/accounts-git-and-github',
-          'features/accounts-other-tools',
+          'troubleshooting/accounts-wrong-account-used',
+          'troubleshooting/accounts-folder-rule-not-applying',
+          'troubleshooting/accounts-shim-not-first-on-path',
+          'troubleshooting/accounts-signed-out-or-expired',
+          'troubleshooting/accounts-undo-file-changed-by-hand',
+          'troubleshooting/accounts-old-account-in-vs-code-or-desktop-app',
+          'troubleshooting/ai-agent-changed-account-without-asking',
+          'troubleshooting/claude-config-dir-set-by-something-else',
+          'troubleshooting/claude-shared-skill-link-broken',
+          'troubleshooting/git-push-asks-for-password-or-wrong-account',
         ],
       },
-      'features/free-up-disk-space',
-      {
-        label: 'Ports & Network',
-        items: ['features/fix-stuck-ports', 'features/network-tools'],
-      },
-      {
-        label: 'Install & Update',
-        items: ['features/install-developer-apps', 'features/update-everything'],
-      },
-      'features/share-files',
-      'features/settings',
-      // Opened from Settings › PC specs, so it sits after Settings. Added in v0.5.0.
-      'features/pc-specs',
     ],
   },
   {
-    label: 'Reference',
-    items: ['keyboard-and-mouse', 'command-line', 'ai-agents', 'safety-and-privacy', 'whats-new'],
+    label: 'Disk space',
+    items: [
+      'features/free-up-disk-space',
+      'features/extract-archives-in-place',
+      { label: 'Help', collapsed: true, items: ['troubleshooting/extract-stopped-disk-full-or-crashed'] },
+    ],
   },
   {
-    label: 'Troubleshooting',
-    items: [{ slug: 'troubleshooting', label: 'All problems' }, { autogenerate: { directory: 'troubleshooting' } }],
+    label: 'Upkeep',
+    items: [
+      'features/update-everything',
+      'features/fix-stuck-ports',
+      'features/pc-specs',
+      'features/settings',
+      'troubleshooting/update-errors',
+    ],
+  },
+  {
+    label: 'Two PCs',
+    items: ['features/share-files', 'troubleshooting/shared-folder-errors'],
+  },
+  {
+    label: 'For AI agents and scripts',
+    items: ['ai-agents', 'command-line'],
+  },
+  { label: 'Trust', items: ['safety-and-privacy'] },
+  {
+    label: 'Reference',
+    items: ['keyboard-and-mouse', { slug: 'troubleshooting', label: 'All help pages' }],
   },
 ];

@@ -1,17 +1,13 @@
 ---
 title: "A Devpit folder rule is not applying"
 description: "You made a folder rule in Devpit Accounts, but the tool still uses its usual account there. Main causes, from Git repos to old terminals and moved folders."
+noindex: true
 sidebar:
   label: "Folder rule not applying"
 related:
   - features/accounts
   - troubleshooting/accounts-wrong-account-used
   - troubleshooting/accounts-shim-not-first-on-path
-faq:
-  - question: "Why does my Git folder rule do nothing?"
-    answer: "Git's includeIf gitdir rule only applies inside a Git repository. In a folder that is not a repository yet, Git reads only your global identity. Run git init or git clone there and the rule applies."
-  - question: "Does Devpit remove a rule when the folder is gone?"
-    answer: "No. Devpit marks it as folder not found, or drive not connected for a USB drive or network share that is not there right now. Fix old rules in Browse folders offers to remove the rule or point it at the new place."
 ---
 
 You set a folder rule, and the tool still uses its usual account in that folder.

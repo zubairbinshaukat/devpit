@@ -99,19 +99,6 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
           decoding={priority ? 'sync' : 'async'}
           fetchpriority={priority ? 'high' : 'auto'}
         />
-        <span class="shot__hint" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="14" height="14">
-            <path
-              d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          Zoom
-        </span>
       </button>
     ) : (
       <div
@@ -144,10 +131,8 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
       </div>
       <div class="shot-lightbox__bar">
         <p class="shot-lightbox__caption"></p>
-        <span class="shot-lightbox__tip">Click the picture to zoom · Esc to close</span>
-        <button type="button" class="shot-lightbox__close" aria-label="Close">
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
+        <span class="shot-lightbox__tip">click the picture to zoom · esc to close</span>
+        <button type="button" class="shot-lightbox__close">close</button>
       </div>`;
     const stage = d.querySelector<HTMLElement>('.shot-lightbox__stage')!;
     const img = d.querySelector<HTMLImageElement>('.shot-lightbox__img')!;
@@ -220,73 +205,56 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
 </script>
 
 <style>
+  /* The real window on a dark bay, as on the landing page: lit from above,
+     with the app's mint on the floor under it. No hover lift, no overlay
+     chip. See plans/site-design.md. */
   .shot {
-    margin: 1.5rem 0;
+    margin: 2rem 0;
   }
   .shot__open {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: block;
     width: 100%;
-    padding: 0;
+    padding: clamp(0.6rem, 2.4vw, 1.75rem);
     border: 0;
-    border-radius: var(--dp-r, 0.8rem);
-    background: none;
+    border-radius: var(--r-l, 18px);
+    background:
+      radial-gradient(ellipse 70% 60% at 50% -8%, rgb(205 214 244 / 0.08), transparent 70%),
+      linear-gradient(180deg, var(--bay-bg-2, #12131c), var(--bay-bg, #0d0e15));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      inset 0 0 0 1px var(--bay-line, rgb(255 255 255 / 0.08)),
+      var(--lift);
     cursor: zoom-in;
-    transition:
-      transform var(--dp-slow, 260ms) var(--dp-ease, ease),
-      box-shadow var(--dp-slow, 260ms) var(--dp-ease, ease);
   }
-  .shot__open:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--dp-shadow);
+  .shot__open::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -20%;
+    height: 46%;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--bay-glow, rgb(127 219 202 / 0.2)), transparent);
+    pointer-events: none;
   }
   .shot__open:focus-visible {
-    outline: 2px solid var(--sl-color-text-accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
   .shot :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--dp-r, 0.8rem);
-    border: 1px solid var(--sl-color-hairline);
+    margin: 0;
+    border-radius: var(--r-term, 10px);
+    background: var(--term-bg, #1e1e2e);
+    box-shadow: var(--shadow-term);
   }
   .shot :global(picture) {
     display: block;
-  }
-  .shot__hint {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.65rem;
-    border-radius: 999px;
-    background: rgb(17 17 27 / 0.72);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    color: #edeef7;
-    font-size: var(--sl-text-xs);
-    font-weight: 600;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition:
-      opacity var(--dp-fast, 160ms) var(--dp-ease, ease),
-      transform var(--dp-fast, 160ms) var(--dp-ease, ease);
-    pointer-events: none;
-  }
-  .shot__open:hover .shot__hint,
-  .shot__open:focus-visible .shot__hint {
-    opacity: 1;
-    transform: none;
-  }
-  /* On touch screens there is no hover: keep the hint visible. */
-  @media (hover: none) {
-    .shot__hint {
-      opacity: 1;
-      transform: none;
-    }
   }
   /* The words are drawn by CSS so they are not page text: nothing is indexed. */
   .shot-missing::after {
@@ -297,16 +265,17 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
     place-content: center;
     padding: 1.5rem;
     text-align: center;
-    border: 1px dashed var(--sl-color-gray-4);
-    border-radius: var(--dp-r, 0.8rem);
-    background: var(--sl-color-bg-nav);
-    color: var(--sl-color-gray-2);
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--r-l, 18px);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
   }
   figcaption {
-    margin-top: 0.6rem;
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-3);
-    text-align: center;
+    margin-top: 0.75rem;
+    padding-inline: 0.25rem;
+    font-size: var(--t-small);
+    line-height: 1.5;
+    color: var(--ink-3);
   }
 
   /* --- The lightbox (built by the script, so its rules are global). ------- */
@@ -322,17 +291,15 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
     padding: 0;
     border: 0;
     background: transparent;
-    color: #edeef7;
+    color: #ecebe5;
   }
   :global(.shot-lightbox[open]) {
     display: flex;
     flex-direction: column;
-    animation: shot-in var(--dp-slow, 260ms) var(--dp-ease, ease);
+    animation: shot-in 120ms ease-out;
   }
   :global(.shot-lightbox::backdrop) {
-    background: rgb(10 10 18 / 0.82);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: rgb(12 12 10 / 0.9);
   }
   :global(.shot-lightbox__stage) {
     flex: 1;
@@ -346,8 +313,7 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
     margin: auto;
     max-width: none;
     height: auto;
-    border-radius: var(--dp-r-lg, 1.1rem);
-    box-shadow: 0 30px 90px -20px rgb(0 0 0 / 0.7);
+    border-radius: 8px;
     cursor: zoom-out;
   }
   :global(.shot-lightbox__stage[data-fit] .shot-lightbox__img) {
@@ -355,20 +321,20 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
     max-width: 100%;
     max-height: calc(100dvh - 7rem);
     cursor: zoom-in;
-    animation: shot-pop var(--dp-slow, 260ms) var(--dp-ease, ease);
   }
   :global(.shot-lightbox__bar) {
     display: flex;
     align-items: center;
     gap: 1rem;
     padding: 0.75rem clamp(0.75rem, 3vw, 2.5rem) 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-mono);
   }
   :global(.shot-lightbox__caption) {
     flex: 1;
     margin: 0;
-    font-size: var(--sl-text-sm);
     line-height: 1.45;
-    color: #cdd6f4;
+    color: #cfccc2;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -376,27 +342,24 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
   }
   :global(.shot-lightbox__tip) {
     flex-shrink: 0;
-    font-size: var(--sl-text-xs);
-    color: #8b91ab;
+    color: #8e8a80;
   }
   :global(.shot-lightbox__close) {
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid rgb(255 255 255 / 0.14);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.06);
-    color: #edeef7;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #ecebe5;
+    font: inherit;
     cursor: pointer;
-    transition:
-      background-color var(--dp-fast, 160ms) var(--dp-ease, ease),
-      transform var(--dp-fast, 160ms) var(--dp-ease, ease);
   }
-  :global(.shot-lightbox__close:hover) {
-    background: rgb(255 255 255 / 0.14);
-    transform: rotate(90deg);
+  :global(.shot-lightbox__close)::before {
+    content: '[';
+    color: #8e8a80;
+  }
+  :global(.shot-lightbox__close)::after {
+    content: ']';
+    color: #8e8a80;
   }
   @media (max-width: 40rem) {
     :global(.shot-lightbox__tip) {
@@ -408,20 +371,8 @@ const full = image ? await getImage({ src: image, width: image.width, format: 'w
       opacity: 0;
     }
   }
-  @keyframes shot-pop {
-    from {
-      opacity: 0;
-      transform: scale(0.96);
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .shot__open,
-    .shot__open:hover {
-      transform: none;
-      transition: none;
-    }
-    :global(.shot-lightbox[open]),
-    :global(.shot-lightbox__stage[data-fit] .shot-lightbox__img) {
+    :global(.shot-lightbox[open]) {
       animation: none;
     }
   }

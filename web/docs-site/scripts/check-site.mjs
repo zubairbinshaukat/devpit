@@ -7,6 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 import { BASE, Report, SITE, WEB, builtPages } from './lib/dist.mjs';
+import { noindexPaths } from './lib/noindex.mjs';
 
 const r = new Report('check-site');
 const dist = path.join(WEB, 'dist');
@@ -30,6 +31,7 @@ for (const l of locs) if (l.endsWith('.html') || (l.endsWith('/') && l !== LANDI
 const built = builtPages()
   .filter((p) => p.rel !== '404.html' && !/noindex/i.test(p.root.querySelector('meta[name="robots"]')?.getAttribute('content') ?? ''))
   .map((p) => `${SITE}${p.urlPath}`);
+for (const u of noindexPaths()) if (locs.includes(`${SITE}${u}`)) r.error('sitemap.xml', `lists ${u}, which has noindex: true`);
 for (const u of built) if (!locs.includes(u)) r.error('sitemap.xml', `is missing ${u}`);
 for (const l of locs) if (l !== LANDING && !built.includes(l)) r.error('sitemap.xml', `lists ${l} which is not a built page`);
 if (locs.length > 50000) r.error('sitemap.xml', 'over 50,000 URLs: switch to a sitemap index');

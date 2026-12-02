@@ -171,6 +171,8 @@ Devpit reads and writes these places, and nothing in them is uploaded:
 | Git rule files | `%USERPROFILE%\.devpit\git\` |
 | Caches and logs, and the list of unfinished extractions (`extract-jobs.json`, no passwords) | `%LOCALAPPDATA%\devpit\` |
 
+<span id="usage-stats"></span>
+
 ### Usage stats (off by default)
 
 On first run Devpit asks, with the answer already on No:
@@ -201,9 +203,27 @@ If you turn it on, Devpit sends **one small report after a clean-up that removed
 - The apps or tools you have installed
 - Anything at all when a scan finds nothing, or when you cancel
 
-**How it behaves.** A report never slows you down. If you are offline or the server is slow, it is dropped quietly. It is not retried and not saved to disk. The server rejects impossible numbers. It keeps a hashed form of your IP address for at most one hour, only to limit how many reports one connection can send.
+Here is the shape, with **example values, not real data**:
 
+```json
+{
+  "v": 1,
+  "installId": "a random id made on your PC",
+  "version": "1.2.3",
+  "os": "windows",
+  "osVersion": "10.0.22631",
+  "freedBytes": 123456789,
+  "items": 4,
+  "types": { "node_modules": 3, "npm cache": 1 }
+}
+```
+
+**How it behaves.** A report goes out in the background with a three second time limit and never slows you down. If you are offline or the server is slow, it is dropped quietly. It is not retried and not saved to disk. The server rejects impossible numbers. It keeps a hashed form of your IP address for at most one hour, only to limit how many reports one connection can send.
+
+The server does not store your IP address as a location.
 The totals are shown on the Devpit website as public counters: space freed, items by type and how many people use it.
+
+The report is defined in one place in the source, `internal/telemetry`, and the rule is that adding a field means changing `PRIVACY.md` first. If the policy changes, the file changes in the same release, the change is in the release notes, and anyone who had opted in is asked again.
 
 ### Turn stats off for good
 
@@ -239,7 +259,7 @@ These are not usage stats. Each one happens only for the reason given.
 | You add, check or use an account | That tool's own servers | The tool's own sign-in and "who am I" check, run by the tool itself (for example `gh api user` or `vercel whoami`) |
 
 Devpit never downloads or replaces itself.
-When a newer version exists it only tells you the command to run.
+When a newer version exists you see a small "update" pill in the header, and **Settings**, **About Devpit** shows the one command to run.
 
 ## Check what you download
 

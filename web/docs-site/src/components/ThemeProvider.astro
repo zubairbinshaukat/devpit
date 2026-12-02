@@ -1,0 +1,11 @@
+---
+// The site has one theme: light. This replaces Starlight's theme provider so
+// the page never switches to dark, whatever the system or an old saved choice.
+---
+
+<script is:inline>
+  document.documentElement.dataset.theme = 'light';
+  try {
+    localStorage.removeItem('starlight-theme');
+  } catch {}
+</script>

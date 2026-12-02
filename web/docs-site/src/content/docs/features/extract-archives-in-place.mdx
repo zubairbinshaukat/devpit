@@ -8,24 +8,9 @@ published: 2026-11-12
 related:
   - features/free-up-disk-space
   - features/share-files
-  - features/install-developer-apps
+  - features/update-everything
   - safety-and-privacy
   - whats-new
-faq:
-  - question: "What does extracting in place mean?"
-    answer: "Normally you need room for the archive and for all the files it holds, side by side. In place, the archive is cut down as each part is written, so the disk only has to hold the files plus a small working margin. When the extraction ends, the archive is gone."
-  - question: "Does Devpit extract the archive itself?"
-    answer: "No. Devpit never reads or writes the archive's bytes. It runs hatchzip, a free open-source tool by xevrion (MIT or Apache 2.0), and plans, asks, watches and explains. hatchzip does the extracting."
-  - question: "Is it safe to stop in the middle?"
-    answer: "hatchzip saves its progress as it goes, so pressing Esc pauses it and Resume carries on later, even after you close Devpit. It was checked on one Windows 11 PC with an NTFS disk: pauses and a hard kill were both resumable. A power cut was not tested, and this is not a promise for every disk. Keep another copy of an archive you cannot get again."
-  - question: "Can I keep the archive?"
-    answer: "Yes. Press k on the space plan to extract and keep the archive. Nothing is removed, but you need room for all the extracted files. When the disk has room for both, Devpit selects this mode for you."
-  - question: "Which archives does it not handle?"
-    answer: "Split ZIP sets (.z01, .z02), RAR archives that are solid when you extract in place (you can still keep the archive), archives on a network path or mapped drive, and tar files. Tar is not offered yet."
-  - question: "Do I need admin rights?"
-    answer: "No. Installing hatchzip with Scoop needs none, and extracting writes only into a new folder beside the archive or in a folder you choose."
-  - question: "Where can I see what happened when an extraction fails?"
-    answer: "Every check, extraction and restore writes a plain-text log to %LOCALAPPDATA%\\devpit\\logs. It holds what Devpit asked, everything hatchzip printed, each pause step and how the run ended. It never holds your password. Devpit keeps the newest 30."
 ---
 
 You downloaded a big archive and the disk does not have room for it and everything inside it.
@@ -162,7 +147,7 @@ scoop install xevrion/hatchzip
 No admin rights are needed. A bucket that is already added counts as done.
 Devpit needs hatchzip 0.1.10 or newer and offers `scoop update hatchzip` when yours is older.
 If Scoop is not installed either, the screen says where to get Scoop or hatchzip, and checks again when you press <kbd>r</kbd>.
-hatchzip is also in the [Install developer apps](/docs/features/install-developer-apps) list, under CLI Tools.
+hatchzip is also in the [Install developer apps](/docs/features/update-everything#install) list, under CLI Tools.
 
 ## After a Share Files copy
 

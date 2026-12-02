@@ -6,16 +6,9 @@ authors: [zubair]
 tags: [claude code, accounts, migration, windows]
 excerpt: "claude-acc is a good tool. If you move to Devpit anyway, your accounts can stay exactly where they are. Here is what to keep, what to remove, and in what order."
 related:
+  - features/accounts-claude-code
   - blog/two-claude-code-accounts-windows
-  - blog/claude-config-dir-explained
   - blog/shims-vs-shell-hooks-windows
-faq:
-  - question: "Do I have to sign in to my Claude accounts again?"
-    answer: "No. Each claude-acc account is a normal Claude Code config folder with its own login inside. Devpit points at those folders where they are, so the logins keep working."
-  - question: "Can I delete the .claude-switch folder after moving?"
-    answer: "Not the accounts folder inside it. Devpit uses those account folders in place, and they hold your logins. You can remove claude-acc's program and its PowerShell profile line, but keep .claude-switch\\accounts."
-  - question: "Should I run claude-acc and Devpit at the same time?"
-    answer: "It is better not to. Both decide which account Claude Code uses in a folder. If both are active, it is hard to tell which one made the choice. Pick one, and remove the other's hook or rules."
 ---
 
 [claude-acc](https://github.com/Nemo-Illusionist/claude-code-account-switcher) (Claude Code Account Switcher) is an open-source, MIT-licensed tool that binds Claude Code accounts to folders. It is good at what it does, and it does several things Devpit does not. If you use it and are happy, keep using it.
@@ -81,7 +74,7 @@ You can start it two ways:
 - Open Devpit's **Accounts** page. On first open it lists accounts it found on this PC and asks **Use them in Devpit** or **Ignore**.
 - Or from a terminal: `devpit claude import --from claude-acc`.
 
-Each folder binding from `links` becomes a Devpit folder rule for Claude Code. As always, you see a preview first.
+Each folder binding from `links` becomes a Devpit folder rule for Claude Code. As always, you see a preview first, and after a yes the whole import is one change: `devpit undo` takes it all back. The import then prints the retire steps below for your PC, with the exact file and line numbers.
 
 See [Claude Code accounts](/docs/features/accounts-claude-code) for the screens.
 
@@ -101,7 +94,7 @@ One catch: while claude-acc's profile line is still active, it sets `CLAUDE_CONF
 
 1. Open your profile: `notepad $PROFILE`. claude-acc finds the PowerShell 7 profile first, so if you use both shells, check `powershell.exe`'s profile as well.
 2. Delete the two lines shown above: the `# Claude Code Account Switcher` comment and the `Invoke-Expression ... init pwsh ...` line.
-3. Save, and open a **new** terminal. An open window keeps the old hook and the old `CLAUDE_CONFIG_DIR` until you close it.
+3. Save, and open a **new** terminal. An open window keeps the old hook and the old `CLAUDE_CONFIG_DIR` until you close it. In an old window Devpit's shim overrides the variable for `claude`, but close it to be sure. Devpit does not edit your profile.
 
 To confirm the variable is gone in the new window:
 
@@ -115,15 +108,21 @@ Test-Path Env:CLAUDE_CONFIG_DIR
 
 claude-acc has no uninstall command. Its docs describe removing the shell line and, optionally, the files in `bin`. So:
 
-- Delete `%USERPROFILE%\.claude-switch\bin`. That is only the program.
+- Delete `%USERPROFILE%\.claude-switch\bin`. That is only the program. If you added that folder to PATH yourself, take it out of PATH too.
 - **Keep `%USERPROFILE%\.claude-switch\accounts`** and everything in it. Devpit uses these folders in place. Each one holds a Claude Code login.
 - The `config` and `links` files are no longer read by anything once claude-acc is gone. Keeping them costs nothing and lets you go back.
 
 :::danger[Do not remove accounts with claude-acc]
-Do not run `claude-acc remove <name>` on an account Devpit now uses. claude-acc's docs say that on Windows there is "no Trash", so "the directory is deleted outright". That deletes the login and the history of that account.
+Do not run `claude-acc remove <name>` on an account Devpit now uses. claude-acc's docs have said that on Windows there is "no Trash", so "the directory is deleted outright"; newer versions move the folder to the Recycle Bin, or delete it outright with `--purge` or when the Recycle Bin cannot take it. Either way that account is signed out, and its history goes with it.
 :::
 
 If you later want to retire an account, remove it in Devpit. Devpit lists the rules that still use it, suggests the tool's own sign-out first, and asks for a typed word before it removes the account from Devpit. The account folder, and the sign-in in it, stays where it is.
+
+:::note[Not checked end to end yet]
+Reading claude-acc's files was checked on a real PC with claude-acc installed (one account, six folder links).
+Applying the import there and then running Claude Code in all six folders has not been checked end to end for this release yet.
+Run `devpit accounts verify` after importing.
+:::
 
 ## Going back
 

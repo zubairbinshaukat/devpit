@@ -10,6 +10,7 @@
 // the docs sources, node_modules and these scripts are never public.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -64,6 +65,32 @@ for (const entry of fs.readdirSync(WEB, { withFileTypes: true })) {
 if (fs.existsSync(path.join(DIST, 'home.html')) || !fs.existsSync(path.join(DIST, 'index.html'))) {
   console.error('build: the landing page must be web/index.html (served at /), with no web/home.html');
   process.exit(1);
+}
+
+// 2b. The landing page's screenshots. They are the same files the docs use
+// (src/assets/screens, rendered from the real app by `task docs:shots`), so
+// the homepage always shows the latest renders. Every /shots/<name>[-<width>]
+// .(avif|webp) that index.html references is made here; none are committed.
+{
+  const require = createRequire(path.join(DOCS, 'package.json'));
+  const sharp = require('sharp');
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  const wanted = new Set([...html.matchAll(/shots\/([a-z0-9-]+?)(?:-(\d+))?\.(avif|webp)/g)].map((m) => m[0]));
+  const out = path.join(DIST, 'shots');
+  fs.mkdirSync(out, { recursive: true });
+  for (const ref of wanted) {
+    const [, name, width, ext] = /shots\/([a-z0-9-]+?)(?:-(\d+))?\.(avif|webp)$/.exec(ref);
+    const src = path.join(DOCS, 'src', 'assets', 'screens', `${name}.webp`);
+    if (!fs.existsSync(src)) {
+      console.error(`build: index.html uses ${ref}, but ${path.relative(WEB, src)} does not exist`);
+      process.exit(1);
+    }
+    let img = sharp(src);
+    if (width) img = img.resize({ width: Number(width) });
+    img = ext === 'avif' ? img.avif({ quality: 58, effort: 4 }) : img.webp({ quality: 84 });
+    await img.toFile(path.join(DIST, ref));
+  }
+  console.log(`build: ${wanted.size} landing screenshots`);
 }
 
 // 3. The docs under /docs.

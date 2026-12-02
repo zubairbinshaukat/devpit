@@ -8,15 +8,6 @@ related:
   - features/accounts
   - blog/multiple-accounts-vercel-firebase-supabase-cloudflare-convex
   - troubleshooting/accounts-folder-rule-not-applying
-faq:
-  - question: "Why does Devpit not switch Convex?"
-    answer: "Convex picks the account per project, in the project's .env.local file. Only an undocumented token variable could switch the signed-in person, and Devpit handles no tokens. Convex is also usually run through npx, which a shim cannot catch. So Devpit shows the project a folder uses and verifies it, but does not switch it."
-  - question: "Why is Cloudflare marked beta?"
-    answer: "Devpit uses Wrangler's own named profiles, which Wrangler itself marks as experimental. Folder rules work; the account used everywhere stays Wrangler's own default login."
-  - question: "Do folder rules work with npx vercel?"
-    answer: "Not for Vercel, Firebase or Supabase. Devpit's shim catches the program name, so run the tool directly. Cloudflare is different: its rules live in Wrangler's own folder bindings, so they also work for npx wrangler."
-  - question: "Where are the logins kept?"
-    answer: "In each tool's own storage. Vercel and Supabase accounts you add get their own folder under .devpit\\accounts in your user folder, and the tool writes its login there itself. Firebase and Wrangler keep every account in their own store. Devpit never opens a login file."
 ---
 
 Besides Claude Code, Git and GitHub, Accounts covers five more tools.

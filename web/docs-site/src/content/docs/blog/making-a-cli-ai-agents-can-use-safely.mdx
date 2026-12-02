@@ -10,13 +10,6 @@ related:
   - blog/check-account-before-push-or-deploy
   - command-line
   - safety-and-privacy
-faq:
-  - question: "Should a CLI detect AI agents and behave differently?"
-    answer: "It can make output plainer, for example no colour or spinners, but it should never loosen safety because of it. Decide on prompts by whether stdin and stdout are terminals, and require an explicit flag such as --yes for changes when they are not."
-  - question: "Which exit codes should I use?"
-    answer: "Zero for success and non-zero for failure is the one rule everyone agrees on. Beyond that, pick a small documented set for the failures a caller can act on, such as wrong usage or needs confirmation, and keep it stable."
-  - question: "What is the difference between AGENTS.md, a skill and llms.txt?"
-    answer: "AGENTS.md is a file in a repository that tells coding agents how to work there. A skill is a SKILL.md folder an agent loads when a task matches its description. llms.txt is a Markdown file on a website that points language models at the right pages."
 ---
 
 More and more, the "user" of a command-line tool is an AI coding agent. It runs your command, reads stdout, checks the exit code, and decides what to do next. It does not see a spinner, cannot answer a hidden prompt, and will happily believe an exit code of 0.

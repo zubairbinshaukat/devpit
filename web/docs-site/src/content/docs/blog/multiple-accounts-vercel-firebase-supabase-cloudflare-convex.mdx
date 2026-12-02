@@ -9,13 +9,6 @@ related:
   - blog/check-account-before-push-or-deploy
   - blog/shims-vs-shell-hooks-windows
   - blog/two-claude-code-accounts-windows
-faq:
-  - question: "Can I be signed in to two Vercel accounts at the same time?"
-    answer: "Not with one config folder. Vercel's docs describe no multi-account feature. The --global-config (-Q) option points the CLI at another config folder, and each folder holds its own login, so two folders give you two logins."
-  - question: "Are Wrangler auth profiles safe to rely on?"
-    answer: "Cloudflare labels them beta and says the commands and their behaviour may change. They work for local use. They do not apply in CI, where CLOUDFLARE_API_TOKEN is used, and that variable overrides every profile."
-  - question: "How do I switch Convex accounts?"
-    answer: "Convex keeps one login per machine in ~/.convex/config.json. The documented way to use another account is npx convex logout and then logging in again. Each project picks its deployment from CONVEX_DEPLOYMENT in its .env.local file."
 ---
 
 If you freelance, or you have a day job and side projects, you probably have more than one account on the platforms you deploy to. Each CLI handles that differently. Some keep several logins and pick one per folder. Some keep exactly one login per machine.

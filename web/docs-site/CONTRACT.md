@@ -69,6 +69,7 @@ Starlight's own fields work (`title`, `description`, `sidebar`, `lastUpdated`,
 | `published` | date `YYYY-MM-DD` | no | `datePublished` for Article JSON-LD. Only set it if true. |
 | `lastUpdated` | date | no | Truthful last edit date. Used for `dateModified` and the sitemap `lastmod`. Omit if unsure. |
 | `ogTitle` | string | no | Shorter text for the generated social image (<= 80 chars). |
+| `noindex` | boolean | no | `true` keeps the page reachable but out of search: `noindex, follow` and no sitemap entry. For pages the app links to or reference pages, never to pick between duplicates (merge and 301 instead). |
 
 Every page also gets, with no work: canonical URL, Open Graph and Twitter tags,
 a generated 1200x630 social image at `/docs/og/<id>.png`, a BreadcrumbList.
