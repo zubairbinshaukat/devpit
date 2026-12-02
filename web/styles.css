@@ -138,16 +138,66 @@ kbd {
 }
 
 /* --- Header -------------------------------------------------------------- */
+/* Always visible. At the top of the page it is a full-width bar; once you
+   scroll, main.js adds .is-detached and the bar lifts off into a floating
+   panel. The header keeps one height in both states, so nothing below moves. */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 4.25rem;
   border-bottom: 1px solid var(--rule);
+  background: var(--bg);
   font-size: 0.875rem;
+  transition:
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease);
 }
 .top__in {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-5);
-  min-height: 4.25rem;
+  height: 100%;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    max-width 280ms var(--ease),
+    height 280ms var(--ease),
+    margin 280ms var(--ease),
+    padding 280ms var(--ease),
+    border-radius 280ms var(--ease),
+    background-color 220ms var(--ease),
+    border-color 220ms var(--ease),
+    box-shadow 280ms var(--ease);
+}
+.top.is-detached {
+  background: transparent;
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+.top.is-detached .top__in {
+  pointer-events: auto;
+  max-width: min(76rem, calc(100% - 2 * var(--gutter)));
+  height: 3.35rem;
+  margin-top: 0.6rem;
+  padding-inline: 0.55rem 0.4rem;
+  border-color: var(--rule);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  box-shadow:
+    0 1px 2px rgb(12 14 21 / 0.06),
+    0 14px 34px -14px rgb(12 14 21 / 0.28);
+}
+@media (max-width: 40rem) {
+  .top.is-detached .top__in {
+    max-width: calc(100% - 1.25rem);
+    margin-top: 0.45rem;
+  }
+}
+/* Jumping to a section lands below the header, not under it. */
+main [id] {
+  scroll-margin-top: 5.5rem;
 }
 .mark {
   display: inline-flex;

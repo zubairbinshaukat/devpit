@@ -71,6 +71,27 @@
     });
   }
 
+  // --- Header: lifts into a floating panel once the page is scrolled --------
+  const top = $('.top');
+  if (top) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      top.classList.toggle('is-detached', window.scrollY > 24);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+
   // --- Lightbox: a native <dialog>, built on first use ---------------------
   let dialog;
   let opener;
